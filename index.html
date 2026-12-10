@@ -827,7 +827,7 @@
         container.innerHTML = filtered.map(h => {
           const isDone = log.completed.includes(h.id), streak = getHabitStreak(h.id), noteVal = (log.notes && log.notes[h.id]) || '';
           return `
-            <div class="habit-card rounded-2xl border p-4 sm:p-5 shadow-sm flex flex-col justify-between gap-3 ${isDone ? 'bg-sage-50/70 dark:bg-sage-900/20 border-sage-500/60 dark:border-sage-700' : 'bg-white dark:bg-stone-900 border-stone-200/80 dark:border-stone-800'}">
+            <div draggable="true" data-habit-drag="${h.id}" class="habit-card rounded-2xl border p-4 sm:p-5 shadow-sm flex flex-col justify-between gap-3 transition-all ${isDone ? 'bg-sage-50/70 dark:bg-sage-900/20 border-sage-500/60 dark:border-sage-700' : 'bg-white dark:bg-stone-900 border-stone-200/80 dark:border-stone-800'}">
               <div class="flex items-start justify-between gap-3">
                 <div class="flex items-start gap-3 min-w-0">
                   <button data-toggle-habit="${h.id}" ${isFutureDay(state.activeDay) ? 'title="Gelecek gün henüz gelmedi"' : ''} class="mt-0.5 w-7 h-7 rounded-xl border-2 flex items-center justify-center shrink-0 transition-colors ${isFutureDay(state.activeDay) ? 'opacity-40 cursor-not-allowed border-stone-300 dark:border-stone-700' : isDone ? 'bg-sage-700 border-sage-700 text-white' : 'border-stone-300 dark:border-stone-600 hover:border-sage-500'}">${isDone ? '<i data-lucide="check" class="w-4 h-4"></i>' : ''}</button>
@@ -838,7 +838,10 @@
                   </div>
                 </div>
                 <div class="flex flex-col items-end gap-1 shrink-0">
-                  <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${streak > 0 ? 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300' : 'bg-stone-100 text-stone-500 dark:bg-stone-800 dark:text-stone-400'}">🔥 ${streak} gün</span>
+                  <div class="flex items-center gap-1.5">
+                    <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${streak > 0 ? 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300' : 'bg-stone-100 text-stone-500 dark:bg-stone-800 dark:text-stone-400'}">🔥 ${streak} gün</span>
+                    <span class="cursor-grab active:cursor-grabbing text-stone-300 dark:text-stone-600 hover:text-stone-500 dark:hover:text-stone-400 p-0.5" title="Sürükleyip sırasını değiştir"><i data-lucide="grip-vertical" class="w-4 h-4"></i></span>
+                  </div>
                   <span class="text-[10px] text-stone-400">${escapeHtml(h.category)}</span>
                 </div>
               </div>
@@ -1045,10 +1048,16 @@
       function renderSettingsTab() {
         document.getElementById('setting-start-date').value = state.startDate || '2026-12-10';
         document.getElementById('setting-user-name').value = state.userName || 'Emirhan BAHAR';
-        document.getElementById('settings-habits-list').innerHTML = state.habits.map(h => `
-          <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-stone-50 dark:bg-stone-800/60 border border-stone-200/70 dark:border-stone-700/60">
-            <div class="flex items-center gap-3 min-w-0"><span class="text-xl">${h.emoji}</span><div class="min-w-0"><div class="text-sm font-bold truncate">${escapeHtml(h.title)}</div><div class="text-xs text-stone-500 dark:text-stone-400 truncate">${escapeHtml(h.category)} · ${escapeHtml(h.target)}</div></div></div>
-            <div class="flex items-center gap-1.5 shrink-0">
+        document.getElementById('settings-habits-list').innerHTML = state.habits.map((h, idx) => `
+          <div draggable="true" data-habit-drag="${h.id}" class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-stone-50 dark:bg-stone-800/60 border border-stone-200/70 dark:border-stone-700/60 transition-all">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="cursor-grab active:cursor-grabbing text-stone-400 hover:text-stone-600 dark:hover:text-stone-200 shrink-0" title="Sürükleyip sırala"><i data-lucide="grip-vertical" class="w-4 h-4"></i></span>
+              <span class="text-xl">${h.emoji}</span>
+              <div class="min-w-0"><div class="text-sm font-bold truncate">${escapeHtml(h.title)}</div><div class="text-xs text-stone-500 dark:text-stone-400 truncate">${escapeHtml(h.category)} · ${escapeHtml(h.target)}</div></div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button data-move-habit="${h.id}" data-dir="-1" ${idx === 0 ? 'disabled' : ''} class="p-1.5 rounded-lg hover:bg-white dark:hover:bg-stone-700 text-stone-500 dark:text-stone-300 disabled:opacity-30" title="Yukarı Taşı"><i data-lucide="arrow-up" class="w-3.5 h-3.5"></i></button>
+              <button data-move-habit="${h.id}" data-dir="1" ${idx === state.habits.length - 1 ? 'disabled' : ''} class="p-1.5 rounded-lg hover:bg-white dark:hover:bg-stone-700 text-stone-500 dark:text-stone-300 disabled:opacity-30" title="Aşağı Taşı"><i data-lucide="arrow-down" class="w-3.5 h-3.5"></i></button>
               <button data-edit-habit="${h.id}" class="p-2 rounded-lg hover:bg-white dark:hover:bg-stone-700 text-stone-600 dark:text-stone-300" title="Düzenle"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
               <button data-delete-habit="${h.id}" class="p-2 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/30 text-red-600 dark:text-red-400" title="Sil"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
             </div>
@@ -1123,6 +1132,18 @@
         const jumpBtn = e.target.closest('[data-jump-day]'); if (jumpBtn) { state.activeDay = Number(jumpBtn.dataset.jumpDay); saveState(); switchTab('today'); renderTodayTab(); return; }
         const jumpVakit = e.target.closest('[data-jump-vakit]'); if (jumpVakit) { state.activeDay = Number(jumpVakit.dataset.jumpVakit); saveState(); renderVakitTab(); renderHeaderAndKPIs(); return; }
         const jDayBtn = e.target.closest('[data-journal-day]'); if (jDayBtn) { state.activeDay = Number(jDayBtn.dataset.journalDay); saveState(); renderJournalTab(); renderHeaderAndKPIs(); return; }
+        const moveBtn = e.target.closest('[data-move-habit]');
+        if (moveBtn) {
+          const id = moveBtn.dataset.moveHabit, dir = Number(moveBtn.dataset.dir);
+          const i = state.habits.findIndex(h => h.id === id), j = i + dir;
+          if (i >= 0 && j >= 0 && j < state.habits.length) {
+            const [item] = state.habits.splice(i, 1);
+            state.habits.splice(j, 0, item);
+            saveState(false, { habits: state.habits });
+            renderTodayTab(); if (currentTab === 'settings') renderSettingsTab();
+          }
+          return;
+        }
         const editBtn = e.target.closest('[data-edit-habit]'); if (editBtn) { openHabitModal(editBtn.dataset.editHabit); return; }
         const delBtn = e.target.closest('[data-delete-habit]');
         if (delBtn) {
@@ -1285,6 +1306,50 @@
       });
       document.getElementById('btn-open-source').addEventListener('click', () => document.getElementById('opensource-modal').classList.remove('hidden'));
       document.getElementById('btn-close-os-modal').addEventListener('click', () => document.getElementById('opensource-modal').classList.add('hidden'));
+
+      let draggedHabitId = null;
+      document.addEventListener('dragstart', (e) => {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') { e.preventDefault(); return; }
+        const card = e.target.closest('[data-habit-drag]');
+        if (!card) return;
+        draggedHabitId = card.dataset.habitDrag;
+        e.dataTransfer.effectAllowed = 'move';
+        e.dataTransfer.setData('text/plain', draggedHabitId);
+        setTimeout(() => card.classList.add('opacity-50'), 0);
+      });
+      document.addEventListener('dragover', (e) => {
+        const target = e.target.closest('[data-habit-drag]');
+        if (!target || !draggedHabitId || target.dataset.habitDrag === draggedHabitId) return;
+        e.preventDefault();
+        e.dataTransfer.dropEffect = 'move';
+        target.classList.add('ring-2', 'ring-sage-500');
+      });
+      document.addEventListener('dragleave', (e) => {
+        const target = e.target.closest('[data-habit-drag]');
+        if (target) target.classList.remove('ring-2', 'ring-sage-500');
+      });
+      document.addEventListener('drop', (e) => {
+        const target = e.target.closest('[data-habit-drag]');
+        if (!target || !draggedHabitId) return;
+        e.preventDefault();
+        target.classList.remove('ring-2', 'ring-sage-500');
+        const toId = target.dataset.habitDrag;
+        if (toId && toId !== draggedHabitId) {
+          const fromIdx = state.habits.findIndex(h => h.id === draggedHabitId);
+          const toIdx = state.habits.findIndex(h => h.id === toId);
+          if (fromIdx >= 0 && toIdx >= 0) {
+            const [moved] = state.habits.splice(fromIdx, 1);
+            state.habits.splice(toIdx, 0, moved);
+            saveState(false, { habits: state.habits });
+            renderTodayTab(); if (currentTab === 'settings') renderSettingsTab();
+            showToast('Alışkanlık sırası güncellendi.', 'success');
+          }
+        }
+      });
+      document.addEventListener('dragend', () => {
+        draggedHabitId = null;
+        document.querySelectorAll('[data-habit-drag]').forEach(el => el.classList.remove('opacity-50', 'ring-2', 'ring-sage-500'));
+      });
 
       applyTheme(); switchTab('today'); renderTodayTab(); updateTimerDisplay(); initFirebase();
     })();
