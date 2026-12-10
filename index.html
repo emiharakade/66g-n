@@ -542,7 +542,10 @@
         appId: "1:378374716117:web:a3e86c8617b191f05bc05c"
       };
 
-      const STORAGE_KEY = 'emirhan_66_gun_v1';
+      const LEGACY_STORAGE_KEY = 'emirhan_66_gun_v1';
+      function getStorageKey(uid = currentUser?.uid) {
+        return uid ? `emirhan_66_gun_v1_${uid}` : 'emirhan_66_gun_v1_guest';
+      }
       const TOTAL_DAYS = 66;
       const MERHALELER = [{"id": 1, "roman": "I", "title": "Nefsi tanımak ve hilelerini anlamak", "desc": "İlk altı günün gayesi, nefsin her arzusunun yerine getirilmesi gereken bir ihtiyaç olmadığını idrak etmektir.", "start": 1, "end": 6}, {"id": 2, "roman": "II", "title": "İrade, azim ve kararlılık", "desc": "Arzu etmekle azmetmek arasındaki farkı öğrenmek; iradeyi fiille ispat etmek.", "start": 7, "end": 12}, {"id": 3, "roman": "III", "title": "Erteleme ve mükemmeliyetçilikle mücadele", "desc": "Her işin sonunda ulaşacağın mükemmelliği düşünmek yerine, bugün yerine getirmen gereken vazifeye yönelmek.", "start": 13, "end": 18}, {"id": 4, "roman": "IV", "title": "Rahat düşkünlüğünü yenmek", "desc": "Çalışmak için canının çalışmayı istemesini beklememek; zahmetin terbiye edici mahiyetini anlamak.", "start": 19, "end": 24}, {"id": 5, "roman": "V", "title": "Yeme, içme ve bedensel arzuların terbiyesi", "desc": "Bedenin ihtiyaçlarını karşılamakla nefsin sınırsız arzularını tatmin etmek arasındaki farkı idrak etmek. Maksat aç kalmak değil, ölçülü beslenmek ve arzunun hükmü altında kalmamaktır.", "start": 25, "end": 30}, {"id": 6, "roman": "VI", "title": "Vaktin kıymeti ve anda yaşamak", "desc": "Henüz gelmemiş günlerin hayaliyle ve geçmiş günlerin pişmanlığıyla mevcut anı tüketmemek.", "start": 31, "end": 36}, {"id": 7, "roman": "VII", "title": "İlim, çalışma ve yüksek himmet", "desc": "İlim sahibi olmayı hayal etmekten, ilim sahibi bir insanın günlük hayatını yaşamaya geçmek.", "start": 37, "end": 42}, {"id": 8, "roman": "VIII", "title": "Sabır, sebat ve süreklilik", "desc": "İradeyi heyecana bağlı bir davranış olmaktan çıkararak şartlar değiştiğinde de muhafaza edebilmek.", "start": 43, "end": 48}, {"id": 9, "roman": "IX", "title": "Düşüncelerin, duyguların ve öfkenin terbiyesi", "desc": "Her düşünceye itibar etmemek, her hissin gereğini yapmamak, sakinliği bir şahsiyet özelliğine dönüştürmek.", "start": 49, "end": 54}, {"id": 10, "roman": "X", "title": "Nefis muhasebesi ve ihlas", "desc": "Kendine karşı dürüst olmak; nefsin başarı, takdir edilme ve üstünlük arzusu üzerinden kurabileceği tuzakları tanımak.", "start": 55, "end": 60}, {"id": 11, "roman": "XI", "title": "Şahsiyet inşası ve ömür boyu istikamet", "desc": "Artık iradeyi 66 günlük bir programın gereği olarak değil, ömür boyu sürdürülecek bir kulluk ve şahsiyet meselesi olarak görmek.", "start": 61, "end": 66}];
       const VAKIT_DAYS = {"1": ["Mücadelenin mahiyeti", "Nefis, Rabbimin merhamet ettiği müstesna, insana kötülüğü çokça emreder.", "Kur'ân-ı Kerîm, Yûsuf, 12/53.", "Her günahın, gafletin ve şehvetin aslı, kişinin nefsinden razı olmasıdır. Her itaatin, uyanıklığın ve iffetin aslı ise nefsinden razı olmamasıdır.", "İbn Atâullah el-İskenderî, el-Hikemü'l-Atâiyye."], "2": ["Nefsin gizli arzuları", "Allah seni sebepler dairesinde bulundurduğu hâlde sebepleri terk etmek istemen, nefsin gizli arzularındandır.", "İbn Atâullah, el-Hikemü'l-Atâiyye.", "Nefsini arındıran kurtuluşa ermiş, onu kötülüklere gömen ise ziyana uğramıştır.", "Kur'ân-ı Kerîm, Şems, 91/9-10."], "3": ["Arzuların esareti", "Kalbi şehvetlerinin zincirlerine vurulmuş bir kimse Allah'a doğru nasıl yol alabilir?", "İbn Atâullah, el-Hikemü'l-Atâiyye.", "Hevâsını ilâh edineni gördün mü?", "Kur'ân-ı Kerîm, Furkân, 25/43."], "4": ["Nefsin mazeretleri", "İnsan, mazeretlerini ileri sürse de kendi aleyhine şahittir.", "Kur'ân-ı Kerîm, Kıyâmet, 75/14-15.", "Nefsinden razı olmayan bir cahille arkadaşlık etmen, nefsinden razı olan bir âlimle arkadaşlık etmenden daha hayırlıdır.", "İbn Atâullah, el-Hikemü'l-Atâiyye."], "5": ["Gerçek düşmanlık", "Şeytan sizin düşmanınızdır; siz de onu düşman edinin.", "Kur'ân-ı Kerîm, Fâtır, 35/6.", "Seni vehim kadar hükmü altına alan hiçbir şey yoktur.", "İbn Atâullah, el-Hikemü'l-Atâiyye."], "6": ["Nefse hâkim olmak", "Mücahid, nefsiyle mücadele edendir.", "Hz. Muhammed ﷺ, Tirmizî, Fezâilü'l-cihâd, 2.", "Kim Rabbinin huzurunda durmaktan korkar ve nefsini hevâdan alıkoyarsa, şüphesiz cennet onun barınağıdır.", "Kur'ân-ı Kerîm, Nâziât, 79/40-41."], "7": ["İnsan ve gayreti", "İnsan için ancak çalıştığının karşılığı vardır.", "Kur'ân-ı Kerîm, Necm, 53/39.", "Sana fayda verene gayret et, Allah'tan yardım iste ve acizlik gösterme.", "Hz. Muhammed ﷺ, Müslim, Kader, 34."], "8": ["Kararlılığın gereği", "Bir işe azmettiğinde Allah'a tevekkül et.", "Kur'ân-ı Kerîm, Âl-i İmrân, 3/159.", "Bizim uğrumuzda mücahede edenleri elbette yollarımıza eriştiririz.", "Kur'ân-ı Kerîm, Ankebût, 29/69."], "9": ["İradenin hakikati", "Hedef örtülü, yol gösterici yok, hevâ galip ve talip gafil olursa hedefe ulaşmak güçleşir.", "İmam Gazâlî, İhyâu Ulûmi'd-Dîn, Nefsin Terbiyesi, İradenin Şartları bahsi.", "Yüce himmetler, kaderin surlarını aşamaz.", "İbn Atâullah, el-Hikemü'l-Atâiyye."], "10": ["Dilemek ve yapmak", "Ey oğul! Amel bakımından iflas etmiş, mânevî hâllerden mahrum bir kimse olma.", "İmam Gazâlî, Eyyühe'l-Veled.", "Ey iman edenler! Yapmayacağınız şeyleri niçin söylüyorsunuz?", "Kur'ân-ı Kerîm, Saff, 61/2."], "11": ["Değişimin sorumluluğu", "Allah, bir topluluk kendilerinde olanı değiştirmedikçe onların durumunu değiştirmez.", "Kur'ân-ı Kerîm, Ra'd, 13/11.", "Kulun ayağını kaydıran bir kusur, ona zillet ve ihtiyaç şuurunu kazandırırsa; kibir ve üstünlük duygusu doğuran bir itaatten daha hayırlıdır.", "İbn Atâullah, el-Hikemü'l-Atâiyye."], "12": ["Yüksek şahsiyet", "Başlangıcında gayretin ve yönelişin aydınlık olması, sonunun da aydınlık olmasının alâmetidir.", "İbn Atâullah, el-Hikemü'l-Atâiyye.", "Bir işi bitirdiğinde diğerine koyul ve yalnız Rabbine yönel.", "Kur'ân-ı Kerîm, İnşirâh, 94/7-8."], "13": ["Elverişli zamanı bekleme", "Amelleri boş vakitlerin bulunmasına ertelemek, nefsin ahmaklığındandır.", "İbn Atâullah, el-Hikemü'l-Atâiyye.", "Nihayet onlardan birine ölüm gelince, “Rabbim! Beni geri gönder; belki terk ettiğim dünyada salih amel işlerim” der.", "Kur'ân-ı Kerîm, Mü'minûn, 23/99-100."], "14": ["Nasihat ile amel arasındaki mesafe", "Ey oğul! Nasihat etmek kolaydır; onu kabul etmek ise güçtür. Çünkü nasihat, hevâsına uyan kimseye acı gelir.", "İmam Gazâlî, Eyyühe'l-Veled.", "Amelsiz ilim delilik, ilimsiz amel ise hiçbir şeydir.", "İmam Gazâlî, Eyyühe'l-Veled."], "15": ["Geleceğin yükünü bugüne taşıma", "Gelecek günlerin ibadet vazifesini ve musibet elemini bugün tasavvur ederek sabırsızlık göstermek akıl kârı mıdır?", "Bediüzzaman Said Nursî, Sözler, Yirmi Birinci Söz, Üçüncü İkaz; sadeleştirilmiş aktarım.", "Hiç kimse yarın ne kazanacağını bilemez.", "Kur'ân-ı Kerîm, Lokmân, 31/34."], "16": ["Kusurun seni durdurmasın", "Bir kusur meydana geldiğinde ümidin azalması, ameline güvenmenin alâmetlerindendir.", "İbn Atâullah, el-Hikemü'l-Atâiyye.", "Doğru olanı hedefleyiniz, ona yaklaşmaya çalışınız ve müjdeleniniz.", "Hz. Muhammed ﷺ, Buhârî, Rikāk, 18."], "17": ["Bugünün sorumluluğu", "Bugün ilminle amel etmez ve geçmişte kaçırdığın fırsatları telafi etmezsen, yarın geri dönmek isteyenlerden olursun.", "İmam Gazâlî, Eyyühe'l-Veled, anlam aktarımı.", "Onlar, bir kötülük yaptıklarında veya kendilerine zulmettiklerinde Allah'ı hatırlar ve günahlarının bağışlanmasını dilerler; yaptıklarında bile bile ısrar etmezler.", "Kur'ân-ı Kerîm, Âl-i İmrân, 3/135."], "18": ["Gücünün yettiğiyle başlamak", "Size bir şeyi emrettiğimde, gücünüzün yettiği kadarını yerine getiriniz.", "Hz. Muhammed ﷺ, Buhârî, İ'tisâm, 2; Müslim, Hac, 412.", "Allah'ın en sevdiği amel, az da olsa devamlı olanıdır.", "Hz. Muhammed ﷺ, Buhârî, Rikāk, 18; Müslim, Müsâfirîn, 218."], "19": ["Zahmetin kaçınılmazlığı", "Biz insanı gerçekten meşakkat içinde yarattık.", "Kur'ân-ı Kerîm, Beled, 90/4.", "Cennet nefsin hoşlanmadığı şeylerle, cehennem ise şehvetlerle kuşatılmıştır.", "Hz. Muhammed ﷺ, Müslim, Cennet, 1."], "20": ["Nefsin hoşlanmadığı şeyler", "Hoşunuza gitmeyen bir şey sizin için hayırlı, hoşunuza giden bir şey ise sizin için şerli olabilir.", "Kur'ân-ı Kerîm, Bakara, 2/216.", "Nefsin tabiatında arzuları istemek, dünyadan ayrılışı unutmak, itaate karşı tembelliği, boş durmayı, gafleti ve rahatı sevmek vardır.", "İbnü'l-Cevzî, Saydü'l-Hâtır, anlam tercümesi."], "21": ["Nasihatin tesirini korumak", "Öğüt dinlerken meydana gelen kalp yumuşaklığı, öğüt meclisinden ayrıldıktan sonra aynı hâlde kalmaz.", "İbnü'l-Cevzî, Saydü'l-Hâtır, öğütten sonra gafletin geri dönmesi bahsi.", "İman edenlerin kalplerinin Allah'ın zikrine ve inen hakikate karşı yumuşamasının vakti gelmedi mi?", "Kur'ân-ı Kerîm, Hadîd, 57/16."], "22": ["Tembelliği küçük görmemek", "Allah'ım! Acizlikten, tembellikten, korkaklıktan ve cimrilikten sana sığınırım.", "Hz. Muhammed ﷺ, Buhârî, Deavât; Müslim, Zikir ve Dua.", "Geceleyin kalkmak, nefse daha ağır gelir ve sözü daha tesirli kılar.", "Kur'ân-ı Kerîm, Müzzemmil, 73/6."], "23": ["Rahatın ve zorluğun imtihan oluşu", "Sizi bir imtihan olarak hayırla da şerle de deneriz.", "Kur'ân-ı Kerîm, Enbiyâ, 21/35.", "Müminin durumu ne hayret vericidir! Kendisine bir sevinç ulaşırsa şükreder, bir sıkıntı ulaşırsa sabreder; her ikisi de onun için hayırlıdır.", "Hz. Muhammed ﷺ, Müslim, Zühd, 64."], "24": ["Zorluğa karşı direnç", "Yoksa siz, Allah içinizden mücahede edenleri ve sabredenleri ortaya çıkarmadan cennete gireceğinizi mi sandınız?", "Kur'ân-ı Kerîm, Âl-i İmrân, 3/142.", "Şüphesiz zorlukla beraber bir kolaylık vardır.", "Kur'ân-ı Kerîm, İnşirâh, 94/5."], "25": ["Midenin terbiyesi", "İnsan, midesinden daha kötü bir kap doldurmamıştır.", "Hz. Muhammed ﷺ, Tirmizî, Zühd, 47. Hasen-sahih.", "Yiyiniz, içiniz; fakat israf etmeyiniz. Çünkü Allah israf edenleri sevmez.", "Kur'ân-ı Kerîm, A'râf, 7/31."], "26": ["İhtiyaç ile arzu arasındaki fark", "İnsana belini doğrultacak birkaç lokma yeter. Mutlaka daha fazla yiyecekse midesinin üçte birini yemeğe, üçte birini içeceğe, üçte birini nefesine ayırsın.", "Hz. Muhammed ﷺ, Tirmizî, Zühd, 47.", "Yeryüzündeki helal ve temiz nimetlerden yiyin; şeytanın adımlarına uymayın.", "Kur'ân-ı Kerîm, Bakara, 2/168."], "27": ["Bedenin hakkı", "Şüphesiz bedeninin senin üzerinde hakkı vardır; gözünün de senin üzerinde hakkı vardır.", "Hz. Muhammed ﷺ, Buhârî, Savm, 55.", "Allah'ın sana verdiği nimetlerle âhiret yurdunu ara; dünyadan da nasibini unutma.", "Kur'ân-ı Kerîm, Kasas, 28/77."], "28": ["Arzuyu denetleyebilmek", "Oruç bir kalkandır.", "Hz. Muhammed ﷺ, Buhârî, Savm, 2; Müslim, Sıyâm, 162.", "Sevdiğiniz şeylerden infak etmedikçe iyiliğin kemaline erişemezsiniz.", "Kur'ân-ı Kerîm, Âl-i İmrân, 3/92."], "29": ["Ölçülü yaşamak", "Onlar harcadıklarında ne israf ederler ne de cimrilik gösterirler; ikisi arasında ölçülü bir yol tutarlar.", "Kur'ân-ı Kerîm, Furkân, 25/67.", "Zenginlik mal çokluğu değildir; asıl zenginlik gönül zenginliğidir.", "Hz. Muhammed ﷺ, Buhârî, Rikāk, 15; Müslim, Zekât, 120."], "30": ["Nefsi mahrum bırakmak değil, yönetmek", "Ey iman edenler! Allah'ın size helal kıldığı temiz nimetleri kendinize haram kılmayın ve sınırı aşmayın.", "Kur'ân-ı Kerîm, Mâide, 5/87.", "Kim iffetli olmaya çalışırsa Allah onu iffetli kılar; kim sabretmeye çalışırsa Allah ona sabır verir.", "Hz. Muhammed ﷺ, Buhârî, Zekât, 50; Müslim, Zekât, 124."], "31": ["Vakit, hayatın kendisidir", "İnsan zamanının şerefini ve vaktinin kıymetini bilmeli; onun bir anını bile Allah'a yakınlıktan başka bir şey uğruna zayi etmemelidir.", "İbnü'l-Cevzî, Saydü'l-Hâtır, Vaktin Kıymeti bahsi.", "Vakti zayi etmek ölümden daha şiddetlidir. Çünkü vakti zayi etmek seni Allah'tan ve âhiretten, ölüm ise dünyadan ve dünya ehlinden ayırır.", "İbn Kayyim el-Cevziyye, el-Fevâid."], "32": ["Kaybedilen sermaye", "İki nimet vardır ki insanların çoğu onların kıymetini bilmekte aldanmıştır: sağlık ve boş vakit.", "Hz. Muhammed ﷺ, Buhârî, Rikāk, 1.", "Asra yemin olsun ki insan gerçekten ziyan içindedir.", "Kur'ân-ı Kerîm, Asr, 103/1-2."], "33": ["Ömrün manasını bilmek", "Hayatın ne anlama geldiğini bilmeyen birçok insan gördüm. Allah'ın kendilerine geçim genişliği verdiği hâlde günlerinin çoğunu çarşıda insanları seyrederek geçirirler.", "İbnü'l-Cevzî, Saydü'l-Hâtır.", "Allah'ı unutan, bu sebeple Allah'ın da kendilerine kendilerini unutturduğu kimseler gibi olmayın.", "Kur'ân-ı Kerîm, Haşr, 59/19."], "34": ["Zihinsel kuvvetini dağıtma", "Cenâb-ı Hakk'ın sana verdiği sabır kuvvetini, yanlış yerde dağıtmazsan her meşakkate karşı yeterli gelebilir.", "Bediüzzaman Said Nursî, Sözler, Yirmi Birinci Söz; sadeleştirilmiş aktarım.", "Sana şüphe veren şeyi bırak, şüphe vermeyene yönel.", "Hz. Muhammed ﷺ, Tirmizî, Kıyâmet, 60. Hasen-sahih."], "35": ["Her gün son gün olabilir", "Dünyada bir garip yahut bir yolcu gibi ol.", "Hz. Muhammed ﷺ, Buhârî, Rikāk, 3.", "Akşama ulaştığında sabahı, sabaha ulaştığında akşamı bekleme. Sağlığından hastalığın, hayatından ölümün için istifade et.", "Abdullah b. Ömer, Buhârî, Rikāk, 3."], "36": ["Ömrün hesabı", "Gördüğün akranlarının yurtlarından, kardeşlerinin hâllerinden ve sevdiklerinin kabirlerinden daha tesirli hangi nasihat olabilir? Birkaç gün sonra onlar gibi olacağını bilirsin.", "İbnü'l-Cevzî, Saydü'l-Hâtır.", "Kul, ömrünü nerede tükettiğinden, ilmiyle ne yaptığından, malını nereden kazanıp nereye harcadığından ve bedenini nerede yıprattığından sorgulanmadıkça kıyamet günü yerinden ayrılamaz.", "Hz. Muhammed ﷺ, Tirmizî, Kıyâmet, 1. Hasen-sahih."], "37": ["İlimde meleke kazanmak", "İlimlerin öğrenilmesi, ancak tedricî olarak, azar azar ve aşama aşama gerçekleştiğinde faydalı olur.", "İbn Haldûn, Mukaddime, Altıncı Bölüm, Öğretim Usulü bahsi; anlam aktarımı.", "Rabbim! İlmimi artır.", "Kur'ân-ı Kerîm, Tâhâ, 20/114."], "38": ["İlmin nefsin süsü olmaması", "Nice geceleri ilimleri tekrar etmek ve kitapları mütalaa etmek için uykusuz geçirdin. Seni buna sevk eden maksadın ne olduğunu bilmiyorum.", "İmam Gazâlî, Eyyühe'l-Veled.", "Allah'ım! Fayda vermeyen ilimden, huşû duymayan kalpten, doymayan nefisten ve kabul edilmeyen duadan sana sığınırım.", "Hz. Muhammed ﷺ, Müslim, Zikir ve Dua, 73."], "39": ["İlimde tevazu", "Her ilim sahibinin üstünde daha iyi bilen biri vardır.", "Kur'ân-ı Kerîm, Yûsuf, 12/76.", "İlim meclisinde bulunduğun zaman orada yalnızca ilmini ve sevabını artırmak maksadıyla bulun.", "İbn Hazm, el-Ahlâk ve's-Siyer fî Müdâvâti'n-Nüfûs, İlim bahsi."], "40": ["Bilgi ile yetkinlik arasındaki fark", "Bir ilimde maharet kazanmak, o ilmin meselelerini kuşatmayı ve esaslarından ayrıntılarını çıkarabilmeyi sağlayan bir melekenin oluşmasına bağlıdır.", "İbn Haldûn, Mukaddime, Altıncı Bölüm, ilimde meleke kazanılması bahsi; anlam aktarımı.", "Kim ilim elde etmek için bir yola girerse Allah ona cennete giden yolu kolaylaştırır.", "Hz. Muhammed ﷺ, Müslim, Zikir ve Dua, 38."], "41": ["Öğrenmenin zahmetine razı olmak", "Kıymetli olan her şeyin elde edilmesinde zahmet de çok olur.", "İbnü'l-Cevzî, Saydü'l-Hâtır, kıymetli şeylerin elde edilmesindeki zahmet bahsi.", "Bilenlerle bilmeyenler bir olur mu? Ancak akıl sahipleri düşünüp öğüt alırlar.", "Kur'ân-ı Kerîm, Zümer, 39/9."], "42": ["Mesleğin ve ilmin ahlaki gayesi", "Bir topluluğa olan kininiz sizi adaletsizliğe sevk etmesin. Adaletli olun; bu, takvaya daha yakındır.", "Kur'ân-ı Kerîm, Mâide, 5/8.", "Hüküm veren kimse içtihat eder ve isabet ederse iki, içtihat eder ve yanılırsa bir ecir alır.", "Hz. Muhammed ﷺ, Buhârî, İ'tisâm, 21; Müslim, Akdiye, 15."], "43": ["Sabır kazanılan bir meziyettir", "Hiç kimseye sabırdan daha hayırlı ve daha geniş bir nimet verilmemiştir.", "Hz. Muhammed ﷺ, Buhârî, Zekât, 50; Müslim, Zekât, 124.", "Sabredenlere mükâfatları hesapsız olarak verilecektir.", "Kur'ân-ı Kerîm, Zümer, 39/10."], "44": ["Güçlüğün karşısında durabilmek", "Nice küçük topluluklar Allah'ın izniyle büyük topluluklara galip gelmiştir. Allah sabredenlerle beraberdir.", "Kur'ân-ı Kerîm, Bakara, 2/249.", "Sabır, musibetin ilk çarptığı anda gösterilendir.", "Hz. Muhammed ﷺ, Buhârî, Cenâiz, 32; Müslim, Cenâiz, 14."], "45": ["Geçmiş zahmetin mahiyeti", "Geçmiş günlerin zahmeti bugün rahmete dönüşmüştür; elemi gitmiş, lezzeti kalmıştır.", "Bediüzzaman Said Nursî, Sözler, Yirmi Birinci Söz; sadeleştirilmiş aktarım.", "Sabret! Senin sabrın ancak Allah'ın yardımıyladır.", "Kur'ân-ı Kerîm, Nahl, 16/127."], "46": ["Sebatın imtihanı", "İnsanlar, “İman ettik” demeleriyle imtihan edilmeden bırakılacaklarını mı sandılar?", "Kur'ân-ı Kerîm, Ankebût, 29/2.", "Ey iman edenler! Sabredin, sabırda direnç gösterin, hazırlıklı olun ve Allah'a karşı gelmekten sakının ki kurtuluşa eresiniz.", "Kur'ân-ı Kerîm, Âl-i İmrân, 3/200."], "47": ["Ölçülü fakat kesintisiz gayret", "Din kolaylıktır. Kim dini kendisine aşırı derecede zorlaştırırsa din ona galip gelir.", "Hz. Muhammed ﷺ, Buhârî, Îmân, 29.", "Ey Abdullah! Falanca gibi olma. O, gece ibadetine kalkardı; sonra gece ibadetini terk etti.", "Hz. Muhammed ﷺ, Buhârî, Teheccüd, 19."], "48": ["Meşakkatten kaçmamak", "Sabret; çünkü Allah güzel davrananların mükâfatını zayi etmez.", "Kur'ân-ı Kerîm, Hûd, 11/115.", "Sana isabet eden musibetlere sabret. Şüphesiz bunlar azim ve kararlılık gerektiren işlerdendir.", "Kur'ân-ı Kerîm, Lokmân, 31/17."], "49": ["Gerçek kuvvet", "Pehlivan, güreşte başkalarını yenen kimse değildir. Asıl güçlü kimse, öfkelendiğinde nefsine hâkim olandır.", "Hz. Muhammed ﷺ, Buhârî, Edeb, 76; Müslim, Birr, 107.", "Onlar öfkelerini yutarlar ve insanları affederler. Allah iyilik edenleri sever.", "Kur'ân-ı Kerîm, Âl-i İmrân, 3/134."], "50": ["Huylar değiştirilebilir", "Kusurlarımdan biri öfkede aşırılıktı. Onu tedavi etmeye devam ettim; nihayet öfkemi söz ve davranışlarımla açığa vurmaktan vazgeçtim.", "İbn Hazm, el-Ahlâk ve's-Siyer, kendi kusurlarının tedavisini anlattığı bölüm.", "Sende Allah'ın sevdiği iki özellik vardır: yumuşak huyluluk ve acele etmemek.", "Hz. Muhammed ﷺ, Müslim, Îmân, 25."], "51": ["Düşüncelerin doğruluğunu sorgulamak", "Hakkında bilgin bulunmayan şeyin ardına düşme. Çünkü kulak, göz ve kalp, bunların hepsi sorumludur.", "Kur'ân-ı Kerîm, İsrâ, 17/36.", "Zandan sakının. Çünkü zan, sözlerin en yalan olanıdır.", "Hz. Muhammed ﷺ, Buhârî, Edeb, 58; Müslim, Birr, 28."], "52": ["İlgisiz düşünce ve meşguliyetleri terk etmek", "Kişinin kendisini ilgilendirmeyen şeyleri terk etmesi, Müslümanlığının güzelliğindendir.", "Hz. Muhammed ﷺ, Tirmizî, Zühd, 11. Rivayet, hadis âlimlerince hasen kabul edilmiştir.", "Onlar boş ve faydasız şeylerden yüz çevirirler.", "Kur'ân-ı Kerîm, Mü'minûn, 23/3."], "53": ["Fevrilikten uzaklaşmak", "İnsan hayrı ister gibi şerri de ister. İnsan çok acelecidir.", "Kur'ân-ı Kerîm, İsrâ, 17/11.", "Yumuşaklık hangi şeyde bulunursa onu güzelleştirir; hangi şeyden çıkarılırsa onu çirkinleştirir.", "Hz. Muhammed ﷺ, Müslim, Birr, 78."], "54": ["Pişmanlığı faydalı hâle getirmek", "Başına bir şey gelirse, “Keşke şöyle yapsaydım, böyle olurdu” deme. “Allah takdir etti ve dilediğini yaptı” de. Çünkü “keşke” sözü şeytanın işine kapı açar.", "Hz. Muhammed ﷺ, Müslim, Kader, 34.", "Allah hiç kimseye gücünün yettiğinden fazlasını yüklemez.", "Kur'ân-ı Kerîm, Bakara, 2/286."], "55": ["Kendini hesaba çekmek", "Ey iman edenler! Allah'tan sakının. Her nefis yarın için ne hazırladığına baksın.", "Kur'ân-ı Kerîm, Haşr, 59/18.", "Kusurlarını bilen aklım, nefsimle mücadele etti; nihayet kendini beğenmişliğim giderildi.", "İbn Hazm, el-Ahlâk ve's-Siyer, kendi kusurlarının tedavisi bahsi; anlam tercümesi."], "56": ["Niyetin istikameti", "Ameller ancak niyetlere göredir. Herkese ancak niyet ettiği şey vardır.", "Hz. Muhammed ﷺ, Buhârî, Bed'ü'l-Vahy, 1; Müslim, İmâre, 155.", "Ameller birtakım suretlerden ibarettir; onların ruhu ise içlerinde bulunan ihlas sırrıdır.", "İbn Atâullah, el-Hikemü'l-Atâiyye."], "57": ["Kendini beğenme tehlikesi", "Kendinizi temize çıkarmayın. Kimin takva sahibi olduğunu en iyi Allah bilir.", "Kur'ân-ı Kerîm, Necm, 53/32.", "Bazen sana itaat kapısını açar, fakat kabul kapısını açmaz; bazen de bir günaha düşmeni takdir eder ve o günah Allah'a ulaşmana vesile olur. (Buradaki mana, günahın ardından meydana gelen samimi tövbenin, kibir doğuran bir ibadetten daha hayırlı olabilmesidir.)", "İbn Atâullah, el-Hikemü'l-Atâiyye."], "58": ["Görünüşün değil, hakikatin peşinde olmak", "Allah sizin suretlerinize ve mallarınıza değil, kalplerinize ve amellerinize bakar.", "Hz. Muhammed ﷺ, Müslim, Birr, 34.", "İnsanların, yapmadıkları şeylerden dolayı övülmekten hoşlananlarını azaptan kurtulmuş sanma.", "Kur'ân-ı Kerîm, Âl-i İmrân, 3/188."], "59": ["İlim ve şahsiyet arasındaki bütünlük", "Size ilim verdikten sonra onu başkalarına öğretip kendinizi unutuyor musunuz? Hiç akletmez misiniz?", "Kur'ân-ı Kerîm, Bakara, 2/44'ün ana fikri. Ayetin doğrudan anlamı, insanlara iyiliği emrederken kendini unutmamak üzerinedir.", "Hiçbiriniz, kendisi için sevdiğini kardeşi için de sevmedikçe kâmil manada iman etmiş olmaz.", "Hz. Muhammed ﷺ, Buhârî, Îmân, 7; Müslim, Îmân, 71."], "60": ["Kusurlar karşısında ümidini korumak", "Ey kendilerine karşı aşırı giden kullarım! Allah'ın rahmetinden ümidinizi kesmeyin.", "Kur'ân-ı Kerîm, Zümer, 39/53.", "Allah, kulunun tövbesine, çölde kaybettiği bineğini yeniden bulan bir kimsenin sevincinden daha çok sevinir.", "Hz. Muhammed ﷺ, Müslim, Tevbe, 7."], "61": ["Dünyaya geliş gayesi", "Sizi boş yere yarattığımızı ve bize döndürülmeyeceğinizi mi sandınız?", "Kur'ân-ı Kerîm, Mü'minûn, 23/115.", "O, hanginizin daha güzel amel işleyeceğini sınamak için ölümü ve hayatı yaratandır.", "Kur'ân-ı Kerîm, Mülk, 67/2."], "62": ["Tabiatın ve alışkanlıkların inşası", "İnsan, tabiat ve mizacından ziyade alışkanlıklarının ve kendisine ülfet ettiği şeylerin eseridir.", "İbn Haldûn, Mukaddime, bedevî ve hadarî hayatın insan üzerindeki tesirleri bahsi; anlam tercümesi.", "Mümin aynı delikten iki defa sokulmaz.", "Hz. Muhammed ﷺ, Buhârî, Edeb, 83; Müslim, Zühd, 63."], "63": ["Şahsiyetin adaletle kemale ermesi", "Ey iman edenler! Kendinizin, anne babanızın ve yakınlarınızın aleyhine bile olsa, Allah için şahitlik ederek adaleti titizlikle ayakta tutan kimseler olun.", "Kur'ân-ı Kerîm, Nisâ, 4/135.", "Allah size emanetleri ehline vermenizi ve insanlar arasında hükmettiğinizde adaletle hükmetmenizi emreder.", "Kur'ân-ı Kerîm, Nisâ, 4/58."], "64": ["Hayatın bütününde istikamet", "Allah'a iman ettim de, sonra dosdoğru ol.", "Hz. Muhammed ﷺ, Müslim, Îmân, 62.", "Emrolunduğun gibi dosdoğru ol.", "Kur'ân-ı Kerîm, Hûd, 11/112."], "65": ["Son nefese kadar gayret", "Sana yakîn, yani ölüm gelinceye kadar Rabbine kulluk et.", "Kur'ân-ı Kerîm, Hicr, 15/99.", "Ameller, sonlarına göre değerlendirilir.", "Hz. Muhammed ﷺ, Buhârî, Kader, 5."], "66": ["İradenin kullukla kemale ermesi", "De ki: Şüphesiz benim namazım, ibadetlerim, hayatım ve ölümüm âlemlerin Rabbi Allah içindir.", "Kur'ân-ı Kerîm, En'âm, 6/162.", "Ey huzura kavuşmuş nefis! Rabbine, O'ndan razı olmuş ve O'nun rızasını kazanmış olarak dön. Kullarımın arasına katıl ve cennetime gir.", "Kur'ân-ı Kerîm, Fecr, 89/27-30."]};
@@ -579,18 +582,37 @@
       function createInitialState() {
         return { userName: 'Emirhan BAHAR', startDate: '2026-12-10', activeDay: 1, darkMode: false, habits: JSON.parse(JSON.stringify(DEFAULT_HABITS)), logs: {}, journals: {}, reflections: {}, focusSessions: 0 };
       }
-      function loadState() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          return raw ? { ...createInitialState(), ...JSON.parse(raw) } : createInitialState();
-        } catch (e) { return createInitialState(); }
+      function getCalendarTodayDay(s = state) {
+        const p = (s.startDate || '2026-12-10').split('-').map(Number);
+        const start = new Date(p[0], (p[1] || 12) - 1, p[2] || 10);
+        const now = new Date();
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const diff = Math.floor((today - start) / 86400000) + 1;
+        return Math.max(1, Math.min(TOTAL_DAYS, diff));
+      }
+      function isFutureDay(day, s = state) {
+        return day > getCalendarTodayDay(s);
       }
 
-      let state = loadState(), currentTab = 'today', currentCategory = 'Tümü', trendChartInstance = null, habitBarChartInstance = null;
-      let timerTotalSeconds = 3000, timerRemaining = 3000, timerInterval = null, timerRunning = false;
+      function loadState(uid = null) {
+        try {
+          const raw = localStorage.getItem(getStorageKey(uid)) || (!uid ? localStorage.getItem(LEGACY_STORAGE_KEY) : null);
+          const s = raw ? { ...createInitialState(), ...JSON.parse(raw) } : createInitialState();
+          s.activeDay = getCalendarTodayDay(s);
+          return s;
+        } catch (e) {
+          const s = createInitialState();
+          s.activeDay = getCalendarTodayDay(s);
+          return s;
+        }
+      }
+
+      let currentUser = null;
+      let state = loadState(null), currentTab = 'today', currentCategory = 'Tümü', trendChartInstance = null, habitBarChartInstance = null;
+      let timerTotalSeconds = 3000, timerRemaining = 3000, timerInterval = null, timerRunning = false, timerEndTime = null;
 
       const isFirebaseConfigured = FIREBASE_CONFIG.apiKey && !FIREBASE_CONFIG.apiKey.startsWith('BURAYA_');
-      let auth = null, db = null, currentUser = null, unsubSnapshot = null, syncTimeout = null;
+      let auth = null, db = null, unsubSnapshot = null, syncTimeout = null, pendingCloudPatch = {};
 
       function updateAuthUI() {
         const dot = document.getElementById('auth-dot'), label = document.getElementById('auth-btn-label'), badge = document.getElementById('cloud-sync-badge');
@@ -607,13 +629,23 @@
         }
       }
 
-      function saveState(skipCloud = false) {
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      function saveState(skipCloud = false, patch = null) {
+        try { localStorage.setItem(getStorageKey(currentUser?.uid), JSON.stringify(state)); } catch (e) {}
         if (!skipCloud && currentUser && db) {
+          if (patch && typeof patch === 'object') {
+            Object.assign(pendingCloudPatch, patch);
+          } else {
+            pendingCloudPatch.__fullSync = true;
+          }
           clearTimeout(syncTimeout);
           syncTimeout = setTimeout(() => {
-            db.collection('users').doc(currentUser.uid).set({ ...state, updatedAt: firebase.firestore.FieldValue.serverTimestamp() })
-              .catch(() => showToast('Bulut kaydı sırasında hata oluştu.', 'warn'));
+            const docRef = db.collection('users').doc(currentUser.uid);
+            const useFull = pendingCloudPatch.__fullSync;
+            const payload = useFull ? { ...state } : { ...pendingCloudPatch };
+            pendingCloudPatch = {};
+            payload.updatedAt = firebase.firestore.FieldValue.serverTimestamp();
+            const op = useFull ? docRef.set(payload, { merge: true }) : docRef.update(payload).catch(() => docRef.set({ ...state, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true }));
+            Promise.resolve(op).catch(() => showToast('Bulut kaydı sırasında hata oluştu.', 'warn'));
           }, 350);
         }
       }
@@ -624,6 +656,7 @@
           if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
           auth = firebase.auth(); db = firebase.firestore();
           auth.onAuthStateChanged(async (user) => {
+            const prevUid = currentUser?.uid || null;
             currentUser = user; updateAuthUI();
             if (unsubSnapshot) { unsubSnapshot(); unsubSnapshot = null; }
             if (user) {
@@ -633,19 +666,35 @@
                 if (snap.exists) {
                   const data = snap.data(); delete data.updatedAt;
                   state = { ...createInitialState(), ...data };
+                  state.activeDay = getCalendarTodayDay(state);
                   saveState(true); applyTheme(); renderAllActiveViews();
                   showToast('Bulut verilerin yüklendi!', 'success');
                 } else {
+                  const localSeed = loadState(user.uid);
+                  state = localSeed;
                   await docRef.set({ ...state, updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
+                  saveState(true); applyTheme(); renderAllActiveViews();
                   showToast('Mevcut verilerin buluta aktarıldı!', 'success');
                 }
               } catch (err) { showToast('Veri okuma hatası: Firestore kurallarını kontrol et.', 'warn'); }
               unsubSnapshot = docRef.onSnapshot((docSnap) => {
                 if (!docSnap.exists || docSnap.metadata.hasPendingWrites) return;
+                const activeEl = document.activeElement;
+                const isTyping = activeEl && (activeEl.tagName === 'TEXTAREA' || (activeEl.tagName === 'INPUT' && activeEl.type === 'text'));
+                const activeId = isTyping ? activeEl.id : null;
+                const activeVal = isTyping ? activeEl.value : null;
                 const remote = docSnap.data(); delete remote.updatedAt;
-                state = { ...createInitialState(), ...remote };
+                const keptDay = state.activeDay;
+                state = { ...createInitialState(), ...remote, activeDay: keptDay };
                 saveState(true); applyTheme(); renderAllActiveViews();
+                if (activeId && document.getElementById(activeId)) {
+                  const el = document.getElementById(activeId);
+                  el.value = activeVal; el.focus();
+                }
               });
+            } else if (prevUid) {
+              state = loadState(null);
+              applyTheme(); renderAllActiveViews();
             }
           });
         } catch (e) { updateAuthUI(); }
@@ -781,7 +830,7 @@
             <div class="habit-card rounded-2xl border p-4 sm:p-5 shadow-sm flex flex-col justify-between gap-3 ${isDone ? 'bg-sage-50/70 dark:bg-sage-900/20 border-sage-500/60 dark:border-sage-700' : 'bg-white dark:bg-stone-900 border-stone-200/80 dark:border-stone-800'}">
               <div class="flex items-start justify-between gap-3">
                 <div class="flex items-start gap-3 min-w-0">
-                  <button data-toggle-habit="${h.id}" class="mt-0.5 w-7 h-7 rounded-xl border-2 flex items-center justify-center shrink-0 transition-colors ${isDone ? 'bg-sage-700 border-sage-700 text-white' : 'border-stone-300 dark:border-stone-600 hover:border-sage-500'}">${isDone ? '<i data-lucide="check" class="w-4 h-4"></i>' : ''}</button>
+                  <button data-toggle-habit="${h.id}" ${isFutureDay(state.activeDay) ? 'title="Gelecek gün henüz gelmedi"' : ''} class="mt-0.5 w-7 h-7 rounded-xl border-2 flex items-center justify-center shrink-0 transition-colors ${isFutureDay(state.activeDay) ? 'opacity-40 cursor-not-allowed border-stone-300 dark:border-stone-700' : isDone ? 'bg-sage-700 border-sage-700 text-white' : 'border-stone-300 dark:border-stone-600 hover:border-sage-500'}">${isDone ? '<i data-lucide="check" class="w-4 h-4"></i>' : ''}</button>
                   <div class="min-w-0">
                     <div class="flex items-center gap-1.5 flex-wrap"><span class="text-base">${h.emoji}</span><h4 class="font-bold text-sm sm:text-base ${isDone ? 'line-through text-stone-500 dark:text-stone-400' : ''}">${escapeHtml(h.title)}</h4></div>
                     <p class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">${escapeHtml(h.target)}</p>
@@ -1058,6 +1107,7 @@
         }
         const toggleBtn = e.target.closest('[data-toggle-habit]');
         if (toggleBtn) {
+          if (isFutureDay(state.activeDay)) { showToast('Gelecek günler henüz gelmedi; günü geldiğinde işaretleyebilirsin.', 'warn'); return; }
           const id = toggleBtn.dataset.toggleHabit, log = getDayLog(state.activeDay), idx = log.completed.indexOf(id);
           if (idx >= 0) log.completed.splice(idx, 1);
           else {
@@ -1067,9 +1117,9 @@
               showToast(`${state.activeDay}. Günün tüm alışkanlıkları tamamlandı!`, 'success');
             }
           }
-          saveState(); renderTodayTab(); return;
+          saveState(false, { [`logs.${state.activeDay}`]: state.logs[state.activeDay] }); renderTodayTab(); return;
         }
-        const moodBtn = e.target.closest('.mood-btn'); if (moodBtn) { getJournalEntry(state.activeDay).mood = Number(moodBtn.dataset.mood); saveState(); renderQuickJournal(); return; }
+        const moodBtn = e.target.closest('.mood-btn'); if (moodBtn) { getJournalEntry(state.activeDay).mood = Number(moodBtn.dataset.mood); saveState(false, { [`journals.${state.activeDay}`]: state.journals[state.activeDay] }); renderQuickJournal(); return; }
         const jumpBtn = e.target.closest('[data-jump-day]'); if (jumpBtn) { state.activeDay = Number(jumpBtn.dataset.jumpDay); saveState(); switchTab('today'); renderTodayTab(); return; }
         const jumpVakit = e.target.closest('[data-jump-vakit]'); if (jumpVakit) { state.activeDay = Number(jumpVakit.dataset.jumpVakit); saveState(); renderVakitTab(); renderHeaderAndKPIs(); return; }
         const jDayBtn = e.target.closest('[data-journal-day]'); if (jDayBtn) { state.activeDay = Number(jDayBtn.dataset.journalDay); saveState(); renderJournalTab(); renderHeaderAndKPIs(); return; }
@@ -1094,48 +1144,56 @@
       document.addEventListener('input', (e) => {
         if (e.target.matches('[data-habit-note]')) {
           const log = getDayLog(state.activeDay); if (!log.notes) log.notes = {};
-          log.notes[e.target.dataset.habitNote] = e.target.value; saveState();
+          log.notes[e.target.dataset.habitNote] = e.target.value;
+          saveState(false, { [`logs.${state.activeDay}`]: state.logs[state.activeDay] });
         }
       });
       document.getElementById('quick-journal-input').addEventListener('input', (e) => {
         const entry = getJournalEntry(state.activeDay); entry.quick = e.target.value; entry.updatedAt = new Date().toISOString();
-        saveState(); document.getElementById('quick-note-status').textContent = 'Kaydedildi ✓';
+        saveState(false, { [`journals.${state.activeDay}`]: state.journals[state.activeDay] });
+        document.getElementById('quick-note-status').textContent = 'Kaydedildi ✓';
       });
-      document.getElementById('btn-prev-day').addEventListener('click', () => { if (state.activeDay > 1) { state.activeDay--; saveState(); renderTodayTab(); } });
-      document.getElementById('btn-next-day').addEventListener('click', () => { if (state.activeDay < TOTAL_DAYS) { state.activeDay++; saveState(); renderTodayTab(); } });
-      document.getElementById('btn-vakit-prev').addEventListener('click', () => { if (state.activeDay > 1) { state.activeDay--; saveState(); renderVakitTab(); renderHeaderAndKPIs(); } });
-      document.getElementById('btn-vakit-next').addEventListener('click', () => { if (state.activeDay < TOTAL_DAYS) { state.activeDay++; saveState(); renderVakitTab(); renderHeaderAndKPIs(); } });
+      document.getElementById('btn-prev-day').addEventListener('click', () => { if (state.activeDay > 1) { state.activeDay--; saveState(true); renderTodayTab(); } });
+      document.getElementById('btn-next-day').addEventListener('click', () => { if (state.activeDay < TOTAL_DAYS) { state.activeDay++; saveState(true); renderTodayTab(); } });
+      document.getElementById('btn-vakit-prev').addEventListener('click', () => { if (state.activeDay > 1) { state.activeDay--; saveState(true); renderVakitTab(); renderHeaderAndKPIs(); } });
+      document.getElementById('btn-vakit-next').addEventListener('click', () => { if (state.activeDay < TOTAL_DAYS) { state.activeDay++; saveState(true); renderVakitTab(); renderHeaderAndKPIs(); } });
 
       // Vakit morning & evening actions
       document.getElementById('btn-morning-complete').addEventListener('click', () => {
+        if (isFutureDay(state.activeDay)) { showToast('Gelecek günün vakti henüz gelmedi.', 'warn'); return; }
         const ref = getReflectionEntry(state.activeDay);
         ref.morning.done = !ref.morning.done;
         if (ref.morning.done) {
           ref.morning.time = document.getElementById('morning-time-input').value || nowTimeStr();
           showToast(`Sabah vakti (${ref.morning.time}) kaydedildi! +10 XP`, 'success');
         }
-        saveState(); renderVakitTab(); renderHeaderAndKPIs();
+        saveState(false, { [`reflections.${state.activeDay}`]: state.reflections[state.activeDay] }); renderVakitTab(); renderHeaderAndKPIs();
       });
       document.getElementById('btn-evening-complete').addEventListener('click', () => {
+        if (isFutureDay(state.activeDay)) { showToast('Gelecek günün vakti henüz gelmedi.', 'warn'); return; }
         const ref = getReflectionEntry(state.activeDay);
         ref.evening.done = !ref.evening.done;
         if (ref.evening.done) {
           ref.evening.time = document.getElementById('evening-time-input').value || nowTimeStr();
           showToast(`Akşam vakti (${ref.evening.time}) kaydedildi! +10 XP`, 'success');
         }
-        saveState(); renderVakitTab(); renderHeaderAndKPIs();
+        saveState(false, { [`reflections.${state.activeDay}`]: state.reflections[state.activeDay] }); renderVakitTab(); renderHeaderAndKPIs();
       });
       document.getElementById('morning-time-input').addEventListener('change', (e) => {
-        getReflectionEntry(state.activeDay).morning.time = e.target.value; saveState();
+        getReflectionEntry(state.activeDay).morning.time = e.target.value;
+        saveState(false, { [`reflections.${state.activeDay}`]: state.reflections[state.activeDay] });
       });
       document.getElementById('evening-time-input').addEventListener('change', (e) => {
-        getReflectionEntry(state.activeDay).evening.time = e.target.value; saveState();
+        getReflectionEntry(state.activeDay).evening.time = e.target.value;
+        saveState(false, { [`reflections.${state.activeDay}`]: state.reflections[state.activeDay] });
       });
       document.getElementById('morning-note-input').addEventListener('input', (e) => {
-        getReflectionEntry(state.activeDay).morning.note = e.target.value; saveState();
+        getReflectionEntry(state.activeDay).morning.note = e.target.value;
+        saveState(false, { [`reflections.${state.activeDay}`]: state.reflections[state.activeDay] });
       });
       document.getElementById('evening-note-input').addEventListener('input', (e) => {
-        getReflectionEntry(state.activeDay).evening.note = e.target.value; saveState();
+        getReflectionEntry(state.activeDay).evening.note = e.target.value;
+        saveState(false, { [`reflections.${state.activeDay}`]: state.reflections[state.activeDay] });
       });
       document.getElementById('vakit-archive-search').addEventListener('input', () => renderVakitTab());
 
@@ -1169,7 +1227,7 @@
         entry.study = document.getElementById('j-study').value;
         entry.tomorrow = document.getElementById('j-tomorrow').value;
         entry.updatedAt = new Date().toISOString();
-        saveState(); renderJournalTab(); showToast('Günlük kaydın kaydedildi!', 'success');
+        saveState(false, { [`journals.${state.activeDay}`]: state.journals[state.activeDay] }); renderJournalTab(); showToast('Günlük kaydın kaydedildi!', 'success');
       });
       document.getElementById('journal-search').addEventListener('input', () => renderJournalTab());
 
@@ -1177,9 +1235,14 @@
         if (timerRunning) stopTimer();
         else {
           timerRunning = true;
+          timerEndTime = Date.now() + timerRemaining * 1000;
           document.getElementById('btn-timer-toggle').innerHTML = `<i data-lucide="pause" class="w-3.5 h-3.5"></i><span>Duraklat</span>`;
           lucide.createIcons();
-          timerInterval = setInterval(() => { timerRemaining--; updateTimerDisplay(); if (timerRemaining <= 0) completeTimerSession(); }, 1000);
+          timerInterval = setInterval(() => {
+            timerRemaining = Math.max(0, Math.ceil((timerEndTime - Date.now()) / 1000));
+            updateTimerDisplay();
+            if (timerRemaining <= 0) completeTimerSession();
+          }, 500);
         }
       });
       document.getElementById('btn-timer-reset').addEventListener('click', () => { stopTimer(); timerRemaining = timerTotalSeconds; updateTimerDisplay(); });
@@ -1188,1234 +1251,9 @@
       document.getElementById('btn-save-journey-settings').addEventListener('click', () => {
         state.startDate = document.getElementById('setting-start-date').value || '2026-12-10';
         state.userName = document.getElementById('setting-user-name').value.trim() || 'Emirhan BAHAR';
-        saveState(); renderHeaderAndKPIs(); showToast('Yolculuk ayarları güncellendi.', 'success');
-      });
-
-      document.getElementById('btn-export-json').addEventListener('click', () => {
-        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob), a = document.createElement('a');
-        a.href = url; a.download = `emirhan-66-gun-yedek-${state.activeDay}-gun.json`; a.click(); URL.revokeObjectURL(url);
-        showToast('Yedek dosyası indirildi.', 'success');
-      });
-
-      document.getElementById('input-import-json').addEventListener('change', (e) => {
-        const file = e.target.files[0]; if (!file) return;
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          try {
-            const imported = JSON.parse(ev.target.result);
-            if (!imported.habits || !imported.logs) throw new Error();
-            state = { ...createInitialState(), ...imported };
-            saveState(); applyTheme(); renderTodayTab(); renderSettingsTab(); showToast('Yedek başarıyla yüklendi!', 'success');
-          } catch { showToast('Geçersiz yedek dosyası.', 'warn'); }
-        };
-        reader.readAsText(file); e.target.value = '';
-      });
-
-      document.getElementById('btn-reset-all').addEventListener('click', () => document.getElementById('confirm-modal').classList.remove('hidden'));
-      document.getElementById('btn-cancel-reset').addEventListener('click', () => document.getElementById('confirm-modal').classList.add('hidden'));
-      document.getElementById('btn-confirm-reset').addEventListener('click', () => {
-        state = createInitialState(); saveState(); applyTheme();
-        document.getElementById('confirm-modal').classList.add('hidden'); switchTab('today'); renderTodayTab(); showToast('Tüm veriler sıfırlandı.');
-      });
-      document.getElementById('btn-open-source').addEventListener('click', () => document.getElementById('opensource-modal').classList.remove('hidden'));
-      document.getElementById('btn-close-os-modal').addEventListener('click', () => document.getElementById('opensource-modal').classList.add('hidden'));
-
-      applyTheme(); switchTab('today'); renderTodayTab(); updateTimerDisplay(); initFirebase();
-    })();
-  </script>
-</body>
-</html><!DOCTYPE html>
-<html lang="tr" class="scroll-smooth">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>66 Gün — Emirhan BAHAR | Kişisel Gelişim ve Vakit Tefekkürü</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'] },
-          colors: {
-            paper: '#FAF9F6',
-            ink: '#1C1917',
-            sage: { 50: '#F0FDF9', 100: '#CCFBF1', 500: '#14B8A6', 600: '#0D9488', 700: '#0F766E', 800: '#115E59' }
-          }
-        }
-      }
-    };
-  </script>
-  <style>
-    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
-    .habit-card { transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease; }
-    .habit-card:hover { transform: translateY(-1px); }
-    .day-cell { transition: transform 0.12s ease, background-color 0.15s ease; }
-    .day-cell:hover { transform: scale(1.12); }
-    @keyframes pop { 0% { transform: scale(0.92); } 50% { transform: scale(1.06); } 100% { transform: scale(1); } }
-    .animate-pop { animation: pop 0.25s ease-out; }
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(120, 113, 108, 0.25); border-radius: 9999px; }
-  </style>
-</head>
-<body class="bg-paper text-ink dark:bg-stone-950 dark:text-stone-100 min-h-screen flex flex-col transition-colors duration-200">
-
-  <header class="sticky top-0 z-30 backdrop-blur-md bg-paper/90 dark:bg-stone-950/90 border-b border-stone-200/80 dark:border-stone-800">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3 min-w-0">
-        <div class="w-9 h-9 rounded-xl bg-sage-700 text-white flex items-center justify-center font-bold text-sm shadow-sm shrink-0">66</div>
-        <div class="min-w-0">
-          <div class="flex items-center gap-2">
-            <h1 class="font-bold text-sm sm:text-base tracking-tight truncate">Emirhan BAHAR</h1>
-            <span id="header-level-badge" class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">Seviye 1 · Yolcu</span>
-          </div>
-          <p id="header-subtitle" class="text-xs text-stone-500 dark:text-stone-400 truncate">1. Gün / 66 · Kurulum Fazı</p>
-        </div>
-      </div>
-
-      <nav class="hidden lg:flex items-center gap-1 bg-stone-100 dark:bg-stone-900 p-1 rounded-xl border border-stone-200/70 dark:border-stone-800">
-        <button data-tab="today" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">Bugün</button>
-        <button data-tab="vakit" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">Vakit &amp; Tefekkür</button>
-        <button data-tab="map" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">66 Gün Haritası</button>
-        <button data-tab="journal" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">Günlük &amp; Muhasebe</button>
-        <button data-tab="analytics" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">Analiz &amp; Rozetler</button>
-        <button data-tab="settings" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">Alışkanlıklar</button>
-      </nav>
-
-      <div class="flex items-center gap-2 shrink-0">
-        <button id="btn-auth-action" class="px-2.5 py-1.5 rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 hover:bg-stone-100 dark:hover:bg-stone-800 text-xs font-semibold flex items-center gap-1.5 transition-colors">
-          <span id="auth-dot" class="w-2 h-2 rounded-full bg-stone-400"></span>
-          <span id="auth-btn-label" class="hidden sm:inline">Google ile Giriş</span>
-          <span class="sm:hidden">Giriş</span>
-        </button>
-        <button id="btn-open-source" title="Açık Kaynak Bilgisi" class="p-2 rounded-xl border border-stone-200 dark:border-stone-800 hover:bg-stone-100 dark:hover:bg-stone-900 text-stone-600 dark:text-stone-300 transition-colors">
-          <i data-lucide="code-2" class="w-4 h-4"></i>
-        </button>
-        <button id="btn-theme-toggle" title="Tema Değiştir" class="p-2 rounded-xl border border-stone-200 dark:border-stone-800 hover:bg-stone-100 dark:hover:bg-stone-900 text-stone-600 dark:text-stone-300 transition-colors">
-          <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
-          <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
-        </button>
-        <button id="btn-mobile-menu" class="lg:hidden p-2 rounded-xl border border-stone-200 dark:border-stone-800 hover:bg-stone-100 dark:hover:bg-stone-900 text-stone-700 dark:text-stone-200" aria-label="Menüyü Aç">
-          <i data-lucide="menu" class="w-4 h-4"></i>
-        </button>
-      </div>
-    </div>
-
-    <div id="mobile-nav" class="hidden lg:hidden border-t border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-950 px-4 py-2">
-      <div class="grid grid-cols-2 gap-1.5">
-        <button data-tab="today" class="nav-btn px-3 py-2 rounded-lg text-xs font-semibold text-left">Bugün</button>
-        <button data-tab="vakit" class="nav-btn px-3 py-2 rounded-lg text-xs font-semibold text-left">Vakit &amp; Tefekkür</button>
-        <button data-tab="map" class="nav-btn px-3 py-2 rounded-lg text-xs font-semibold text-left">66 Gün Haritası</button>
-        <button data-tab="journal" class="nav-btn px-3 py-2 rounded-lg text-xs font-semibold text-left">Günlük &amp; Muhasebe</button>
-        <button data-tab="analytics" class="nav-btn px-3 py-2 rounded-lg text-xs font-semibold text-left">Analiz &amp; Rozetler</button>
-        <button data-tab="settings" class="nav-btn px-3 py-2 rounded-lg text-xs font-semibold text-left">Alışkanlıklar &amp; Yedekleme</button>
-      </div>
-    </div>
-  </header>
-
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
-    <!-- TAB 1: BUGÜN -->
-    <section id="tab-today" class="tab-panel space-y-6">
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <div class="lg:col-span-2 bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800 p-5 sm:p-6 shadow-sm flex flex-col justify-between gap-4">
-          <div class="flex flex-wrap items-start justify-between gap-3">
-            <div>
-              <div class="flex flex-wrap items-center gap-2 mb-2">
-                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-sage-50 text-sage-700 dark:bg-sage-800/30 dark:text-sage-100">
-                  <span class="w-1.5 h-1.5 rounded-full bg-sage-600"></span>
-                  <span id="phase-label">Faz 1: Başlangıç &amp; Direnç (1–22. Gün)</span>
-                </div>
-                <span id="cloud-sync-badge" class="text-[11px] font-medium text-stone-400">Yerel Kayıt</span>
-              </div>
-              <h2 id="greeting-title" class="text-xl sm:text-2xl font-bold tracking-tight">Hoş geldin, Emirhan</h2>
-              <p id="daily-wisdom" class="text-sm text-stone-500 dark:text-stone-400 mt-1">"İstikrar, küçük adımların her gün yeniden seçilmesidir."</p>
-            </div>
-            <div class="flex items-center gap-1.5 bg-stone-100 dark:bg-stone-800 p-1 rounded-xl border border-stone-200/70 dark:border-stone-700">
-              <button id="btn-prev-day" class="p-1.5 rounded-lg hover:bg-white dark:hover:bg-stone-700 text-stone-600 dark:text-stone-300 transition-colors" title="Önceki Gün"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
-              <div class="px-2.5 text-center">
-                <div id="active-day-display" class="text-xs font-bold">1. Gün</div>
-                <div id="active-date-display" class="text-[11px] text-stone-500 dark:text-stone-400">10 Ara 2026</div>
-              </div>
-              <button id="btn-next-day" class="p-1.5 rounded-lg hover:bg-white dark:hover:bg-stone-700 text-stone-600 dark:text-stone-300 transition-colors" title="Sonraki Gün"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
-            </div>
-          </div>
-
-          <div class="space-y-2">
-            <div class="flex items-center justify-between text-xs font-medium">
-              <span class="text-stone-600 dark:text-stone-300">Günün Tamamlanma Durumu</span>
-              <span id="today-progress-text" class="font-bold text-sage-700 dark:text-sage-500">0 / 7 (%0)</span>
-            </div>
-            <div class="w-full h-3 bg-stone-100 dark:bg-stone-800 rounded-full overflow-hidden">
-              <div id="today-progress-bar" class="h-full bg-gradient-to-r from-sage-600 to-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-3 gap-3 pt-1">
-            <div class="bg-stone-50 dark:bg-stone-800/60 rounded-xl p-3 border border-stone-200/50 dark:border-stone-700/50">
-              <div class="text-[11px] text-stone-500 dark:text-stone-400 font-medium">Güncel Seri</div>
-              <div id="kpi-streak" class="text-lg font-bold mt-0.5">0 Gün</div>
-            </div>
-            <div class="bg-stone-50 dark:bg-stone-800/60 rounded-xl p-3 border border-stone-200/50 dark:border-stone-700/50">
-              <div class="text-[11px] text-stone-500 dark:text-stone-400 font-medium">Toplam Puan (XP)</div>
-              <div id="kpi-xp" class="text-lg font-bold mt-0.5">0 XP</div>
-            </div>
-            <div class="bg-stone-50 dark:bg-stone-800/60 rounded-xl p-3 border border-stone-200/50 dark:border-stone-700/50">
-              <div class="text-[11px] text-stone-500 dark:text-stone-400 font-medium">66 Gün İlerlemesi</div>
-              <div id="kpi-journey" class="text-lg font-bold mt-0.5">%2</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800 p-5 sm:p-6 shadow-sm flex flex-col justify-between gap-4">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2">
-              <div class="w-8 h-8 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 flex items-center justify-center"><i data-lucide="timer" class="w-4 h-4"></i></div>
-              <div>
-                <h3 class="text-sm font-bold">Odak Zamanlayıcı</h3>
-                <p class="text-[11px] text-stone-500 dark:text-stone-400">Çalışmanı süreyle destekle</p>
-              </div>
-            </div>
-            <select id="timer-habit-select" class="text-xs bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 rounded-lg px-2 py-1 max-w-[135px] truncate"></select>
-          </div>
-          <div class="text-center py-2">
-            <div id="timer-display" class="text-4xl font-extrabold tracking-tight tabular-nums text-stone-900 dark:text-white">50:00</div>
-            <div class="flex items-center justify-center gap-1.5 mt-3">
-              <button data-mins="25" class="timer-preset px-2.5 py-1 rounded-lg text-xs font-medium bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 transition-colors">25 dk</button>
-              <button data-mins="50" class="timer-preset px-2.5 py-1 rounded-lg text-xs font-medium bg-sage-100 text-sage-800 dark:bg-sage-800/50 dark:text-sage-100 transition-colors">50 dk</button>
-              <button data-mins="90" class="timer-preset px-2.5 py-1 rounded-lg text-xs font-medium bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 transition-colors">90 dk</button>
-            </div>
-          </div>
-          <div class="flex items-center gap-2">
-            <button id="btn-timer-toggle" class="flex-1 py-2.5 px-4 rounded-xl bg-sage-700 hover:bg-sage-800 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors"><i data-lucide="play" class="w-3.5 h-3.5"></i><span>Başlat</span></button>
-            <button id="btn-timer-reset" class="p-2.5 rounded-xl border border-stone-200 dark:border-stone-700 hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-600 dark:text-stone-300 transition-colors" title="Sıfırla"><i data-lucide="rotate-ccw" class="w-4 h-4"></i></button>
-            <button id="btn-timer-complete" class="p-2.5 rounded-xl border border-stone-200 dark:border-stone-700 hover:bg-emerald-50 dark:hover:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 transition-colors" title="Oturumu Tamamla ve İşaretle"><i data-lucide="check" class="w-4 h-4"></i></button>
-          </div>
-        </div>
-      </div>
-
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div id="category-filters" class="flex flex-wrap items-center gap-1.5">
-          <button data-cat="Tümü" class="cat-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-stone-900 text-white dark:bg-stone-100 dark:text-stone-900">Tümü</button>
-          <button data-cat="Zihin & Kariyer" class="cat-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 text-stone-600 dark:text-stone-300">Zihin &amp; Kariyer</button>
-          <button data-cat="Sağlık & Beden" class="cat-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 text-stone-600 dark:text-stone-300">Sağlık &amp; Beden</button>
-          <button data-cat="Ruh & Tefekkür" class="cat-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 text-stone-600 dark:text-stone-300">Ruh &amp; Tefekkür</button>
-        </div>
-        <div class="flex items-center gap-2">
-          <button id="btn-go-vakit" class="px-3.5 py-2 rounded-xl bg-amber-50 dark:bg-amber-900/25 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-300 text-xs font-semibold flex items-center gap-1.5 transition-colors hover:bg-amber-100 dark:hover:bg-amber-900/40">
-            <i data-lucide="sun-moon" class="w-3.5 h-3.5"></i><span>Günün 2 Vakit Sözü</span>
-          </button>
-          <button id="btn-quick-add-habit" class="px-3.5 py-2 rounded-xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 hover:border-sage-500 text-xs font-semibold flex items-center gap-1.5 shadow-sm transition-colors">
-            <i data-lucide="plus" class="w-3.5 h-3.5 text-sage-600"></i><span>Yeni Alışkanlık Ekle</span>
-          </button>
-        </div>
-      </div>
-
-      <div id="habits-list" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
-
-      <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800 p-5 shadow-sm space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2"><i data-lucide="feather" class="w-4 h-4 text-sage-600"></i><h3 class="text-sm font-bold">Günün Kısa Muhasebesi (<span id="quick-note-day-label">1. Gün</span>)</h3></div>
-          <div class="flex items-center gap-1.5" id="mood-selector">
-            <span class="text-xs text-stone-500 dark:text-stone-400 mr-1">Enerji:</span>
-            <button data-mood="1" class="mood-btn w-7 h-7 rounded-lg text-sm hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors" title="Zorlayıcı">😔</button>
-            <button data-mood="2" class="mood-btn w-7 h-7 rounded-lg text-sm hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors" title="Durağan">😐</button>
-            <button data-mood="3" class="mood-btn w-7 h-7 rounded-lg text-sm hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors" title="İyi">🙂</button>
-            <button data-mood="4" class="mood-btn w-7 h-7 rounded-lg text-sm hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors" title="Odaklı">🔥</button>
-            <button data-mood="5" class="mood-btn w-7 h-7 rounded-lg text-sm hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors" title="Huzurlu & Zirve">✨</button>
-          </div>
-        </div>
-        <textarea id="quick-journal-input" rows="2" placeholder="Bugün hâkimlik çalışman nasıl geçti? Şeker kontrolünde veya manevi çalışmalarında dikkatini çeken bir şey oldu mu?" class="w-full rounded-xl bg-stone-50 dark:bg-stone-800/60 border border-stone-200 dark:border-stone-700 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500/40 resize-none"></textarea>
-        <div class="flex items-center justify-between">
-          <span id="quick-note-status" class="text-xs text-stone-400">Otomatik kaydedilir</span>
-          <button id="btn-go-journal" class="text-xs font-semibold text-sage-700 dark:text-sage-400 hover:underline flex items-center gap-1"><span>Detaylı Günlüğe Git</span><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></button>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 2: VAKİT & TEFEKKÜR (132 SÖZ & KENDİME NOT) -->
-    <section id="tab-vakit" class="tab-panel hidden space-y-6">
-      <!-- Merhale & Gün Başlığı -->
-      <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800 p-5 sm:p-6 shadow-sm space-y-4">
-        <div class="flex flex-wrap items-start justify-between gap-4">
-          <div class="space-y-1.5 max-w-2xl">
-            <div class="flex flex-wrap items-center gap-2">
-              <span id="vakit-merhale-badge" class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">I. Merhale</span>
-              <span id="vakit-merhale-title" class="text-xs font-semibold text-sage-700 dark:text-sage-400">Nefsi tanımak ve hilelerini anlamak</span>
-            </div>
-            <h2 id="vakit-day-title" class="text-xl sm:text-2xl font-bold tracking-tight">1. Gün — Mücadelenin mahiyeti</h2>
-            <p id="vakit-merhale-desc" class="text-xs sm:text-sm text-stone-500 dark:text-stone-400 leading-relaxed"></p>
-          </div>
-          <div class="flex items-center gap-1.5 bg-stone-100 dark:bg-stone-800 p-1 rounded-xl border border-stone-200/70 dark:border-stone-700 shrink-0">
-            <button id="btn-vakit-prev" class="p-1.5 rounded-lg hover:bg-white dark:hover:bg-stone-700 text-stone-600 dark:text-stone-300 transition-colors" title="Önceki Gün"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
-            <div class="px-2.5 text-center">
-              <div id="vakit-day-num" class="text-xs font-bold">1. Gün</div>
-              <div id="vakit-day-date" class="text-[11px] text-stone-500 dark:text-stone-400">10 Ara 2026</div>
-            </div>
-            <button id="btn-vakit-next" class="p-1.5 rounded-lg hover:bg-white dark:hover:bg-stone-700 text-stone-600 dark:text-stone-300 transition-colors" title="Sonraki Gün"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
-          </div>
-        </div>
-        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-stone-100 dark:border-stone-800 text-xs">
-          <span id="vakit-progress-summary" class="font-semibold text-stone-600 dark:text-stone-300">Toplam Okunan Vakit: 0 / 132</span>
-          <span class="text-stone-400">Her tamamlanan vakit +10 XP kazandırır</span>
-        </div>
-      </div>
-
-      <!-- Sabah & Akşam Kartları -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <!-- SABAH KARTI -->
-        <div id="vakit-card-morning" class="bg-white dark:bg-stone-900 rounded-2xl border border-amber-200/80 dark:border-amber-900/50 p-5 sm:p-6 shadow-sm flex flex-col justify-between gap-4">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <span id="morning-num-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">☀️ 01 · Sabah</span>
-              <span id="morning-status-badge" class="text-[11px] font-semibold text-stone-400">Bekliyor</span>
-            </div>
-            <blockquote id="morning-quote" class="text-base sm:text-lg font-medium leading-relaxed text-stone-800 dark:text-stone-100"></blockquote>
-            <p id="morning-source" class="text-xs font-semibold text-sage-700 dark:text-sage-400"></p>
-          </div>
-
-          <div class="space-y-3 pt-3 border-t border-stone-100 dark:border-stone-800">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <label class="flex items-center gap-2 text-xs font-medium text-stone-600 dark:text-stone-300">
-                <span>Okuma Saati:</span>
-                <input id="morning-time-input" type="time" class="rounded-lg bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-2 py-1 text-xs" />
-              </label>
-              <button id="btn-morning-complete" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors flex items-center gap-1.5 bg-amber-600 hover:bg-amber-700 text-white">
-                <i data-lucide="check" class="w-3.5 h-3.5"></i><span>Okudum &amp; Saat İşle</span>
-              </button>
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-stone-600 dark:text-stone-300 mb-1">Hedefim Doğrultusunda Kendime Sözüm:</label>
-              <textarea id="morning-note-input" rows="3" placeholder="Bu söz ışığında bugün neye dikkat edeceğim? Kendime ne söylüyorum?" class="w-full rounded-xl bg-stone-50 dark:bg-stone-800/60 border border-stone-200 dark:border-stone-700 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/40"></textarea>
-            </div>
-          </div>
-        </div>
-
-        <!-- AKŞAM KARTI -->
-        <div id="vakit-card-evening" class="bg-white dark:bg-stone-900 rounded-2xl border border-sage-200/80 dark:border-sage-900/50 p-5 sm:p-6 shadow-sm flex flex-col justify-between gap-4">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <span id="evening-num-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-sage-100 text-sage-800 dark:bg-sage-900/40 dark:text-sage-200">🌙 02 · Akşam</span>
-              <span id="evening-status-badge" class="text-[11px] font-semibold text-stone-400">Bekliyor</span>
-            </div>
-            <blockquote id="evening-quote" class="text-base sm:text-lg font-medium leading-relaxed text-stone-800 dark:text-stone-100"></blockquote>
-            <p id="evening-source" class="text-xs font-semibold text-sage-700 dark:text-sage-400"></p>
-          </div>
-
-          <div class="space-y-3 pt-3 border-t border-stone-100 dark:border-stone-800">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <label class="flex items-center gap-2 text-xs font-medium text-stone-600 dark:text-stone-300">
-                <span>Okuma Saati:</span>
-                <input id="evening-time-input" type="time" class="rounded-lg bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-2 py-1 text-xs" />
-              </label>
-              <button id="btn-evening-complete" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors flex items-center gap-1.5 bg-sage-700 hover:bg-sage-800 text-white">
-                <i data-lucide="check" class="w-3.5 h-3.5"></i><span>Okudum &amp; Saat İşle</span>
-              </button>
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-stone-600 dark:text-stone-300 mb-1">Günün Muhasebesi &amp; Kendime Sözüm:</label>
-              <textarea id="evening-note-input" rows="3" placeholder="Akşam vaktinde bu söz kalbime ne söylüyor? Yarın için nasıl devam edeceğim?" class="w-full rounded-xl bg-stone-50 dark:bg-stone-800/60 border border-stone-200 dark:border-stone-700 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500/40"></textarea>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 11 Merhale & Tefekkür Arşivi -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-        <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800 p-5 shadow-sm space-y-3">
-          <h3 class="text-sm font-bold">11 Merhale Yol Haritası</h3>
-          <div id="merhale-list" class="space-y-1.5 max-h-80 overflow-y-auto pr-1"></div>
-        </div>
-        <div class="lg:col-span-2 bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800 p-5 shadow-sm space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="text-sm font-bold">Kendime Yazdığım Tefekkür Notları</h3>
-            <input id="vakit-archive-search" type="text" placeholder="Notlarda veya sözlerde ara..." class="rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-3 py-1.5 text-xs w-48 focus:outline-none" />
-          </div>
-          <div id="vakit-archive-list" class="space-y-2 max-h-80 overflow-y-auto pr-1"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 3: 66 GÜN HARİTASI -->
-    <section id="tab-map" class="tab-panel hidden space-y-6">
-      <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800 p-5 sm:p-6 shadow-sm space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 class="text-lg font-bold">66 Günlük Dönüşüm Haritası</h2>
-            <p class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">Herhangi bir güne tıklayarak o günün detaylarını görüntüleyebilir veya düzenleyebilirsiniz.</p>
-          </div>
-          <div class="flex items-center gap-3 text-[11px] text-stone-500 dark:text-stone-400">
-            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 inline-block"></span> Boş</span>
-            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-sage-100 dark:bg-sage-900/50 inline-block"></span> Kısmi</span>
-            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-sage-500 inline-block"></span> Güçlü (%70+)</span>
-            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-600 inline-block"></span> Tam (%100)</span>
-          </div>
-        </div>
-        <div id="phases-container" class="space-y-6"></div>
-      </div>
-      <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800 p-5 sm:p-6 shadow-sm space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <h3 class="text-base font-bold">Alışkanlık Bazlı 66 Günlük Zincir</h3>
-          <span class="text-xs text-stone-500 dark:text-stone-400">"Zinciri kırma!" — Her satır bir alışkanlığı gösterir</span>
-        </div>
-        <div id="habit-matrix-container" class="space-y-3 overflow-x-auto pb-2"></div>
-      </div>
-    </section>
-
-    <!-- TAB 4: GÜNLÜK & MUHASEBE -->
-    <section id="tab-journal" class="tab-panel hidden space-y-6">
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div class="lg:col-span-2 bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800 p-5 sm:p-6 shadow-sm space-y-4">
-          <div class="flex items-center justify-between">
-            <div>
-              <h2 class="text-lg font-bold">Günlük &amp; Nefis Muhasebesi</h2>
-              <p id="journal-editor-subtitle" class="text-xs text-stone-500 dark:text-stone-400">1. Gün · 10 Aralık 2026</p>
-            </div>
-            <button id="btn-save-full-journal" class="px-4 py-2 rounded-xl bg-sage-700 hover:bg-sage-800 text-white text-xs font-semibold transition-colors">Kaydet</button>
-          </div>
-          <div class="space-y-3">
-            <div>
-              <label class="block text-xs font-semibold text-stone-600 dark:text-stone-300 mb-1">1. Bugünün Şükür ve Kazanımı</label>
-              <textarea id="j-gratitude" rows="2" placeholder="Bugün seni mutlu eden, şükrettiğin veya başardığın bir an..." class="w-full rounded-xl bg-stone-50 dark:bg-stone-800/60 border border-stone-200 dark:border-stone-700 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500/40"></textarea>
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-stone-600 dark:text-stone-300 mb-1">2. Hâkimlik &amp; Kitap &amp; İslami Çalışma Notları</label>
-              <textarea id="j-study" rows="3" placeholder="Bugün çalıştığın hukuk konusu, okuduğun kitaptan bir alıntı veya İslami çalışmandan kalbine dokunan bir hakikat..." class="w-full rounded-xl bg-stone-50 dark:bg-stone-800/60 border border-stone-200 dark:border-stone-700 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500/40"></textarea>
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-stone-600 dark:text-stone-300 mb-1">3. Zorlandığın Nokta ve Yarın İçin Tek Odak</label>
-              <textarea id="j-tomorrow" rows="2" placeholder="Şeker isteği, uyku saati veya odaklanma konusunda yarın neyi daha iyi yapacaksın?" class="w-full rounded-xl bg-stone-50 dark:bg-stone-800/60 border border-stone-200 dark:border-stone-700 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500/40"></textarea>
-            </div>
-          </div>
-        </div>
-        <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800 p-5 shadow-sm flex flex-col gap-3 max-h-[540px]">
-          <div class="flex items-center justify-between">
-            <h3 class="text-sm font-bold">Geçmiş Kayıtlar</h3>
-            <span id="journal-count-badge" class="text-xs px-2 py-0.5 rounded-full bg-stone-100 dark:bg-stone-800 font-semibold">0 kayıt</span>
-          </div>
-          <input id="journal-search" type="text" placeholder="Günlüklerde ara..." class="w-full rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-sage-500/40" />
-          <div id="journal-history-list" class="flex-1 overflow-y-auto space-y-2 pr-1"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 5: ANALİZ & ROZETLER -->
-    <section id="tab-analytics" class="tab-panel hidden space-y-6">
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div class="lg:col-span-2 bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800 p-5 sm:p-6 shadow-sm space-y-3">
-          <div>
-            <h2 class="text-base font-bold">Günlük Tamamlanma Trendi</h2>
-            <p class="text-xs text-stone-500 dark:text-stone-400">66 günlük süreçteki günlük başarı yüzden</p>
-          </div>
-          <div class="relative h-72"><canvas id="trendChart"></canvas></div>
-        </div>
-        <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800 p-5 sm:p-6 shadow-sm space-y-3">
-          <div>
-            <h2 class="text-base font-bold">Alışkanlık Dengesi</h2>
-            <p class="text-xs text-stone-500 dark:text-stone-400">Alışkanlık bazında toplam gün sayısı</p>
-          </div>
-          <div class="relative h-72"><canvas id="habitBarChart"></canvas></div>
-        </div>
-      </div>
-      <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800 p-5 sm:p-6 shadow-sm space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h3 class="text-base font-bold">Başarı Rozetleri &amp; Kilometre Taşları</h3>
-            <p class="text-xs text-stone-500 dark:text-stone-400">Alışkanlıklarını sürdürdükçe yeni rozetlerin kilidini aç</p>
-          </div>
-          <span id="badges-summary" class="text-xs font-semibold px-3 py-1 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">0 / 8 Rozet</span>
-        </div>
-        <div id="badges-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
-      </div>
-    </section>
-
-    <!-- TAB 6: ALIŞKANLIKLAR & AYARLAR -->
-    <section id="tab-settings" class="tab-panel hidden space-y-6">
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div class="lg:col-span-2 bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800 p-5 sm:p-6 shadow-sm space-y-4">
-          <div class="flex items-center justify-between">
-            <div>
-              <h2 class="text-lg font-bold">Alışkanlıklarını Yönet</h2>
-              <p class="text-xs text-stone-500 dark:text-stone-400">Mevcut alışkanlıklarını düzenle veya 66 günlük planına yenilerini ekle.</p>
-            </div>
-            <button id="btn-settings-add-habit" class="px-3.5 py-2 rounded-xl bg-sage-700 hover:bg-sage-800 text-white text-xs font-semibold flex items-center gap-1.5 transition-colors"><i data-lucide="plus" class="w-3.5 h-3.5"></i><span>Alışkanlık Ekle</span></button>
-          </div>
-          <div id="settings-habits-list" class="space-y-2.5"></div>
-        </div>
-        <div class="space-y-4">
-          <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800 p-5 shadow-sm space-y-4">
-            <h3 class="text-sm font-bold">Yolculuk Ayarları</h3>
-            <div>
-              <label class="block text-xs font-medium text-stone-600 dark:text-stone-300 mb-1">1. Gün Başlangıç Tarihi</label>
-              <input id="setting-start-date" type="date" class="w-full rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-3 py-2 text-xs" />
-            </div>
-            <div>
-              <label class="block text-xs font-medium text-stone-600 dark:text-stone-300 mb-1">Adın / Hitap</label>
-              <input id="setting-user-name" type="text" class="w-full rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-3 py-2 text-xs" />
-            </div>
-            <button id="btn-save-journey-settings" class="w-full py-2 rounded-xl bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 text-xs font-semibold hover:opacity-90 transition-opacity">Ayarları Güncelle</button>
-          </div>
-          <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800 p-5 shadow-sm space-y-3">
-            <h3 class="text-sm font-bold">Bulut &amp; JSON Yedekleme</h3>
-            <p class="text-xs text-stone-500 dark:text-stone-400">Google ile giriş yaptığında verilerin buluta otomatik senkronize edilir. Dilersen JSON yedeği de alabilirsin.</p>
-            <div class="grid grid-cols-2 gap-2">
-              <button id="btn-export-json" class="py-2 px-3 rounded-xl border border-stone-200 dark:border-stone-700 hover:bg-stone-100 dark:hover:bg-stone-800 text-xs font-semibold flex items-center justify-center gap-1.5"><i data-lucide="download" class="w-3.5 h-3.5"></i><span>Dışa Aktar</span></button>
-              <label class="py-2 px-3 rounded-xl border border-stone-200 dark:border-stone-700 hover:bg-stone-100 dark:hover:bg-stone-800 text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer"><i data-lucide="upload" class="w-3.5 h-3.5"></i><span>İçe Aktar</span><input id="input-import-json" type="file" accept=".json" class="hidden" /></label>
-            </div>
-            <button id="btn-reset-all" class="w-full py-2 px-3 rounded-xl border border-red-200 dark:border-red-900/50 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 text-xs font-semibold transition-colors">Tüm İlerlemeyi Sıfırla</button>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="border-t border-stone-200/80 dark:border-stone-800 py-4 px-4 sm:px-6 text-center text-xs text-stone-500 dark:text-stone-400">
-    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
-      <span>Emirhan BAHAR için özel olarak tasarlandı · 66 Günlük Alışkanlık &amp; Tefekkür Yolculuğu</span>
-      <span>Açık Kaynak (MIT Lisansı) · Google Bulut Destekli</span>
-    </div>
-  </footer>
-
-  <!-- Modals -->
-  <div id="habit-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200 dark:border-stone-800 max-w-md w-full p-5 sm:p-6 shadow-xl space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 id="habit-modal-title" class="text-base font-bold">Yeni Alışkanlık Ekle</h3>
-        <button id="btn-close-habit-modal" class="p-1.5 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-800"><i data-lucide="x" class="w-4 h-4"></i></button>
-      </div>
-      <form id="habit-form" class="space-y-3">
-        <input type="hidden" id="habit-id-input" />
-        <div>
-          <label class="block text-xs font-semibold mb-1">Alışkanlık Adı</label>
-          <input id="habit-title-input" type="text" required placeholder="Örn: Hâkimlik konu çalışması" class="w-full rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500/40" />
-        </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-semibold mb-1">Kategori</label>
-            <select id="habit-cat-input" class="w-full rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-3 py-2 text-sm">
-              <option value="Zihin & Kariyer">Zihin &amp; Kariyer</option>
-              <option value="Sağlık & Beden">Sağlık &amp; Beden</option>
-              <option value="Ruh & Tefekkür">Ruh &amp; Tefekkür</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold mb-1">Emoji / Simge</label>
-            <input id="habit-emoji-input" type="text" maxlength="4" value="🎯" class="w-full rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-3 py-2 text-sm text-center" />
-          </div>
-        </div>
-        <div>
-          <label class="block text-xs font-semibold mb-1">Günlük Hedef / Ölçüt</label>
-          <input id="habit-target-input" type="text" required placeholder="Örn: En az 2 saat veya 20 sayfa" class="w-full rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500/40" />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold mb-1">Kısa Motivasyon / Hatırlatma</label>
-          <input id="habit-desc-input" type="text" placeholder="Neden bu alışkanlığı ediniyorsun?" class="w-full rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500/40" />
-        </div>
-        <div class="flex justify-end gap-2 pt-2">
-          <button type="button" id="btn-cancel-habit-modal" class="px-4 py-2 rounded-xl border border-stone-200 dark:border-stone-700 text-xs font-semibold">İptal</button>
-          <button type="submit" class="px-4 py-2 rounded-xl bg-sage-700 hover:bg-sage-800 text-white text-xs font-semibold">Kaydet</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200 dark:border-stone-800 max-w-sm w-full p-5 shadow-xl space-y-4">
-      <h3 class="text-base font-bold text-red-600 dark:text-red-400">Tüm Veriler Sıfırlansın mı?</h3>
-      <p class="text-xs text-stone-600 dark:text-stone-300 leading-relaxed">66 günlük tüm işaretlemelerin, tefekkür notların, günlük yazıların ve XP puanların silinecek.</p>
-      <div class="flex justify-end gap-2">
-        <button id="btn-cancel-reset" class="px-4 py-2 rounded-xl border border-stone-200 dark:border-stone-700 text-xs font-semibold">Vazgeç</button>
-        <button id="btn-confirm-reset" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-semibold">Evet, Sıfırla</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="opensource-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200 dark:border-stone-800 max-w-lg w-full p-5 sm:p-6 shadow-xl space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="text-base font-bold">Açık Kaynak &amp; 66 Gün Felsefesi</h3>
-        <button id="btn-close-os-modal" class="p-1.5 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-800"><i data-lucide="x" class="w-4 h-4"></i></button>
-      </div>
-      <div class="text-xs text-stone-600 dark:text-stone-300 space-y-2.5 leading-relaxed">
-        <p><strong>11 Merhale &amp; 132 Söz:</strong> 66 günlük yolculuk, her biri 6 günden oluşan 11 merhale ve sabah-akşam okunan 132 hikmetli sözle desteklenmiştir.</p>
-        <p><strong>Açık Kaynak (MIT Lisansı):</strong> Tek dosyalık bağımsız HTML/JS mimarisiyle hazırlanmış olup Google Firebase ile bulut senkronizasyonu sunar.</p>
-        <div class="bg-stone-100 dark:bg-stone-800 rounded-xl p-3 font-mono text-[11px] text-stone-700 dark:text-stone-300">MIT License — Copyright (c) 2026 Emirhan BAHAR</div>
-      </div>
-    </div>
-  </div>
-
-  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
-
-  <script>
-    (function () {
-      'use strict';
-
-      const FIREBASE_CONFIG = {
-        apiKey: "AIzaSyBgBg9Xu-WXxUNDZC3YoqEtC4EvfYdsbXs",
-        authDomain: "gun-66.firebaseapp.com",
-        projectId: "gun-66",
-        storageBucket: "gun-66.firebasestorage.app",
-        messagingSenderId: "378374716117",
-        appId: "1:378374716117:web:a3e86c8617b191f05bc05c"
-      };
-
-      const STORAGE_KEY = 'emirhan_66_gun_v1';
-      const TOTAL_DAYS = 66;
-      const MERHALELER = [{"id": 1, "roman": "I", "title": "Nefsi tanımak ve hilelerini anlamak", "desc": "İlk altı günün gayesi, nefsin her arzusunun yerine getirilmesi gereken bir ihtiyaç olmadığını idrak etmektir.", "start": 1, "end": 6}, {"id": 2, "roman": "II", "title": "İrade, azim ve kararlılık", "desc": "Arzu etmekle azmetmek arasındaki farkı öğrenmek; iradeyi fiille ispat etmek.", "start": 7, "end": 12}, {"id": 3, "roman": "III", "title": "Erteleme ve mükemmeliyetçilikle mücadele", "desc": "Her işin sonunda ulaşacağın mükemmelliği düşünmek yerine, bugün yerine getirmen gereken vazifeye yönelmek.", "start": 13, "end": 18}, {"id": 4, "roman": "IV", "title": "Rahat düşkünlüğünü yenmek", "desc": "Çalışmak için canının çalışmayı istemesini beklememek; zahmetin terbiye edici mahiyetini anlamak.", "start": 19, "end": 24}, {"id": 5, "roman": "V", "title": "Yeme, içme ve bedensel arzuların terbiyesi", "desc": "Bedenin ihtiyaçlarını karşılamakla nefsin sınırsız arzularını tatmin etmek arasındaki farkı idrak etmek. Maksat aç kalmak değil, ölçülü beslenmek ve arzunun hükmü altında kalmamaktır.", "start": 25, "end": 30}, {"id": 6, "roman": "VI", "title": "Vaktin kıymeti ve anda yaşamak", "desc": "Henüz gelmemiş günlerin hayaliyle ve geçmiş günlerin pişmanlığıyla mevcut anı tüketmemek.", "start": 31, "end": 36}, {"id": 7, "roman": "VII", "title": "İlim, çalışma ve yüksek himmet", "desc": "İlim sahibi olmayı hayal etmekten, ilim sahibi bir insanın günlük hayatını yaşamaya geçmek.", "start": 37, "end": 42}, {"id": 8, "roman": "VIII", "title": "Sabır, sebat ve süreklilik", "desc": "İradeyi heyecana bağlı bir davranış olmaktan çıkararak şartlar değiştiğinde de muhafaza edebilmek.", "start": 43, "end": 48}, {"id": 9, "roman": "IX", "title": "Düşüncelerin, duyguların ve öfkenin terbiyesi", "desc": "Her düşünceye itibar etmemek, her hissin gereğini yapmamak, sakinliği bir şahsiyet özelliğine dönüştürmek.", "start": 49, "end": 54}, {"id": 10, "roman": "X", "title": "Nefis muhasebesi ve ihlas", "desc": "Kendine karşı dürüst olmak; nefsin başarı, takdir edilme ve üstünlük arzusu üzerinden kurabileceği tuzakları tanımak.", "start": 55, "end": 60}, {"id": 11, "roman": "XI", "title": "Şahsiyet inşası ve ömür boyu istikamet", "desc": "Artık iradeyi 66 günlük bir programın gereği olarak değil, ömür boyu sürdürülecek bir kulluk ve şahsiyet meselesi olarak görmek.", "start": 61, "end": 66}];
-      const VAKIT_DAYS = {"1": ["Mücadelenin mahiyeti", "Nefis, Rabbimin merhamet ettiği müstesna, insana kötülüğü çokça emreder.", "Kur'ân-ı Kerîm, Yûsuf, 12/53.", "Her günahın, gafletin ve şehvetin aslı, kişinin nefsinden razı olmasıdır. Her itaatin, uyanıklığın ve iffetin aslı ise nefsinden razı olmamasıdır.", "İbn Atâullah el-İskenderî, el-Hikemü'l-Atâiyye."], "2": ["Nefsin gizli arzuları", "Allah seni sebepler dairesinde bulundurduğu hâlde sebepleri terk etmek istemen, nefsin gizli arzularındandır.", "İbn Atâullah, el-Hikemü'l-Atâiyye.", "Nefsini arındıran kurtuluşa ermiş, onu kötülüklere gömen ise ziyana uğramıştır.", "Kur'ân-ı Kerîm, Şems, 91/9-10."], "3": ["Arzuların esareti", "Kalbi şehvetlerinin zincirlerine vurulmuş bir kimse Allah'a doğru nasıl yol alabilir?", "İbn Atâullah, el-Hikemü'l-Atâiyye.", "Hevâsını ilâh edineni gördün mü?", "Kur'ân-ı Kerîm, Furkân, 25/43."], "4": ["Nefsin mazeretleri", "İnsan, mazeretlerini ileri sürse de kendi aleyhine şahittir.", "Kur'ân-ı Kerîm, Kıyâmet, 75/14-15.", "Nefsinden razı olmayan bir cahille arkadaşlık etmen, nefsinden razı olan bir âlimle arkadaşlık etmenden daha hayırlıdır.", "İbn Atâullah, el-Hikemü'l-Atâiyye."], "5": ["Gerçek düşmanlık", "Şeytan sizin düşmanınızdır; siz de onu düşman edinin.", "Kur'ân-ı Kerîm, Fâtır, 35/6.", "Seni vehim kadar hükmü altına alan hiçbir şey yoktur.", "İbn Atâullah, el-Hikemü'l-Atâiyye."], "6": ["Nefse hâkim olmak", "Mücahid, nefsiyle mücadele edendir.", "Hz. Muhammed ﷺ, Tirmizî, Fezâilü'l-cihâd, 2.", "Kim Rabbinin huzurunda durmaktan korkar ve nefsini hevâdan alıkoyarsa, şüphesiz cennet onun barınağıdır.", "Kur'ân-ı Kerîm, Nâziât, 79/40-41."], "7": ["İnsan ve gayreti", "İnsan için ancak çalıştığının karşılığı vardır.", "Kur'ân-ı Kerîm, Necm, 53/39.", "Sana fayda verene gayret et, Allah'tan yardım iste ve acizlik gösterme.", "Hz. Muhammed ﷺ, Müslim, Kader, 34."], "8": ["Kararlılığın gereği", "Bir işe azmettiğinde Allah'a tevekkül et.", "Kur'ân-ı Kerîm, Âl-i İmrân, 3/159.", "Bizim uğrumuzda mücahede edenleri elbette yollarımıza eriştiririz.", "Kur'ân-ı Kerîm, Ankebût, 29/69."], "9": ["İradenin hakikati", "Hedef örtülü, yol gösterici yok, hevâ galip ve talip gafil olursa hedefe ulaşmak güçleşir.", "İmam Gazâlî, İhyâu Ulûmi'd-Dîn, Nefsin Terbiyesi, İradenin Şartları bahsi.", "Yüce himmetler, kaderin surlarını aşamaz.", "İbn Atâullah, el-Hikemü'l-Atâiyye."], "10": ["Dilemek ve yapmak", "Ey oğul! Amel bakımından iflas etmiş, mânevî hâllerden mahrum bir kimse olma.", "İmam Gazâlî, Eyyühe'l-Veled.", "Ey iman edenler! Yapmayacağınız şeyleri niçin söylüyorsunuz?", "Kur'ân-ı Kerîm, Saff, 61/2."], "11": ["Değişimin sorumluluğu", "Allah, bir topluluk kendilerinde olanı değiştirmedikçe onların durumunu değiştirmez.", "Kur'ân-ı Kerîm, Ra'd, 13/11.", "Kulun ayağını kaydıran bir kusur, ona zillet ve ihtiyaç şuurunu kazandırırsa; kibir ve üstünlük duygusu doğuran bir itaatten daha hayırlıdır.", "İbn Atâullah, el-Hikemü'l-Atâiyye."], "12": ["Yüksek şahsiyet", "Başlangıcında gayretin ve yönelişin aydınlık olması, sonunun da aydınlık olmasının alâmetidir.", "İbn Atâullah, el-Hikemü'l-Atâiyye.", "Bir işi bitirdiğinde diğerine koyul ve yalnız Rabbine yönel.", "Kur'ân-ı Kerîm, İnşirâh, 94/7-8."], "13": ["Elverişli zamanı bekleme", "Amelleri boş vakitlerin bulunmasına ertelemek, nefsin ahmaklığındandır.", "İbn Atâullah, el-Hikemü'l-Atâiyye.", "Nihayet onlardan birine ölüm gelince, “Rabbim! Beni geri gönder; belki terk ettiğim dünyada salih amel işlerim” der.", "Kur'ân-ı Kerîm, Mü'minûn, 23/99-100."], "14": ["Nasihat ile amel arasındaki mesafe", "Ey oğul! Nasihat etmek kolaydır; onu kabul etmek ise güçtür. Çünkü nasihat, hevâsına uyan kimseye acı gelir.", "İmam Gazâlî, Eyyühe'l-Veled.", "Amelsiz ilim delilik, ilimsiz amel ise hiçbir şeydir.", "İmam Gazâlî, Eyyühe'l-Veled."], "15": ["Geleceğin yükünü bugüne taşıma", "Gelecek günlerin ibadet vazifesini ve musibet elemini bugün tasavvur ederek sabırsızlık göstermek akıl kârı mıdır?", "Bediüzzaman Said Nursî, Sözler, Yirmi Birinci Söz, Üçüncü İkaz; sadeleştirilmiş aktarım.", "Hiç kimse yarın ne kazanacağını bilemez.", "Kur'ân-ı Kerîm, Lokmân, 31/34."], "16": ["Kusurun seni durdurmasın", "Bir kusur meydana geldiğinde ümidin azalması, ameline güvenmenin alâmetlerindendir.", "İbn Atâullah, el-Hikemü'l-Atâiyye.", "Doğru olanı hedefleyiniz, ona yaklaşmaya çalışınız ve müjdeleniniz.", "Hz. Muhammed ﷺ, Buhârî, Rikāk, 18."], "17": ["Bugünün sorumluluğu", "Bugün ilminle amel etmez ve geçmişte kaçırdığın fırsatları telafi etmezsen, yarın geri dönmek isteyenlerden olursun.", "İmam Gazâlî, Eyyühe'l-Veled, anlam aktarımı.", "Onlar, bir kötülük yaptıklarında veya kendilerine zulmettiklerinde Allah'ı hatırlar ve günahlarının bağışlanmasını dilerler; yaptıklarında bile bile ısrar etmezler.", "Kur'ân-ı Kerîm, Âl-i İmrân, 3/135."], "18": ["Gücünün yettiğiyle başlamak", "Size bir şeyi emrettiğimde, gücünüzün yettiği kadarını yerine getiriniz.", "Hz. Muhammed ﷺ, Buhârî, İ'tisâm, 2; Müslim, Hac, 412.", "Allah'ın en sevdiği amel, az da olsa devamlı olanıdır.", "Hz. Muhammed ﷺ, Buhârî, Rikāk, 18; Müslim, Müsâfirîn, 218."], "19": ["Zahmetin kaçınılmazlığı", "Biz insanı gerçekten meşakkat içinde yarattık.", "Kur'ân-ı Kerîm, Beled, 90/4.", "Cennet nefsin hoşlanmadığı şeylerle, cehennem ise şehvetlerle kuşatılmıştır.", "Hz. Muhammed ﷺ, Müslim, Cennet, 1."], "20": ["Nefsin hoşlanmadığı şeyler", "Hoşunuza gitmeyen bir şey sizin için hayırlı, hoşunuza giden bir şey ise sizin için şerli olabilir.", "Kur'ân-ı Kerîm, Bakara, 2/216.", "Nefsin tabiatında arzuları istemek, dünyadan ayrılışı unutmak, itaate karşı tembelliği, boş durmayı, gafleti ve rahatı sevmek vardır.", "İbnü'l-Cevzî, Saydü'l-Hâtır, anlam tercümesi."], "21": ["Nasihatin tesirini korumak", "Öğüt dinlerken meydana gelen kalp yumuşaklığı, öğüt meclisinden ayrıldıktan sonra aynı hâlde kalmaz.", "İbnü'l-Cevzî, Saydü'l-Hâtır, öğütten sonra gafletin geri dönmesi bahsi.", "İman edenlerin kalplerinin Allah'ın zikrine ve inen hakikate karşı yumuşamasının vakti gelmedi mi?", "Kur'ân-ı Kerîm, Hadîd, 57/16."], "22": ["Tembelliği küçük görmemek", "Allah'ım! Acizlikten, tembellikten, korkaklıktan ve cimrilikten sana sığınırım.", "Hz. Muhammed ﷺ, Buhârî, Deavât; Müslim, Zikir ve Dua.", "Geceleyin kalkmak, nefse daha ağır gelir ve sözü daha tesirli kılar.", "Kur'ân-ı Kerîm, Müzzemmil, 73/6."], "23": ["Rahatın ve zorluğun imtihan oluşu", "Sizi bir imtihan olarak hayırla da şerle de deneriz.", "Kur'ân-ı Kerîm, Enbiyâ, 21/35.", "Müminin durumu ne hayret vericidir! Kendisine bir sevinç ulaşırsa şükreder, bir sıkıntı ulaşırsa sabreder; her ikisi de onun için hayırlıdır.", "Hz. Muhammed ﷺ, Müslim, Zühd, 64."], "24": ["Zorluğa karşı direnç", "Yoksa siz, Allah içinizden mücahede edenleri ve sabredenleri ortaya çıkarmadan cennete gireceğinizi mi sandınız?", "Kur'ân-ı Kerîm, Âl-i İmrân, 3/142.", "Şüphesiz zorlukla beraber bir kolaylık vardır.", "Kur'ân-ı Kerîm, İnşirâh, 94/5."], "25": ["Midenin terbiyesi", "İnsan, midesinden daha kötü bir kap doldurmamıştır.", "Hz. Muhammed ﷺ, Tirmizî, Zühd, 47. Hasen-sahih.", "Yiyiniz, içiniz; fakat israf etmeyiniz. Çünkü Allah israf edenleri sevmez.", "Kur'ân-ı Kerîm, A'râf, 7/31."], "26": ["İhtiyaç ile arzu arasındaki fark", "İnsana belini doğrultacak birkaç lokma yeter. Mutlaka daha fazla yiyecekse midesinin üçte birini yemeğe, üçte birini içeceğe, üçte birini nefesine ayırsın.", "Hz. Muhammed ﷺ, Tirmizî, Zühd, 47.", "Yeryüzündeki helal ve temiz nimetlerden yiyin; şeytanın adımlarına uymayın.", "Kur'ân-ı Kerîm, Bakara, 2/168."], "27": ["Bedenin hakkı", "Şüphesiz bedeninin senin üzerinde hakkı vardır; gözünün de senin üzerinde hakkı vardır.", "Hz. Muhammed ﷺ, Buhârî, Savm, 55.", "Allah'ın sana verdiği nimetlerle âhiret yurdunu ara; dünyadan da nasibini unutma.", "Kur'ân-ı Kerîm, Kasas, 28/77."], "28": ["Arzuyu denetleyebilmek", "Oruç bir kalkandır.", "Hz. Muhammed ﷺ, Buhârî, Savm, 2; Müslim, Sıyâm, 162.", "Sevdiğiniz şeylerden infak etmedikçe iyiliğin kemaline erişemezsiniz.", "Kur'ân-ı Kerîm, Âl-i İmrân, 3/92."], "29": ["Ölçülü yaşamak", "Onlar harcadıklarında ne israf ederler ne de cimrilik gösterirler; ikisi arasında ölçülü bir yol tutarlar.", "Kur'ân-ı Kerîm, Furkân, 25/67.", "Zenginlik mal çokluğu değildir; asıl zenginlik gönül zenginliğidir.", "Hz. Muhammed ﷺ, Buhârî, Rikāk, 15; Müslim, Zekât, 120."], "30": ["Nefsi mahrum bırakmak değil, yönetmek", "Ey iman edenler! Allah'ın size helal kıldığı temiz nimetleri kendinize haram kılmayın ve sınırı aşmayın.", "Kur'ân-ı Kerîm, Mâide, 5/87.", "Kim iffetli olmaya çalışırsa Allah onu iffetli kılar; kim sabretmeye çalışırsa Allah ona sabır verir.", "Hz. Muhammed ﷺ, Buhârî, Zekât, 50; Müslim, Zekât, 124."], "31": ["Vakit, hayatın kendisidir", "İnsan zamanının şerefini ve vaktinin kıymetini bilmeli; onun bir anını bile Allah'a yakınlıktan başka bir şey uğruna zayi etmemelidir.", "İbnü'l-Cevzî, Saydü'l-Hâtır, Vaktin Kıymeti bahsi.", "Vakti zayi etmek ölümden daha şiddetlidir. Çünkü vakti zayi etmek seni Allah'tan ve âhiretten, ölüm ise dünyadan ve dünya ehlinden ayırır.", "İbn Kayyim el-Cevziyye, el-Fevâid."], "32": ["Kaybedilen sermaye", "İki nimet vardır ki insanların çoğu onların kıymetini bilmekte aldanmıştır: sağlık ve boş vakit.", "Hz. Muhammed ﷺ, Buhârî, Rikāk, 1.", "Asra yemin olsun ki insan gerçekten ziyan içindedir.", "Kur'ân-ı Kerîm, Asr, 103/1-2."], "33": ["Ömrün manasını bilmek", "Hayatın ne anlama geldiğini bilmeyen birçok insan gördüm. Allah'ın kendilerine geçim genişliği verdiği hâlde günlerinin çoğunu çarşıda insanları seyrederek geçirirler.", "İbnü'l-Cevzî, Saydü'l-Hâtır.", "Allah'ı unutan, bu sebeple Allah'ın da kendilerine kendilerini unutturduğu kimseler gibi olmayın.", "Kur'ân-ı Kerîm, Haşr, 59/19."], "34": ["Zihinsel kuvvetini dağıtma", "Cenâb-ı Hakk'ın sana verdiği sabır kuvvetini, yanlış yerde dağıtmazsan her meşakkate karşı yeterli gelebilir.", "Bediüzzaman Said Nursî, Sözler, Yirmi Birinci Söz; sadeleştirilmiş aktarım.", "Sana şüphe veren şeyi bırak, şüphe vermeyene yönel.", "Hz. Muhammed ﷺ, Tirmizî, Kıyâmet, 60. Hasen-sahih."], "35": ["Her gün son gün olabilir", "Dünyada bir garip yahut bir yolcu gibi ol.", "Hz. Muhammed ﷺ, Buhârî, Rikāk, 3.", "Akşama ulaştığında sabahı, sabaha ulaştığında akşamı bekleme. Sağlığından hastalığın, hayatından ölümün için istifade et.", "Abdullah b. Ömer, Buhârî, Rikāk, 3."], "36": ["Ömrün hesabı", "Gördüğün akranlarının yurtlarından, kardeşlerinin hâllerinden ve sevdiklerinin kabirlerinden daha tesirli hangi nasihat olabilir? Birkaç gün sonra onlar gibi olacağını bilirsin.", "İbnü'l-Cevzî, Saydü'l-Hâtır.", "Kul, ömrünü nerede tükettiğinden, ilmiyle ne yaptığından, malını nereden kazanıp nereye harcadığından ve bedenini nerede yıprattığından sorgulanmadıkça kıyamet günü yerinden ayrılamaz.", "Hz. Muhammed ﷺ, Tirmizî, Kıyâmet, 1. Hasen-sahih."], "37": ["İlimde meleke kazanmak", "İlimlerin öğrenilmesi, ancak tedricî olarak, azar azar ve aşama aşama gerçekleştiğinde faydalı olur.", "İbn Haldûn, Mukaddime, Altıncı Bölüm, Öğretim Usulü bahsi; anlam aktarımı.", "Rabbim! İlmimi artır.", "Kur'ân-ı Kerîm, Tâhâ, 20/114."], "38": ["İlmin nefsin süsü olmaması", "Nice geceleri ilimleri tekrar etmek ve kitapları mütalaa etmek için uykusuz geçirdin. Seni buna sevk eden maksadın ne olduğunu bilmiyorum.", "İmam Gazâlî, Eyyühe'l-Veled.", "Allah'ım! Fayda vermeyen ilimden, huşû duymayan kalpten, doymayan nefisten ve kabul edilmeyen duadan sana sığınırım.", "Hz. Muhammed ﷺ, Müslim, Zikir ve Dua, 73."], "39": ["İlimde tevazu", "Her ilim sahibinin üstünde daha iyi bilen biri vardır.", "Kur'ân-ı Kerîm, Yûsuf, 12/76.", "İlim meclisinde bulunduğun zaman orada yalnızca ilmini ve sevabını artırmak maksadıyla bulun.", "İbn Hazm, el-Ahlâk ve's-Siyer fî Müdâvâti'n-Nüfûs, İlim bahsi."], "40": ["Bilgi ile yetkinlik arasındaki fark", "Bir ilimde maharet kazanmak, o ilmin meselelerini kuşatmayı ve esaslarından ayrıntılarını çıkarabilmeyi sağlayan bir melekenin oluşmasına bağlıdır.", "İbn Haldûn, Mukaddime, Altıncı Bölüm, ilimde meleke kazanılması bahsi; anlam aktarımı.", "Kim ilim elde etmek için bir yola girerse Allah ona cennete giden yolu kolaylaştırır.", "Hz. Muhammed ﷺ, Müslim, Zikir ve Dua, 38."], "41": ["Öğrenmenin zahmetine razı olmak", "Kıymetli olan her şeyin elde edilmesinde zahmet de çok olur.", "İbnü'l-Cevzî, Saydü'l-Hâtır, kıymetli şeylerin elde edilmesindeki zahmet bahsi.", "Bilenlerle bilmeyenler bir olur mu? Ancak akıl sahipleri düşünüp öğüt alırlar.", "Kur'ân-ı Kerîm, Zümer, 39/9."], "42": ["Mesleğin ve ilmin ahlaki gayesi", "Bir topluluğa olan kininiz sizi adaletsizliğe sevk etmesin. Adaletli olun; bu, takvaya daha yakındır.", "Kur'ân-ı Kerîm, Mâide, 5/8.", "Hüküm veren kimse içtihat eder ve isabet ederse iki, içtihat eder ve yanılırsa bir ecir alır.", "Hz. Muhammed ﷺ, Buhârî, İ'tisâm, 21; Müslim, Akdiye, 15."], "43": ["Sabır kazanılan bir meziyettir", "Hiç kimseye sabırdan daha hayırlı ve daha geniş bir nimet verilmemiştir.", "Hz. Muhammed ﷺ, Buhârî, Zekât, 50; Müslim, Zekât, 124.", "Sabredenlere mükâfatları hesapsız olarak verilecektir.", "Kur'ân-ı Kerîm, Zümer, 39/10."], "44": ["Güçlüğün karşısında durabilmek", "Nice küçük topluluklar Allah'ın izniyle büyük topluluklara galip gelmiştir. Allah sabredenlerle beraberdir.", "Kur'ân-ı Kerîm, Bakara, 2/249.", "Sabır, musibetin ilk çarptığı anda gösterilendir.", "Hz. Muhammed ﷺ, Buhârî, Cenâiz, 32; Müslim, Cenâiz, 14."], "45": ["Geçmiş zahmetin mahiyeti", "Geçmiş günlerin zahmeti bugün rahmete dönüşmüştür; elemi gitmiş, lezzeti kalmıştır.", "Bediüzzaman Said Nursî, Sözler, Yirmi Birinci Söz; sadeleştirilmiş aktarım.", "Sabret! Senin sabrın ancak Allah'ın yardımıyladır.", "Kur'ân-ı Kerîm, Nahl, 16/127."], "46": ["Sebatın imtihanı", "İnsanlar, “İman ettik” demeleriyle imtihan edilmeden bırakılacaklarını mı sandılar?", "Kur'ân-ı Kerîm, Ankebût, 29/2.", "Ey iman edenler! Sabredin, sabırda direnç gösterin, hazırlıklı olun ve Allah'a karşı gelmekten sakının ki kurtuluşa eresiniz.", "Kur'ân-ı Kerîm, Âl-i İmrân, 3/200."], "47": ["Ölçülü fakat kesintisiz gayret", "Din kolaylıktır. Kim dini kendisine aşırı derecede zorlaştırırsa din ona galip gelir.", "Hz. Muhammed ﷺ, Buhârî, Îmân, 29.", "Ey Abdullah! Falanca gibi olma. O, gece ibadetine kalkardı; sonra gece ibadetini terk etti.", "Hz. Muhammed ﷺ, Buhârî, Teheccüd, 19."], "48": ["Meşakkatten kaçmamak", "Sabret; çünkü Allah güzel davrananların mükâfatını zayi etmez.", "Kur'ân-ı Kerîm, Hûd, 11/115.", "Sana isabet eden musibetlere sabret. Şüphesiz bunlar azim ve kararlılık gerektiren işlerdendir.", "Kur'ân-ı Kerîm, Lokmân, 31/17."], "49": ["Gerçek kuvvet", "Pehlivan, güreşte başkalarını yenen kimse değildir. Asıl güçlü kimse, öfkelendiğinde nefsine hâkim olandır.", "Hz. Muhammed ﷺ, Buhârî, Edeb, 76; Müslim, Birr, 107.", "Onlar öfkelerini yutarlar ve insanları affederler. Allah iyilik edenleri sever.", "Kur'ân-ı Kerîm, Âl-i İmrân, 3/134."], "50": ["Huylar değiştirilebilir", "Kusurlarımdan biri öfkede aşırılıktı. Onu tedavi etmeye devam ettim; nihayet öfkemi söz ve davranışlarımla açığa vurmaktan vazgeçtim.", "İbn Hazm, el-Ahlâk ve's-Siyer, kendi kusurlarının tedavisini anlattığı bölüm.", "Sende Allah'ın sevdiği iki özellik vardır: yumuşak huyluluk ve acele etmemek.", "Hz. Muhammed ﷺ, Müslim, Îmân, 25."], "51": ["Düşüncelerin doğruluğunu sorgulamak", "Hakkında bilgin bulunmayan şeyin ardına düşme. Çünkü kulak, göz ve kalp, bunların hepsi sorumludur.", "Kur'ân-ı Kerîm, İsrâ, 17/36.", "Zandan sakının. Çünkü zan, sözlerin en yalan olanıdır.", "Hz. Muhammed ﷺ, Buhârî, Edeb, 58; Müslim, Birr, 28."], "52": ["İlgisiz düşünce ve meşguliyetleri terk etmek", "Kişinin kendisini ilgilendirmeyen şeyleri terk etmesi, Müslümanlığının güzelliğindendir.", "Hz. Muhammed ﷺ, Tirmizî, Zühd, 11. Rivayet, hadis âlimlerince hasen kabul edilmiştir.", "Onlar boş ve faydasız şeylerden yüz çevirirler.", "Kur'ân-ı Kerîm, Mü'minûn, 23/3."], "53": ["Fevrilikten uzaklaşmak", "İnsan hayrı ister gibi şerri de ister. İnsan çok acelecidir.", "Kur'ân-ı Kerîm, İsrâ, 17/11.", "Yumuşaklık hangi şeyde bulunursa onu güzelleştirir; hangi şeyden çıkarılırsa onu çirkinleştirir.", "Hz. Muhammed ﷺ, Müslim, Birr, 78."], "54": ["Pişmanlığı faydalı hâle getirmek", "Başına bir şey gelirse, “Keşke şöyle yapsaydım, böyle olurdu” deme. “Allah takdir etti ve dilediğini yaptı” de. Çünkü “keşke” sözü şeytanın işine kapı açar.", "Hz. Muhammed ﷺ, Müslim, Kader, 34.", "Allah hiç kimseye gücünün yettiğinden fazlasını yüklemez.", "Kur'ân-ı Kerîm, Bakara, 2/286."], "55": ["Kendini hesaba çekmek", "Ey iman edenler! Allah'tan sakının. Her nefis yarın için ne hazırladığına baksın.", "Kur'ân-ı Kerîm, Haşr, 59/18.", "Kusurlarını bilen aklım, nefsimle mücadele etti; nihayet kendini beğenmişliğim giderildi.", "İbn Hazm, el-Ahlâk ve's-Siyer, kendi kusurlarının tedavisi bahsi; anlam tercümesi."], "56": ["Niyetin istikameti", "Ameller ancak niyetlere göredir. Herkese ancak niyet ettiği şey vardır.", "Hz. Muhammed ﷺ, Buhârî, Bed'ü'l-Vahy, 1; Müslim, İmâre, 155.", "Ameller birtakım suretlerden ibarettir; onların ruhu ise içlerinde bulunan ihlas sırrıdır.", "İbn Atâullah, el-Hikemü'l-Atâiyye."], "57": ["Kendini beğenme tehlikesi", "Kendinizi temize çıkarmayın. Kimin takva sahibi olduğunu en iyi Allah bilir.", "Kur'ân-ı Kerîm, Necm, 53/32.", "Bazen sana itaat kapısını açar, fakat kabul kapısını açmaz; bazen de bir günaha düşmeni takdir eder ve o günah Allah'a ulaşmana vesile olur. (Buradaki mana, günahın ardından meydana gelen samimi tövbenin, kibir doğuran bir ibadetten daha hayırlı olabilmesidir.)", "İbn Atâullah, el-Hikemü'l-Atâiyye."], "58": ["Görünüşün değil, hakikatin peşinde olmak", "Allah sizin suretlerinize ve mallarınıza değil, kalplerinize ve amellerinize bakar.", "Hz. Muhammed ﷺ, Müslim, Birr, 34.", "İnsanların, yapmadıkları şeylerden dolayı övülmekten hoşlananlarını azaptan kurtulmuş sanma.", "Kur'ân-ı Kerîm, Âl-i İmrân, 3/188."], "59": ["İlim ve şahsiyet arasındaki bütünlük", "Size ilim verdikten sonra onu başkalarına öğretip kendinizi unutuyor musunuz? Hiç akletmez misiniz?", "Kur'ân-ı Kerîm, Bakara, 2/44'ün ana fikri. Ayetin doğrudan anlamı, insanlara iyiliği emrederken kendini unutmamak üzerinedir.", "Hiçbiriniz, kendisi için sevdiğini kardeşi için de sevmedikçe kâmil manada iman etmiş olmaz.", "Hz. Muhammed ﷺ, Buhârî, Îmân, 7; Müslim, Îmân, 71."], "60": ["Kusurlar karşısında ümidini korumak", "Ey kendilerine karşı aşırı giden kullarım! Allah'ın rahmetinden ümidinizi kesmeyin.", "Kur'ân-ı Kerîm, Zümer, 39/53.", "Allah, kulunun tövbesine, çölde kaybettiği bineğini yeniden bulan bir kimsenin sevincinden daha çok sevinir.", "Hz. Muhammed ﷺ, Müslim, Tevbe, 7."], "61": ["Dünyaya geliş gayesi", "Sizi boş yere yarattığımızı ve bize döndürülmeyeceğinizi mi sandınız?", "Kur'ân-ı Kerîm, Mü'minûn, 23/115.", "O, hanginizin daha güzel amel işleyeceğini sınamak için ölümü ve hayatı yaratandır.", "Kur'ân-ı Kerîm, Mülk, 67/2."], "62": ["Tabiatın ve alışkanlıkların inşası", "İnsan, tabiat ve mizacından ziyade alışkanlıklarının ve kendisine ülfet ettiği şeylerin eseridir.", "İbn Haldûn, Mukaddime, bedevî ve hadarî hayatın insan üzerindeki tesirleri bahsi; anlam tercümesi.", "Mümin aynı delikten iki defa sokulmaz.", "Hz. Muhammed ﷺ, Buhârî, Edeb, 83; Müslim, Zühd, 63."], "63": ["Şahsiyetin adaletle kemale ermesi", "Ey iman edenler! Kendinizin, anne babanızın ve yakınlarınızın aleyhine bile olsa, Allah için şahitlik ederek adaleti titizlikle ayakta tutan kimseler olun.", "Kur'ân-ı Kerîm, Nisâ, 4/135.", "Allah size emanetleri ehline vermenizi ve insanlar arasında hükmettiğinizde adaletle hükmetmenizi emreder.", "Kur'ân-ı Kerîm, Nisâ, 4/58."], "64": ["Hayatın bütününde istikamet", "Allah'a iman ettim de, sonra dosdoğru ol.", "Hz. Muhammed ﷺ, Müslim, Îmân, 62.", "Emrolunduğun gibi dosdoğru ol.", "Kur'ân-ı Kerîm, Hûd, 11/112."], "65": ["Son nefese kadar gayret", "Sana yakîn, yani ölüm gelinceye kadar Rabbine kulluk et.", "Kur'ân-ı Kerîm, Hicr, 15/99.", "Ameller, sonlarına göre değerlendirilir.", "Hz. Muhammed ﷺ, Buhârî, Kader, 5."], "66": ["İradenin kullukla kemale ermesi", "De ki: Şüphesiz benim namazım, ibadetlerim, hayatım ve ölümüm âlemlerin Rabbi Allah içindir.", "Kur'ân-ı Kerîm, En'âm, 6/162.", "Ey huzura kavuşmuş nefis! Rabbine, O'ndan razı olmuş ve O'nun rızasını kazanmış olarak dön. Kullarımın arasına katıl ve cennetime gir.", "Kur'ân-ı Kerîm, Fecr, 89/27-30."]};
-
-      const WISDOM_QUOTES = [
-        'İstikrar, küçük adımların her gün yeniden seçilmesidir.',
-        'Bugün attığın her tik, yarınki karakterinin bir tuğlasıdır.',
-        'Disiplin özgürlüktür; nefsine hâkim olan hedefine yürür.',
-        'Mükemmel olmak zorunda değilsin, sadece zinciri kırma.',
-        '66 günün sonunda bu efor, senin doğal ritmine dönüşecek.',
-        'Az ama devamlı olan amel, kesintili çokluktan daha hayırlıdır.',
-        'Her sabah yeni bir başlangıç, her akşam bir muhasebe fırsatıdır.'
-      ];
-      const DEFAULT_HABITS = [
-        { id: 'h_hakimlik', title: 'Hâkimlik konu çalışması', category: 'Zihin & Kariyer', emoji: '⚖️', target: 'Günlük odak bloğu & soru tekrarı', desc: 'Adalet ve liyakat yolculuğunda her gün sağlam bir temel.' },
-        { id: 'h_seker', title: 'Kontrollü şeker tüketimi', category: 'Sağlık & Beden', emoji: '🍃', target: 'İlave şekersiz / sınırlandırılmış gün', desc: 'Zihin berraklığı ve beden sağlığı için irade kontrolü.' },
-        { id: 'h_uyku', title: 'Uyku düzeni', category: 'Sağlık & Beden', emoji: '🌙', target: 'Planlanan saatte uyku ve zinde uyanış', desc: 'Verimli bir gün, kaliteli bir geceyle başlar.' },
-        { id: 'h_kitap', title: 'Kitap okuma', category: 'Zihin & Kariyer', emoji: '📖', target: 'En az 20–30 sayfa nitelikli okuma', desc: 'Ufku genişleten günlük zihinsel beslenme.' },
-        { id: 'h_egzersiz', title: 'Egzersiz', category: 'Sağlık & Beden', emoji: '🏃', target: 'En az 25–30 dk hareket / antrenman', desc: 'Sağlam kafa sağlam vücutta bulunur.' },
-        { id: 'h_gunluk', title: 'Günlük tutumu', category: 'Ruh & Tefekkür', emoji: '✍️', target: 'Günün kısa muhasebesi ve notu', desc: 'Düşünceleri kağıda dökerek zihni arındırma.' },
-        { id: 'h_islami', title: 'İslami Çalışma', category: 'Ruh & Tefekkür', emoji: '🕌', target: 'Kur’an, tefsir, hadis veya ilmihal okuması', desc: 'Kalbi diri tutan günlük manevi derinlik.' }
-      ];
-      const BADGES_DEF = [
-        { id: 'b_first', title: 'İlk Kıvılcım', desc: 'İlk alışkanlığını tamamladın.', icon: '✨', check: s => getTotalCompletions(s) >= 1 },
-        { id: 'b_perfect1', title: 'Kusursuz Gün', desc: 'Bir günde tüm alışkanlıklarını tamamladın.', icon: '🏆', check: s => getPerfectDaysCount(s) >= 1 },
-        { id: 'b_streak7', title: '7 Günlük Seri', desc: 'Üst üste 7 gün en az %70 başarı.', icon: '🔥', check: s => getCurrentStreak(s) >= 7 || getBestStreak(s) >= 7 },
-        { id: 'b_day22', title: 'Faz 1 Tamamlandı', desc: '22. güne ulaştın, direnç kırıldı.', icon: '🧱', check: s => getActiveCompletedSpan(s) >= 22 },
-        { id: 'b_journal5', title: 'Kalem Ehli', desc: 'En az 5 gün günlük muhasebesi yazdın.', icon: '🪶', check: s => getJournalCount(s) >= 5 },
-        { id: 'b_focus3', title: 'Derin Odak', desc: 'Odak zamanlayıcı ile 3 oturum tamamladın.', icon: '⏱️', check: s => (s.focusSessions || 0) >= 3 },
-        { id: 'b_day44', title: 'Faz 2 Ustası', desc: '44. gün eşiği aşıldı, alışkanlık oturuyor.', icon: '🚀', check: s => getActiveCompletedSpan(s) >= 44 },
-        { id: 'b_day66', title: '66 Gün Kahramanı', desc: '66 günlük dönüşüm yolculuğunu tamamladın!', icon: '👑', check: s => getPerfectDaysCount(s) >= 50 || getActiveCompletedSpan(s) >= 66 }
-      ];
-
-      function createInitialState() {
-        return { userName: 'Emirhan BAHAR', startDate: '2026-12-10', activeDay: 1, darkMode: false, habits: JSON.parse(JSON.stringify(DEFAULT_HABITS)), logs: {}, journals: {}, reflections: {}, focusSessions: 0 };
-      }
-      function loadState() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          return raw ? { ...createInitialState(), ...JSON.parse(raw) } : createInitialState();
-        } catch (e) { return createInitialState(); }
-      }
-
-      let state = loadState(), currentTab = 'today', currentCategory = 'Tümü', trendChartInstance = null, habitBarChartInstance = null;
-      let timerTotalSeconds = 3000, timerRemaining = 3000, timerInterval = null, timerRunning = false;
-
-      const isFirebaseConfigured = FIREBASE_CONFIG.apiKey && !FIREBASE_CONFIG.apiKey.startsWith('BURAYA_');
-      let auth = null, db = null, currentUser = null, unsubSnapshot = null, syncTimeout = null;
-
-      function updateAuthUI() {
-        const dot = document.getElementById('auth-dot'), label = document.getElementById('auth-btn-label'), badge = document.getElementById('cloud-sync-badge');
-        if (currentUser) {
-          dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
-          label.textContent = currentUser.email ? currentUser.email.split('@')[0] + ' (Çıkış)' : 'Çıkış Yap';
-          badge.textContent = '☁️ Bulut Senkronize (' + (currentUser.email || 'Google') + ')';
-          badge.className = 'text-[11px] font-semibold text-emerald-700 dark:text-emerald-400';
-        } else {
-          dot.className = 'w-2 h-2 rounded-full bg-stone-400';
-          label.textContent = 'Google ile Giriş';
-          badge.textContent = isFirebaseConfigured ? 'Yerel Kayıt (Giriş Yapılmadı)' : 'Yerel Kayıt';
-          badge.className = 'text-[11px] font-medium text-stone-400';
-        }
-      }
-
-      function saveState(skipCloud = false) {
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-        if (!skipCloud && currentUser && db) {
-          clearTimeout(syncTimeout);
-          syncTimeout = setTimeout(() => {
-            db.collection('users').doc(currentUser.uid).set({ ...state, updatedAt: firebase.firestore.FieldValue.serverTimestamp() })
-              .catch(() => showToast('Bulut kaydı sırasında hata oluştu.', 'warn'));
-          }, 350);
-        }
-      }
-
-      function initFirebase() {
-        if (!isFirebaseConfigured || typeof firebase === 'undefined') { updateAuthUI(); return; }
-        try {
-          if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
-          auth = firebase.auth(); db = firebase.firestore();
-          auth.onAuthStateChanged(async (user) => {
-            currentUser = user; updateAuthUI();
-            if (unsubSnapshot) { unsubSnapshot(); unsubSnapshot = null; }
-            if (user) {
-              const docRef = db.collection('users').doc(user.uid);
-              try {
-                const snap = await docRef.get();
-                if (snap.exists) {
-                  const data = snap.data(); delete data.updatedAt;
-                  state = { ...createInitialState(), ...data };
-                  saveState(true); applyTheme(); renderAllActiveViews();
-                  showToast('Bulut verilerin yüklendi!', 'success');
-                } else {
-                  await docRef.set({ ...state, updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
-                  showToast('Mevcut verilerin buluta aktarıldı!', 'success');
-                }
-              } catch (err) { showToast('Veri okuma hatası: Firestore kurallarını kontrol et.', 'warn'); }
-              unsubSnapshot = docRef.onSnapshot((docSnap) => {
-                if (!docSnap.exists || docSnap.metadata.hasPendingWrites) return;
-                const remote = docSnap.data(); delete remote.updatedAt;
-                state = { ...createInitialState(), ...remote };
-                saveState(true); applyTheme(); renderAllActiveViews();
-              });
-            }
-          });
-        } catch (e) { updateAuthUI(); }
-      }
-
-      function renderAllActiveViews() {
-        renderTodayTab();
-        if (currentTab === 'vakit') renderVakitTab();
-        if (currentTab === 'map') renderMapTab();
-        if (currentTab === 'journal') renderJournalTab();
-        if (currentTab === 'analytics') renderAnalyticsTab();
-        if (currentTab === 'settings') renderSettingsTab();
-      }
-
-      document.getElementById('btn-auth-action').addEventListener('click', () => {
-        if (!isFirebaseConfigured) { showToast('Firebase yapılandırması eksik.', 'warn'); return; }
-        if (currentUser) auth.signOut().then(() => showToast('Hesaptan çıkış yapıldı.'));
-        else auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(err => showToast('Giriş başarısız: ' + (err.message || ''), 'warn'));
-      });
-
-      function getDayLog(day) { if (!state.logs[day]) state.logs[day] = { completed: [], notes: {} }; return state.logs[day]; }
-      function getJournalEntry(day) { if (!state.journals[day]) state.journals[day] = { quick: '', gratitude: '', study: '', tomorrow: '', mood: 0, updatedAt: '' }; return state.journals[day]; }
-      function getReflectionEntry(day) {
-        if (!state.reflections) state.reflections = {};
-        if (!state.reflections[day]) state.reflections[day] = { morning: { done: false, time: '', note: '' }, evening: { done: false, time: '', note: '' } };
-        return state.reflections[day];
-      }
-      function formatDayDate(dayNum) {
-        const p = (state.startDate || '2026-12-10').split('-').map(Number);
-        return new Date(p[0], (p[1] || 12) - 1, (p[2] || 10) + (dayNum - 1)).toLocaleDateString('tr-TR', { day: 'numeric', month: 'short', year: 'numeric' });
-      }
-      function getPhaseInfo(day) {
-        if (day <= 22) return { name: 'Faz 1: Başlangıç & Direnç (1–22. Gün)', short: 'Kurulum Fazı' };
-        if (day <= 44) return { name: 'Faz 2: İvme & Uyum (23–44. Gün)', short: 'İvme Fazı' };
-        return { name: 'Faz 3: Otomatikleşme & Ustalık (45–66. Gün)', short: 'Otomatikleşme' };
-      }
-      function getDayCompletionRatio(day, s = state) {
-        if (!s.habits.length || !s.logs[day]?.completed) return 0;
-        return s.logs[day].completed.filter(id => s.habits.some(h => h.id === id)).length / s.habits.length;
-      }
-      function getTotalCompletions(s = state) { return Object.values(s.logs).reduce((a, l) => a + (l?.completed?.length || 0), 0); }
-      function getVakitDoneCount(s = state) {
-        if (!s.reflections) return 0;
-        return Object.values(s.reflections).reduce((a, r) => a + (r?.morning?.done ? 1 : 0) + (r?.evening?.done ? 1 : 0), 0);
-      }
-      function getPerfectDaysCount(s = state) { let c = 0; for (let d = 1; d <= TOTAL_DAYS; d++) if (getDayCompletionRatio(d, s) >= 1 && s.habits.length) c++; return c; }
-      function getActiveCompletedSpan(s = state) { let m = 0; for (let d = 1; d <= TOTAL_DAYS; d++) if (getDayCompletionRatio(d, s) > 0) m = d; return m; }
-      function getCurrentStreak(s = state) { let st = 0; for (let d = s.activeDay; d >= 1; d--) { if (getDayCompletionRatio(d, s) >= 0.7) st++; else break; } return st; }
-      function getBestStreak(s = state) { let b = 0, c = 0; for (let d = 1; d <= TOTAL_DAYS; d++) { if (getDayCompletionRatio(d, s) >= 0.7) { c++; if (c > b) b = c; } else c = 0; } return b; }
-      function getJournalCount(s = state) { return Object.values(s.journals).filter(j => j && (j.quick?.trim() || j.gratitude?.trim() || j.study?.trim() || j.tomorrow?.trim())).length; }
-      function getXP(s = state) { return getTotalCompletions(s) * 15 + getJournalCount(s) * 20 + (s.focusSessions || 0) * 25 + getVakitDoneCount(s) * 10; }
-      function getLevelInfo(xp) {
-        if (xp < 150) return { level: 1, title: 'Yolcu' };
-        if (xp < 400) return { level: 2, title: 'İstikrarlı' };
-        if (xp < 800) return { level: 3, title: 'Azimli' };
-        if (xp < 1400) return { level: 4, title: 'Hâkim-i Nefs' };
-        return { level: 5, title: '66. Gün Ustası' };
-      }
-      function getHabitStreak(id) { let st = 0; for (let d = state.activeDay; d >= 1; d--) { if (state.logs[d]?.completed?.includes(id)) st++; else break; } return st; }
-      function escapeHtml(str) { return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
-      function nowTimeStr() { const d = new Date(); return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; }
-
-      function showToast(msg, type = 'info') {
-        const el = document.createElement('div');
-        el.className = `pointer-events-auto px-4 py-2.5 rounded-xl text-xs font-semibold shadow-lg animate-pop ${type === 'success' ? 'bg-emerald-700 text-white' : type === 'warn' ? 'bg-amber-600 text-white' : 'bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900'}`;
-        el.textContent = msg;
-        document.getElementById('toast-container').appendChild(el);
-        setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.25s ease'; setTimeout(() => el.remove(), 260); }, 2400);
-      }
-
-      function applyTheme() { document.documentElement.classList.toggle('dark', !!state.darkMode); }
-
-      function switchTab(tabName) {
-        currentTab = tabName;
-        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
-        document.getElementById(`tab-${tabName}`)?.classList.remove('hidden');
-        document.querySelectorAll('.nav-btn').forEach(btn => {
-          const active = btn.dataset.tab === tabName;
-          btn.classList.toggle('bg-white', active); btn.classList.toggle('dark:bg-stone-800', active);
-          btn.classList.toggle('text-stone-900', active); btn.classList.toggle('dark:text-white', active);
-          btn.classList.toggle('shadow-xs', active); btn.classList.toggle('text-stone-500', !active);
-          btn.classList.toggle('dark:text-stone-400', !active);
-        });
-        document.getElementById('mobile-nav').classList.add('hidden');
-        if (tabName === 'vakit') renderVakitTab();
-        if (tabName === 'map') renderMapTab();
-        if (tabName === 'journal') renderJournalTab();
-        if (tabName === 'analytics') renderAnalyticsTab();
-        if (tabName === 'settings') renderSettingsTab();
-        lucide.createIcons();
-      }
-
-      function renderHeaderAndKPIs() {
-        const xp = getXP(), lvl = getLevelInfo(xp), phase = getPhaseInfo(state.activeDay);
-        document.getElementById('header-level-badge').textContent = `Seviye ${lvl.level} · ${lvl.title}`;
-        document.getElementById('header-subtitle').textContent = `${state.activeDay}. Gün / ${TOTAL_DAYS} · ${phase.short}`;
-        document.getElementById('phase-label').textContent = phase.name;
-        document.getElementById('greeting-title').textContent = `Hoş geldin, ${state.userName.split(' ')[0]}`;
-        document.getElementById('daily-wisdom').textContent = `"${WISDOM_QUOTES[(state.activeDay - 1) % WISDOM_QUOTES.length]}"`;
-        document.getElementById('active-day-display').textContent = `${state.activeDay}. Gün`;
-        document.getElementById('active-date-display').textContent = formatDayDate(state.activeDay);
-        document.getElementById('quick-note-day-label').textContent = `${state.activeDay}. Gün`;
-
-        const log = getDayLog(state.activeDay), total = state.habits.length;
-        const done = log.completed.filter(id => state.habits.some(h => h.id === id)).length;
-        const pct = total ? Math.round((done / total) * 100) : 0;
-        document.getElementById('today-progress-text').textContent = `${done} / ${total} (%${pct})`;
-        document.getElementById('today-progress-bar').style.width = `${pct}%`;
-        document.getElementById('kpi-streak').textContent = `${getCurrentStreak()} Gün`;
-        document.getElementById('kpi-xp').textContent = `${xp} XP`;
-        document.getElementById('kpi-journey').textContent = `%${Math.round((state.activeDay / TOTAL_DAYS) * 100)}`;
-
-        const select = document.getElementById('timer-habit-select'), prevVal = select.value;
-        select.innerHTML = '';
-        state.habits.forEach(h => {
-          const opt = document.createElement('option');
-          opt.value = h.id; opt.textContent = `${h.emoji} ${h.title}`;
-          select.appendChild(opt);
-        });
-        if (prevVal && state.habits.some(h => h.id === prevVal)) select.value = prevVal;
-      }
-
-      function renderHabitsList() {
-        const container = document.getElementById('habits-list'), log = getDayLog(state.activeDay);
-        const filtered = currentCategory === 'Tümü' ? state.habits : state.habits.filter(h => h.category === currentCategory);
-        if (!filtered.length) {
-          container.innerHTML = `<div class="col-span-full bg-white dark:bg-stone-900 rounded-2xl border border-dashed border-stone-300 dark:border-stone-700 p-8 text-center text-sm text-stone-500">Bu kategoride henüz alışkanlık yok.</div>`;
-          return;
-        }
-        container.innerHTML = filtered.map(h => {
-          const isDone = log.completed.includes(h.id), streak = getHabitStreak(h.id), noteVal = (log.notes && log.notes[h.id]) || '';
-          return `
-            <div class="habit-card rounded-2xl border p-4 sm:p-5 shadow-sm flex flex-col justify-between gap-3 ${isDone ? 'bg-sage-50/70 dark:bg-sage-900/20 border-sage-500/60 dark:border-sage-700' : 'bg-white dark:bg-stone-900 border-stone-200/80 dark:border-stone-800'}">
-              <div class="flex items-start justify-between gap-3">
-                <div class="flex items-start gap-3 min-w-0">
-                  <button data-toggle-habit="${h.id}" class="mt-0.5 w-7 h-7 rounded-xl border-2 flex items-center justify-center shrink-0 transition-colors ${isDone ? 'bg-sage-700 border-sage-700 text-white' : 'border-stone-300 dark:border-stone-600 hover:border-sage-500'}">${isDone ? '<i data-lucide="check" class="w-4 h-4"></i>' : ''}</button>
-                  <div class="min-w-0">
-                    <div class="flex items-center gap-1.5 flex-wrap"><span class="text-base">${h.emoji}</span><h4 class="font-bold text-sm sm:text-base ${isDone ? 'line-through text-stone-500 dark:text-stone-400' : ''}">${escapeHtml(h.title)}</h4></div>
-                    <p class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">${escapeHtml(h.target)}</p>
-                    ${h.desc ? `<p class="text-[11px] text-stone-400 dark:text-stone-500 mt-1">${escapeHtml(h.desc)}</p>` : ''}
-                  </div>
-                </div>
-                <div class="flex flex-col items-end gap-1 shrink-0">
-                  <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${streak > 0 ? 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300' : 'bg-stone-100 text-stone-500 dark:bg-stone-800 dark:text-stone-400'}">🔥 ${streak} gün</span>
-                  <span class="text-[10px] text-stone-400">${escapeHtml(h.category)}</span>
-                </div>
-              </div>
-              <div class="pt-1 border-t border-stone-100 dark:border-stone-800/80">
-                <input data-habit-note="${h.id}" type="text" value="${escapeHtml(noteVal)}" placeholder="İnneme'l-a'mâlü bi'n-niyyât" class="w-full text-xs bg-transparent text-stone-600 dark:text-stone-300 placeholder:text-stone-400 focus:outline-none" />
-              </div>
-            </div>`;
-        }).join('');
-      }
-
-      function renderQuickJournal() {
-        const entry = getJournalEntry(state.activeDay);
-        document.getElementById('quick-journal-input').value = entry.quick || '';
-        document.querySelectorAll('.mood-btn').forEach(btn => {
-          const active = Number(btn.dataset.mood) === Number(entry.mood);
-          btn.classList.toggle('bg-amber-100', active); btn.classList.toggle('dark:bg-amber-900/40', active);
-          btn.classList.toggle('ring-2', active); btn.classList.toggle('ring-amber-400', active);
-        });
-      }
-
-      function renderTodayTab() { renderHeaderAndKPIs(); renderHabitsList(); renderQuickJournal(); lucide.createIcons(); }
-
-      // ==================== RENDER: VAKİT & TEFEKKÜR ====================
-      function renderVakitTab() {
-        const d = state.activeDay;
-        const merhale = MERHALELER.find(m => d >= m.start && d <= m.end) || MERHALELER[0];
-        const dayInfo = VAKIT_DAYS[String(d)];
-        const ref = getReflectionEntry(d);
-
-        document.getElementById('vakit-merhale-badge').textContent = `${merhale.roman}. Merhale`;
-        document.getElementById('vakit-merhale-title').textContent = merhale.title;
-        document.getElementById('vakit-merhale-desc').textContent = merhale.desc;
-        document.getElementById('vakit-day-title').textContent = `${d}. Gün — ${dayInfo[0]}`;
-        document.getElementById('vakit-day-num').textContent = `${d}. Gün`;
-        document.getElementById('vakit-day-date').textContent = formatDayDate(d);
-        document.getElementById('vakit-progress-summary').textContent = `Toplam Okunan Vakit: ${getVakitDoneCount()} / 132`;
-
-        const mNum = String(d * 2 - 1).padStart(2, '0');
-        const eNum = String(d * 2).padStart(2, '0');
-        document.getElementById('morning-num-badge').textContent = `☀️ ${mNum} · Sabah`;
-        document.getElementById('morning-quote').textContent = `“${dayInfo[1]}”`;
-        document.getElementById('morning-source').textContent = `— ${dayInfo[2]}`;
-        document.getElementById('morning-time-input').value = ref.morning.time || '';
-        document.getElementById('morning-note-input').value = ref.morning.note || '';
-
-        const mStatus = document.getElementById('morning-status-badge');
-        const mBtn = document.getElementById('btn-morning-complete');
-        if (ref.morning.done) {
-          mStatus.textContent = `✓ Okundu (${ref.morning.time || '—'})`;
-          mStatus.className = 'text-[11px] font-bold text-emerald-700 dark:text-emerald-400';
-          mBtn.innerHTML = `<i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i><span>Okundu (${ref.morning.time || '—'})</span>`;
-          mBtn.className = 'px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors flex items-center gap-1.5 bg-emerald-600 text-white';
-        } else {
-          mStatus.textContent = 'Bekliyor';
-          mStatus.className = 'text-[11px] font-semibold text-stone-400';
-          mBtn.innerHTML = `<i data-lucide="check" class="w-3.5 h-3.5"></i><span>Okudum & Saat İşle</span>`;
-          mBtn.className = 'px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors flex items-center gap-1.5 bg-amber-600 hover:bg-amber-700 text-white';
-        }
-
-        document.getElementById('evening-num-badge').textContent = `🌙 ${eNum} · Akşam`;
-        document.getElementById('evening-quote').textContent = `“${dayInfo[3]}”`;
-        document.getElementById('evening-source').textContent = `— ${dayInfo[4]}`;
-        document.getElementById('evening-time-input').value = ref.evening.time || '';
-        document.getElementById('evening-note-input').value = ref.evening.note || '';
-
-        const eStatus = document.getElementById('evening-status-badge');
-        const eBtn = document.getElementById('btn-evening-complete');
-        if (ref.evening.done) {
-          eStatus.textContent = `✓ Okundu (${ref.evening.time || '—'})`;
-          eStatus.className = 'text-[11px] font-bold text-emerald-700 dark:text-emerald-400';
-          eBtn.innerHTML = `<i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i><span>Okundu (${ref.evening.time || '—'})</span>`;
-          eBtn.className = 'px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors flex items-center gap-1.5 bg-emerald-600 text-white';
-        } else {
-          eStatus.textContent = 'Bekliyor';
-          eStatus.className = 'text-[11px] font-semibold text-stone-400';
-          eBtn.innerHTML = `<i data-lucide="check" class="w-3.5 h-3.5"></i><span>Okudum & Saat İşle</span>`;
-          eBtn.className = 'px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors flex items-center gap-1.5 bg-sage-700 hover:bg-sage-800 text-white';
-        }
-
-        // 11 Merhale list
-        document.getElementById('merhale-list').innerHTML = MERHALELER.map(m => {
-          const active = d >= m.start && d <= m.end;
-          return `<button data-jump-vakit="${m.start}" class="w-full text-left p-2.5 rounded-xl border text-xs transition-colors ${active ? 'bg-amber-50 dark:bg-amber-900/20 border-amber-300 dark:border-amber-700 font-semibold' : 'bg-stone-50 dark:bg-stone-800/40 border-stone-200 dark:border-stone-800 hover:border-sage-400'}">
-            <div class="flex items-center justify-between"><span>${m.roman}. ${escapeHtml(m.title)}</span><span class="text-[10px] text-stone-400">${m.start}–${m.end}.G</span></div>
-          </button>`;
-        }).join('');
-
-        // Archive list
-        const q = (document.getElementById('vakit-archive-search').value || '').toLowerCase();
-        const items = [];
-        for (let i = TOTAL_DAYS; i >= 1; i--) {
-          const r = state.reflections?.[i];
-          const di = VAKIT_DAYS[String(i)];
-          if (!r) continue;
-          const mNote = r.morning?.note?.trim() || '', eNote = r.evening?.note?.trim() || '';
-          const hasAny = r.morning?.done || r.evening?.done || mNote || eNote;
-          if (!hasAny) continue;
-          const blob = `${di[0]} ${di[1]} ${di[3]} ${mNote} ${eNote}`.toLowerCase();
-          if (q && !blob.includes(q) && !`${i}. gün`.includes(q)) continue;
-          items.push({ day: i, title: di[0], r });
-        }
-        const archEl = document.getElementById('vakit-archive-list');
-        if (!items.length) {
-          archEl.innerHTML = `<p class="text-xs text-stone-400 text-center py-8">Henüz kaydedilmiş vakit veya tefekkür notu yok. Yukarıdan saatini işleyip kendine sözünü yazabilirsin.</p>`;
-        } else {
-          archEl.innerHTML = items.map(it => `
-            <button data-jump-vakit="${it.day}" class="w-full text-left p-3 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-800/40 hover:border-sage-400 space-y-1 transition-colors">
-              <div class="flex items-center justify-between text-xs font-bold">
-                <span>${it.day}. Gün — ${escapeHtml(it.title)}</span>
-                <span class="text-[11px] font-normal text-stone-500">${it.r.morning?.done ? '☀️ ' + (it.r.morning.time || '✓') : ''} ${it.r.evening?.done ? '· 🌙 ' + (it.r.evening.time || '✓') : ''}</span>
-              </div>
-              ${it.r.morning?.note ? `<p class="text-xs text-stone-600 dark:text-stone-300 line-clamp-1"><strong>Sabah:</strong> ${escapeHtml(it.r.morning.note)}</p>` : ''}
-              ${it.r.evening?.note ? `<p class="text-xs text-stone-600 dark:text-stone-300 line-clamp-1"><strong>Akşam:</strong> ${escapeHtml(it.r.evening.note)}</p>` : ''}
-            </button>`).join('');
-        }
-        lucide.createIcons();
-      }
-
-      function renderMapTab() {
-        const phases = [
-          { title: 'Faz 1: Başlangıç & Direnç (1–22. Gün)', desc: 'Zihnin eski konfor alanından çıkıp yeni düzene adım attığı ilk eşik.', start: 1, end: 22 },
-          { title: 'Faz 2: İvme & Uyum (23–44. Gün)', desc: 'Davranışın kolaylaşmaya başladığı, istikrarın karaktere dönüştüğü dönem.', start: 23, end: 44 },
-          { title: 'Faz 3: Otomatikleşme & Ustalık (45–66. Gün)', desc: 'Alışkanlıkların artık doğal bir refleks haline geldiği ustalık aşaması.', start: 45, end: 66 }
-        ];
-        document.getElementById('phases-container').innerHTML = phases.map(p => {
-          let cells = '';
-          for (let d = p.start; d <= p.end; d++) {
-            const ratio = getDayCompletionRatio(d), isCurrent = d === state.activeDay;
-            let bg = 'bg-stone-100 dark:bg-stone-800 text-stone-500 dark:text-stone-400 border-stone-200 dark:border-stone-700';
-            if (ratio >= 1) bg = 'bg-emerald-600 text-white border-emerald-700';
-            else if (ratio >= 0.7) bg = 'bg-sage-500 text-white border-sage-600';
-            else if (ratio > 0) bg = 'bg-sage-100 dark:bg-sage-900/50 text-sage-800 dark:text-sage-200 border-sage-300 dark:border-sage-700';
-            cells += `<button data-jump-day="${d}" class="day-cell h-11 rounded-xl border text-xs font-bold flex flex-col items-center justify-center ${bg} ${isCurrent ? 'ring-2 ring-amber-500 ring-offset-2 dark:ring-offset-stone-900' : ''}"><span>${d}</span><span class="text-[9px] font-normal opacity-80">${ratio > 0 ? '%' + Math.round(ratio * 100) : '·'}</span></button>`;
-          }
-          return `<div class="space-y-2.5"><div><h3 class="text-sm font-bold">${p.title}</h3><p class="text-xs text-stone-500 dark:text-stone-400">${p.desc}</p></div><div class="grid grid-cols-6 sm:grid-cols-11 gap-2">${cells}</div></div>`;
-        }).join('');
-
-        document.getElementById('habit-matrix-container').innerHTML = state.habits.map(h => {
-          let dots = '', totalDone = 0;
-          for (let d = 1; d <= TOTAL_DAYS; d++) {
-            const done = state.logs[d]?.completed?.includes(h.id);
-            if (done) totalDone++;
-            dots += `<span title="${d}. Gün" class="w-2.5 h-2.5 rounded-xs shrink-0 ${done ? 'bg-sage-600' : 'bg-stone-200 dark:bg-stone-800'}"></span>`;
-          }
-          return `<div class="flex items-center justify-between gap-3 py-1.5 border-b border-stone-100 dark:border-stone-800 last:border-0"><div class="flex items-center gap-2 min-w-[180px] shrink-0"><span>${h.emoji}</span><span class="text-xs font-semibold truncate max-w-[140px]">${escapeHtml(h.title)}</span></div><div class="flex items-center gap-0.5 overflow-x-auto">${dots}</div><span class="text-xs font-bold text-sage-700 dark:text-sage-400 shrink-0 w-12 text-right">${totalDone}/66</span></div>`;
-        }).join('');
-      }
-
-      function renderJournalTab() {
-        const entry = getJournalEntry(state.activeDay);
-        document.getElementById('journal-editor-subtitle').textContent = `${state.activeDay}. Gün · ${formatDayDate(state.activeDay)}`;
-        document.getElementById('j-gratitude').value = entry.gratitude || '';
-        document.getElementById('j-study').value = entry.study || '';
-        document.getElementById('j-tomorrow').value = entry.tomorrow || '';
-
-        const query = (document.getElementById('journal-search').value || '').toLowerCase(), entries = [];
-        for (let d = TOTAL_DAYS; d >= 1; d--) {
-          const j = state.journals[d];
-          if (!j) continue;
-          const combined = `${j.quick || ''} ${j.gratitude || ''} ${j.study || ''} ${j.tomorrow || ''}`.trim();
-          if (!combined || (query && !combined.toLowerCase().includes(query) && !`${d}. gün`.includes(query))) continue;
-          entries.push({ day: d, ...j });
-        }
-        document.getElementById('journal-count-badge').textContent = `${entries.length} kayıt`;
-        const listEl = document.getElementById('journal-history-list');
-        if (!entries.length) { listEl.innerHTML = `<p class="text-xs text-stone-400 text-center py-6">Henüz kayıtlı günlük notu yok.</p>`; return; }
-        listEl.innerHTML = entries.map(e => `
-          <button data-journal-day="${e.day}" class="w-full text-left p-3 rounded-xl border transition-colors ${e.day === state.activeDay ? 'bg-sage-50 dark:bg-sage-900/20 border-sage-400 dark:border-sage-700' : 'bg-stone-50 dark:bg-stone-800/50 border-stone-200 dark:border-stone-700 hover:border-sage-400'}">
-            <div class="flex items-center justify-between text-xs font-bold mb-1"><span>${e.day}. Gün · ${formatDayDate(e.day)}</span><span>${['', '😔', '😐', '🙂', '🔥', '✨'][e.mood || 0] || ''}</span></div>
-            <p class="text-xs text-stone-600 dark:text-stone-300 line-clamp-2">${escapeHtml(e.study || e.gratitude || e.quick || e.tomorrow)}</p>
-          </button>`).join('');
-      }
-
-      function renderAnalyticsTab() {
-        const isDark = document.documentElement.classList.contains('dark');
-        const gridColor = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.06)', textColor = isDark ? '#A8A29E' : '#57534E';
-        const span = Math.max(14, state.activeDay), labels = [], values = [];
-        for (let d = 1; d <= span; d++) { labels.push(`${d}.G`); values.push(Math.round(getDayCompletionRatio(d) * 100)); }
-
-        if (trendChartInstance) trendChartInstance.destroy();
-        trendChartInstance = new Chart(document.getElementById('trendChart').getContext('2d'), {
-          type: 'line',
-          data: { labels, datasets: [{ label: 'Tamamlanma (%)', data: values, borderColor: '#0F766E', backgroundColor: 'rgba(15, 118, 110, 0.14)', fill: true, tension: 0.32, pointRadius: 3 }] },
-          options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 0, max: 100, grid: { color: gridColor }, ticks: { color: textColor, callback: v => '%' + v } }, x: { grid: { display: false }, ticks: { color: textColor } } }, plugins: { legend: { display: false } } }
-        });
-
-        const hLabels = state.habits.map(h => h.emoji + ' ' + h.title.slice(0, 14));
-        const hData = state.habits.map(h => { let c = 0; for (let d = 1; d <= TOTAL_DAYS; d++) if (state.logs[d]?.completed?.includes(h.id)) c++; return c; });
-        if (habitBarChartInstance) habitBarChartInstance.destroy();
-        habitBarChartInstance = new Chart(document.getElementById('habitBarChart').getContext('2d'), {
-          type: 'bar',
-          data: { labels: hLabels, datasets: [{ label: 'Tamamlanan Gün', data: hData, backgroundColor: '#14B8A6', borderRadius: 6 }] },
-          options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, scales: { x: { beginAtZero: true, suggestedMax: 10, grid: { color: gridColor }, ticks: { color: textColor, stepSize: 1 } }, y: { grid: { display: false }, ticks: { color: textColor, font: { size: 11 } } } }, plugins: { legend: { display: false } } }
-        });
-
-        let unlockedCount = 0;
-        document.getElementById('badges-grid').innerHTML = BADGES_DEF.map(b => {
-          const u = b.check(state); if (u) unlockedCount++;
-          return `<div class="rounded-2xl border p-4 flex items-start gap-3 ${u ? 'bg-amber-50/70 dark:bg-amber-900/20 border-amber-300 dark:border-amber-700' : 'bg-stone-50 dark:bg-stone-800/40 border-stone-200 dark:border-stone-800 opacity-60'}"><div class="text-2xl shrink-0">${b.icon}</div><div><div class="text-xs font-bold">${b.title}</div><div class="text-[11px] text-stone-500 dark:text-stone-400 mt-0.5">${b.desc}</div></div></div>`;
-        }).join('');
-        document.getElementById('badges-summary').textContent = `${unlockedCount} / ${BADGES_DEF.length} Rozet`;
-      }
-
-      function renderSettingsTab() {
-        document.getElementById('setting-start-date').value = state.startDate || '2026-12-10';
-        document.getElementById('setting-user-name').value = state.userName || 'Emirhan BAHAR';
-        document.getElementById('settings-habits-list').innerHTML = state.habits.map(h => `
-          <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-stone-50 dark:bg-stone-800/60 border border-stone-200/70 dark:border-stone-700/60">
-            <div class="flex items-center gap-3 min-w-0"><span class="text-xl">${h.emoji}</span><div class="min-w-0"><div class="text-sm font-bold truncate">${escapeHtml(h.title)}</div><div class="text-xs text-stone-500 dark:text-stone-400 truncate">${escapeHtml(h.category)} · ${escapeHtml(h.target)}</div></div></div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <button data-edit-habit="${h.id}" class="p-2 rounded-lg hover:bg-white dark:hover:bg-stone-700 text-stone-600 dark:text-stone-300" title="Düzenle"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
-              <button data-delete-habit="${h.id}" class="p-2 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/30 text-red-600 dark:text-red-400" title="Sil"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
-            </div>
-          </div>`).join('');
-        lucide.createIcons();
-      }
-
-      function updateTimerDisplay() {
-        document.getElementById('timer-display').textContent = `${String(Math.floor(timerRemaining / 60)).padStart(2, '0')}:${String(timerRemaining % 60).padStart(2, '0')}`;
-      }
-      function stopTimer() {
-        if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
-        timerRunning = false;
-        document.getElementById('btn-timer-toggle').innerHTML = `<i data-lucide="play" class="w-3.5 h-3.5"></i><span>Başlat</span>`;
-        lucide.createIcons();
-      }
-      function completeTimerSession() {
-        stopTimer(); timerRemaining = timerTotalSeconds; updateTimerDisplay();
-        state.focusSessions = (state.focusSessions || 0) + 1;
-        const habitId = document.getElementById('timer-habit-select').value, log = getDayLog(state.activeDay);
-        if (habitId && !log.completed.includes(habitId)) log.completed.push(habitId);
-        saveState(); renderTodayTab(); showToast('Odak oturumu tamamlandı! +25 XP', 'success');
-      }
-
-      function openHabitModal(habitId = null) {
-        const modal = document.getElementById('habit-modal');
-        if (habitId) {
-          const h = state.habits.find(x => x.id === habitId); if (!h) return;
-          document.getElementById('habit-modal-title').textContent = 'Alışkanlığı Düzenle';
-          document.getElementById('habit-id-input').value = h.id;
-          document.getElementById('habit-title-input').value = h.title;
-          document.getElementById('habit-cat-input').value = h.category;
-          document.getElementById('habit-emoji-input').value = h.emoji;
-          document.getElementById('habit-target-input').value = h.target;
-          document.getElementById('habit-desc-input').value = h.desc || '';
-        } else {
-          document.getElementById('habit-modal-title').textContent = 'Yeni Alışkanlık Ekle';
-          document.getElementById('habit-form').reset();
-          document.getElementById('habit-id-input').value = '';
-          document.getElementById('habit-emoji-input').value = '🎯';
-        }
-        modal.classList.remove('hidden');
-      }
-
-      document.addEventListener('click', (e) => {
-        const navBtn = e.target.closest('.nav-btn'); if (navBtn) { switchTab(navBtn.dataset.tab); return; }
-        const catBtn = e.target.closest('.cat-filter-btn');
-        if (catBtn) {
-          currentCategory = catBtn.dataset.cat;
-          document.querySelectorAll('.cat-filter-btn').forEach(b => {
-            b.className = b.dataset.cat === currentCategory
-              ? 'cat-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-stone-900 text-white dark:bg-stone-100 dark:text-stone-900'
-              : 'cat-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 text-stone-600 dark:text-stone-300';
-          });
-          renderHabitsList(); lucide.createIcons(); return;
-        }
-        const toggleBtn = e.target.closest('[data-toggle-habit]');
-        if (toggleBtn) {
-          const id = toggleBtn.dataset.toggleHabit, log = getDayLog(state.activeDay), idx = log.completed.indexOf(id);
-          if (idx >= 0) log.completed.splice(idx, 1);
-          else {
-            log.completed.push(id); showToast('Harika! +15 XP kazandın', 'success');
-            if (getDayCompletionRatio(state.activeDay) >= 1 && typeof confetti === 'function') {
-              confetti({ particleCount: 70, spread: 65, origin: { y: 0.7 } });
-              showToast(`${state.activeDay}. Günün tüm alışkanlıkları tamamlandı!`, 'success');
-            }
-          }
-          saveState(); renderTodayTab(); return;
-        }
-        const moodBtn = e.target.closest('.mood-btn'); if (moodBtn) { getJournalEntry(state.activeDay).mood = Number(moodBtn.dataset.mood); saveState(); renderQuickJournal(); return; }
-        const jumpBtn = e.target.closest('[data-jump-day]'); if (jumpBtn) { state.activeDay = Number(jumpBtn.dataset.jumpDay); saveState(); switchTab('today'); renderTodayTab(); return; }
-        const jumpVakit = e.target.closest('[data-jump-vakit]'); if (jumpVakit) { state.activeDay = Number(jumpVakit.dataset.jumpVakit); saveState(); renderVakitTab(); renderHeaderAndKPIs(); return; }
-        const jDayBtn = e.target.closest('[data-journal-day]'); if (jDayBtn) { state.activeDay = Number(jDayBtn.dataset.journalDay); saveState(); renderJournalTab(); renderHeaderAndKPIs(); return; }
-        const editBtn = e.target.closest('[data-edit-habit]'); if (editBtn) { openHabitModal(editBtn.dataset.editHabit); return; }
-        const delBtn = e.target.closest('[data-delete-habit]');
-        if (delBtn) {
-          if (state.habits.length <= 1) { showToast('En az bir alışkanlık kalmalıdır.', 'warn'); return; }
-          state.habits = state.habits.filter(h => h.id !== delBtn.dataset.deleteHabit);
-          saveState(); renderSettingsTab(); renderTodayTab(); showToast('Alışkanlık kaldırıldı.'); return;
-        }
-        const presetBtn = e.target.closest('.timer-preset');
-        if (presetBtn) {
-          stopTimer(); timerTotalSeconds = Number(presetBtn.dataset.mins) * 60; timerRemaining = timerTotalSeconds; updateTimerDisplay();
-          document.querySelectorAll('.timer-preset').forEach(b => {
-            b.className = b === presetBtn
-              ? 'timer-preset px-2.5 py-1 rounded-lg text-xs font-medium bg-sage-100 text-sage-800 dark:bg-sage-800/50 dark:text-sage-100 transition-colors'
-              : 'timer-preset px-2.5 py-1 rounded-lg text-xs font-medium bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 transition-colors';
-          });
-        }
-      });
-
-      document.addEventListener('input', (e) => {
-        if (e.target.matches('[data-habit-note]')) {
-          const log = getDayLog(state.activeDay); if (!log.notes) log.notes = {};
-          log.notes[e.target.dataset.habitNote] = e.target.value; saveState();
-        }
-      });
-      document.getElementById('quick-journal-input').addEventListener('input', (e) => {
-        const entry = getJournalEntry(state.activeDay); entry.quick = e.target.value; entry.updatedAt = new Date().toISOString();
-        saveState(); document.getElementById('quick-note-status').textContent = 'Kaydedildi ✓';
-      });
-      document.getElementById('btn-prev-day').addEventListener('click', () => { if (state.activeDay > 1) { state.activeDay--; saveState(); renderTodayTab(); } });
-      document.getElementById('btn-next-day').addEventListener('click', () => { if (state.activeDay < TOTAL_DAYS) { state.activeDay++; saveState(); renderTodayTab(); } });
-      document.getElementById('btn-vakit-prev').addEventListener('click', () => { if (state.activeDay > 1) { state.activeDay--; saveState(); renderVakitTab(); renderHeaderAndKPIs(); } });
-      document.getElementById('btn-vakit-next').addEventListener('click', () => { if (state.activeDay < TOTAL_DAYS) { state.activeDay++; saveState(); renderVakitTab(); renderHeaderAndKPIs(); } });
-
-      // Vakit morning & evening actions
-      document.getElementById('btn-morning-complete').addEventListener('click', () => {
-        const ref = getReflectionEntry(state.activeDay);
-        ref.morning.done = !ref.morning.done;
-        if (ref.morning.done) {
-          ref.morning.time = document.getElementById('morning-time-input').value || nowTimeStr();
-          showToast(`Sabah vakti (${ref.morning.time}) kaydedildi! +10 XP`, 'success');
-        }
-        saveState(); renderVakitTab(); renderHeaderAndKPIs();
-      });
-      document.getElementById('btn-evening-complete').addEventListener('click', () => {
-        const ref = getReflectionEntry(state.activeDay);
-        ref.evening.done = !ref.evening.done;
-        if (ref.evening.done) {
-          ref.evening.time = document.getElementById('evening-time-input').value || nowTimeStr();
-          showToast(`Akşam vakti (${ref.evening.time}) kaydedildi! +10 XP`, 'success');
-        }
-        saveState(); renderVakitTab(); renderHeaderAndKPIs();
-      });
-      document.getElementById('morning-time-input').addEventListener('change', (e) => {
-        getReflectionEntry(state.activeDay).morning.time = e.target.value; saveState();
-      });
-      document.getElementById('evening-time-input').addEventListener('change', (e) => {
-        getReflectionEntry(state.activeDay).evening.time = e.target.value; saveState();
-      });
-      document.getElementById('morning-note-input').addEventListener('input', (e) => {
-        getReflectionEntry(state.activeDay).morning.note = e.target.value; saveState();
-      });
-      document.getElementById('evening-note-input').addEventListener('input', (e) => {
-        getReflectionEntry(state.activeDay).evening.note = e.target.value; saveState();
-      });
-      document.getElementById('vakit-archive-search').addEventListener('input', () => renderVakitTab());
-
-      document.getElementById('btn-theme-toggle').addEventListener('click', () => { state.darkMode = !state.darkMode; saveState(); applyTheme(); if (currentTab === 'analytics') renderAnalyticsTab(); });
-      document.getElementById('btn-mobile-menu').addEventListener('click', () => document.getElementById('mobile-nav').classList.toggle('hidden'));
-      document.getElementById('btn-go-journal').addEventListener('click', () => switchTab('journal'));
-      document.getElementById('btn-go-vakit').addEventListener('click', () => switchTab('vakit'));
-      document.getElementById('btn-quick-add-habit').addEventListener('click', () => openHabitModal());
-      document.getElementById('btn-settings-add-habit').addEventListener('click', () => openHabitModal());
-      document.getElementById('btn-close-habit-modal').addEventListener('click', () => document.getElementById('habit-modal').classList.add('hidden'));
-      document.getElementById('btn-cancel-habit-modal').addEventListener('click', () => document.getElementById('habit-modal').classList.add('hidden'));
-
-      document.getElementById('habit-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const id = document.getElementById('habit-id-input').value;
-        const payload = {
-          title: document.getElementById('habit-title-input').value.trim(),
-          category: document.getElementById('habit-cat-input').value,
-          emoji: document.getElementById('habit-emoji-input').value.trim() || '🎯',
-          target: document.getElementById('habit-target-input').value.trim(),
-          desc: document.getElementById('habit-desc-input').value.trim()
-        };
-        if (id) { const i = state.habits.findIndex(h => h.id === id); if (i >= 0) state.habits[i] = { ...state.habits[i], ...payload }; showToast('Alışkanlık güncellendi.', 'success'); }
-        else { state.habits.push({ id: 'h_' + Date.now(), ...payload }); showToast('Yeni alışkanlık eklendi!', 'success'); }
-        saveState(); document.getElementById('habit-modal').classList.add('hidden'); renderTodayTab(); if (currentTab === 'settings') renderSettingsTab();
-      });
-
-      document.getElementById('btn-save-full-journal').addEventListener('click', () => {
-        const entry = getJournalEntry(state.activeDay);
-        entry.gratitude = document.getElementById('j-gratitude').value;
-        entry.study = document.getElementById('j-study').value;
-        entry.tomorrow = document.getElementById('j-tomorrow').value;
-        entry.updatedAt = new Date().toISOString();
-        saveState(); renderJournalTab(); showToast('Günlük kaydın kaydedildi!', 'success');
-      });
-      document.getElementById('journal-search').addEventListener('input', () => renderJournalTab());
-
-      document.getElementById('btn-timer-toggle').addEventListener('click', () => {
-        if (timerRunning) stopTimer();
-        else {
-          timerRunning = true;
-          document.getElementById('btn-timer-toggle').innerHTML = `<i data-lucide="pause" class="w-3.5 h-3.5"></i><span>Duraklat</span>`;
-          lucide.createIcons();
-          timerInterval = setInterval(() => { timerRemaining--; updateTimerDisplay(); if (timerRemaining <= 0) completeTimerSession(); }, 1000);
-        }
-      });
-      document.getElementById('btn-timer-reset').addEventListener('click', () => { stopTimer(); timerRemaining = timerTotalSeconds; updateTimerDisplay(); });
-      document.getElementById('btn-timer-complete').addEventListener('click', () => completeTimerSession());
-
-      document.getElementById('btn-save-journey-settings').addEventListener('click', () => {
-        state.startDate = document.getElementById('setting-start-date').value || '2026-12-10';
-        state.userName = document.getElementById('setting-user-name').value.trim() || 'Emirhan BAHAR';
-        saveState(); renderHeaderAndKPIs(); showToast('Yolculuk ayarları güncellendi.', 'success');
+        state.activeDay = getCalendarTodayDay(state);
+        saveState(false, { startDate: state.startDate, userName: state.userName, activeDay: state.activeDay });
+        renderTodayTab(); showToast('Yolculuk ayarları güncellendi.', 'success');
       });
 
       document.getElementById('btn-export-json').addEventListener('click', () => {
