@@ -822,7 +822,7 @@
       let timerTotalSeconds = 3000, timerRemaining = 3000, timerInterval = null, timerRunning = false, timerEndTime = null;
 
       const isFirebaseConfigured = FIREBASE_CONFIG.apiKey && !FIREBASE_CONFIG.apiKey.startsWith('BURAYA_');
-      let auth = null, db = null, unsubSnapshot = null, syncTimeout = null, pendingCloudPatch = {};
+      let auth = null, db = null, unsubSnapshot = null, syncTimeout = null, pendingCloudPatch = {}, lastLocalSaveAt = 0;
 
       function updateAuthUI() {
         const dot = document.getElementById('auth-dot'), label = document.getElementById('auth-btn-label'), badge = document.getElementById('cloud-sync-badge');
@@ -840,6 +840,7 @@
       }
 
       function saveState(skipCloud = false, patch = null) {
+        if (!skipCloud) lastLocalSaveAt = Date.now();
         try { localStorage.setItem(getStorageKey(currentUser?.uid), JSON.stringify(state)); } catch (e) {}
         if (!skipCloud && currentUser && db) {
           if (patch && typeof patch === 'object') {
@@ -889,17 +890,25 @@
               } catch (err) { showToast('Veri okuma hatası: Firestore kurallarını kontrol et.', 'warn'); }
               unsubSnapshot = docRef.onSnapshot((docSnap) => {
                 if (!docSnap.exists || docSnap.metadata.hasPendingWrites) return;
+                if (Object.keys(pendingCloudPatch).length > 0) return;
                 const activeEl = document.activeElement;
-                const isTyping = activeEl && (activeEl.tagName === 'TEXTAREA' || (activeEl.tagName === 'INPUT' && activeEl.type === 'text'));
+                const isTyping = activeEl && (activeEl.tagName === 'TEXTAREA' || (activeEl.tagName === 'INPUT' && (activeEl.type === 'text' || activeEl.type === 'number')));
+                if (isTyping && (Date.now() - lastLocalSaveAt < 3000)) return;
                 const activeId = isTyping ? activeEl.id : null;
                 const activeVal = isTyping ? activeEl.value : null;
+                const selStart = isTyping && typeof activeEl.selectionStart === 'number' ? activeEl.selectionStart : null;
+                const selEnd = isTyping && typeof activeEl.selectionEnd === 'number' ? activeEl.selectionEnd : null;
                 const remote = docSnap.data(); delete remote.updatedAt;
                 const keptDay = state.activeDay;
                 state = { ...createInitialState(), ...remote, activeDay: keptDay };
                 saveState(true); applyTheme(); renderAllActiveViews();
                 if (activeId && document.getElementById(activeId)) {
                   const el = document.getElementById(activeId);
-                  el.value = activeVal; el.focus();
+                  el.value = activeVal;
+                  el.focus();
+                  if (selStart !== null && selEnd !== null && typeof el.setSelectionRange === 'function') {
+                    try { el.setSelectionRange(selStart, selEnd); } catch (e) {}
+                  }
                 }
               });
             } else if (prevUid) {
@@ -1049,6 +1058,12 @@
         const rate = slumps > 0 ? Math.round((recoveredSlumps / slumps) * 100) : 100;
         const avgRecDays = recoveredSlumps > 0 ? (recoveryDaysSum / recoveredSlumps).toFixed(1) : '0';
         return { aksakDays, slumps, recoveredSlumps, rate, avgRecDays, comebackCount, twoBadThenThreeGood, streakAfter7Break };
+      }
+
+      function formatFocusDuration(mins, longUnit = false) {
+        const m = Math.round(mins || 0);
+        if (m < 60) return `${m} dk`;
+        return `${(m / 60).toFixed(1)} ${longUnit ? 'saat' : 'sa.'}`;
       }
 
       function computeStats(s = state) {
@@ -1340,8 +1355,8 @@
                   <span class="text-[10px] text-stone-400">${escapeHtml(h.category)}</span>
                 </div>
               </div>
-              <div class="pt-1 border-t border-stone-100 dark:border-stone-800/80">
-                <input data-habit-note="${h.id}" type="text" value="${escapeHtml(noteVal)}" placeholder="İnneme'l-a'mâlü bi'n-niyyât" class="w-full text-xs bg-transparent text-stone-600 dark:text-stone-300 placeholder:text-stone-400 focus:outline-none" />
+              <div class="pt-1.5 border-t border-stone-100 dark:border-stone-800/80">
+                <textarea id="habit-note-${h.id}" data-habit-note="${h.id}" rows="2" placeholder="İnneme'l-a'mâlü bi'n-niyyât" class="w-full text-xs leading-relaxed rounded-lg px-2.5 py-1.5 bg-stone-50/80 dark:bg-stone-800/50 border border-transparent focus:border-sage-400 dark:focus:border-sage-600 text-stone-700 dark:text-stone-200 placeholder:text-stone-400 focus:outline-none resize-y transition-colors">${escapeHtml(noteVal)}</textarea>
               </div>
             </div>`;
         }).join('');
@@ -1567,7 +1582,7 @@
 
         const kpiCards = [
           ['Genel İstikrar', `%${st.overallAvg}`, `Son 7 gün: %${st.last7Avg}`, '📊'],
-          ['Toplam Odak', `${(st.focusStats.totalMins / 60).toFixed(1)} sa.`, `Bu hafta: ${(st.focusStats.weekMins / 60).toFixed(1)} sa.`, '⏱️'],
+          ['Toplam Odak', formatFocusDuration(st.focusStats.totalMins), `Bu hafta: ${formatFocusDuration(st.focusStats.weekMins)}`, '⏱️'],
           ['Mevcut Seri', `${st.currentStreak} gün`, `En uzun: ${st.bestStreak} gün`, '🔥'],
           ['Yeniden İstikamet', `%${st.rec.rate}`, `${st.rec.slumps} aksaklığın ${st.rec.recoveredSlumps}'inde`, '🦅']
         ];
@@ -1686,7 +1701,7 @@
         const asgSaved = Object.values(state.asgari || {}).filter(a => Array.isArray(a) && a.length >= 3).length;
         document.getElementById('an-ilim-summary').innerHTML = [
           ['Toplam Odak Oturumu', `${st.focusStats.totalSessions} oturum`],
-          ['Hâkimlik Odağı', `${(st.focusStats.hakimlikMins / 60).toFixed(1)} saat`],
+          ['Hâkimlik Odağı', formatFocusDuration(st.focusStats.hakimlikMins, true)],
           ['Vakit & Tefekkür', `${getVakitDoneCount()} / 132`],
           ['Asgari Vazife Kurtarma', `${asgSaved} gün`]
         ].map(([l, v]) => `
@@ -2249,7 +2264,7 @@
 
       let draggedHabitId = null;
       document.addEventListener('dragstart', (e) => {
-        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') { e.preventDefault(); return; }
+        if (e.target.closest('textarea, input, button, select')) { e.preventDefault(); return; }
         const card = e.target.closest('[data-habit-drag]');
         if (!card) return;
         draggedHabitId = card.dataset.habitDrag;
