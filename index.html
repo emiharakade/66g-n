@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>66 Gün — Emirhan BAHAR | Kişisel Gelişim ve Vakit Tefekkürü</title>
+  <title>66 Gün — Kişisel Gelişim ve Vakit Tefekkürü</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -50,7 +50,7 @@
         <div class="w-9 h-9 rounded-xl bg-sage-700 text-white flex items-center justify-center font-bold text-sm shadow-sm shrink-0">66</div>
         <div class="min-w-0">
           <div class="flex items-center gap-2">
-            <h1 class="font-bold text-sm sm:text-base tracking-tight truncate">Emirhan BAHAR</h1>
+            <h1 class="font-bold text-sm sm:text-base tracking-tight truncate">66 Gün · İstikamet</h1>
             <span id="header-level-badge" class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">Seviye 1 · Yolcu</span>
           </div>
           <p id="header-subtitle" class="text-xs text-stone-500 dark:text-stone-400 truncate">1. Gün / 66 · Kurulum Fazı</p>
@@ -61,7 +61,6 @@
         <button data-tab="today" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">Bugün</button>
         <button data-tab="vakit" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">Vakit &amp; Tefekkür</button>
         <button data-tab="map" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">66 Gün Haritası</button>
-        <button data-tab="journal" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">Günlük &amp; Muhasebe</button>
         <button data-tab="analytics" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">Analiz &amp; Gelişim</button>
         <button data-tab="tree" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">🌳 Ağacım</button>
         <button data-tab="settings" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">Alışkanlıklar</button>
@@ -73,6 +72,7 @@
           <span id="auth-btn-label" class="hidden sm:inline">Google ile Giriş</span>
           <span class="sm:hidden">Giriş</span>
         </button>
+        <button id="btn-open-guide" title="Sistem ve XP Rehberi" class="p-2 rounded-xl border border-amber-200 dark:border-amber-800/70 bg-amber-50/70 dark:bg-amber-950/30 hover:bg-amber-100 dark:hover:bg-amber-900/40 text-amber-700 dark:text-amber-300 transition-colors"><i data-lucide="lightbulb" class="w-4 h-4"></i></button>
         <button id="btn-open-source" title="Açık Kaynak Bilgisi" class="p-2 rounded-xl border border-stone-200 dark:border-stone-800 hover:bg-stone-100 dark:hover:bg-stone-900 text-stone-600 dark:text-stone-300 transition-colors">
           <i data-lucide="code-2" class="w-4 h-4"></i>
         </button>
@@ -91,7 +91,6 @@
         <button data-tab="today" class="nav-btn px-3 py-2 rounded-lg text-xs font-semibold text-left">Bugün</button>
         <button data-tab="vakit" class="nav-btn px-3 py-2 rounded-lg text-xs font-semibold text-left">Vakit &amp; Tefekkür</button>
         <button data-tab="map" class="nav-btn px-3 py-2 rounded-lg text-xs font-semibold text-left">66 Gün Haritası</button>
-        <button data-tab="journal" class="nav-btn px-3 py-2 rounded-lg text-xs font-semibold text-left">Günlük &amp; Muhasebe</button>
         <button data-tab="analytics" class="nav-btn px-3 py-2 rounded-lg text-xs font-semibold text-left">Analiz &amp; Gelişim</button>
         <button data-tab="tree" class="nav-btn px-3 py-2 rounded-lg text-xs font-semibold text-left">🌳 İstikamet Ağacı</button>
         <button data-tab="settings" class="nav-btn px-3 py-2 rounded-lg text-xs font-semibold text-left">Alışkanlıklar &amp; Yedekleme</button>
@@ -136,16 +135,7 @@
             </div>
             <p id="daily-contextual-msg" class="text-[11px] text-sage-800 dark:text-sage-300 font-medium pt-0.5"></p>
           </div>
-          <div class="pt-2 border-t border-stone-100 dark:border-stone-800/80 flex flex-wrap items-center justify-between gap-2">
-            <span class="text-[11px] font-semibold text-stone-500 dark:text-stone-400">Bugün çalışma isteğin nasıl?</span>
-            <div id="desire-selector" class="flex flex-wrap items-center gap-1">
-              <button data-desire="1" class="desire-btn px-2 py-1 rounded-lg text-[11px] border border-stone-200 dark:border-stone-700 hover:border-sage-400 transition-colors" title="Çok isteksizim">1 · Çok isteksiz</button>
-              <button data-desire="2" class="desire-btn px-2 py-1 rounded-lg text-[11px] border border-stone-200 dark:border-stone-700 hover:border-sage-400 transition-colors" title="Pek istekli değilim">2 · İsteksiz</button>
-              <button data-desire="3" class="desire-btn px-2 py-1 rounded-lg text-[11px] border border-stone-200 dark:border-stone-700 hover:border-sage-400 transition-colors" title="Normal hissediyorum">3 · Normal</button>
-              <button data-desire="4" class="desire-btn px-2 py-1 rounded-lg text-[11px] border border-stone-200 dark:border-stone-700 hover:border-sage-400 transition-colors" title="Çalışmaya hazırım">4 · Hazırım</button>
-              <button data-desire="5" class="desire-btn px-2 py-1 rounded-lg text-[11px] border border-stone-200 dark:border-stone-700 hover:border-sage-400 transition-colors" title="Oldukça istekliyim">5 · Çok istekli</button>
-            </div>
-          </div>
+
 
           <div class="grid grid-cols-3 gap-3 pt-1">
             <div class="bg-stone-50 dark:bg-stone-800/60 rounded-xl p-3 border border-stone-200/50 dark:border-stone-700/50">
@@ -176,16 +166,20 @@
           </div>
           <div class="text-center py-2">
             <div id="timer-display" class="text-4xl font-extrabold tracking-tight tabular-nums text-stone-900 dark:text-white">50:00</div>
-            <div class="flex items-center justify-center gap-1.5 mt-3">
+            <div class="flex flex-wrap items-center justify-center gap-1.5 mt-3">
               <button data-mins="25" class="timer-preset px-2.5 py-1 rounded-lg text-xs font-medium bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 transition-colors">25 dk</button>
               <button data-mins="50" class="timer-preset px-2.5 py-1 rounded-lg text-xs font-medium bg-sage-100 text-sage-800 dark:bg-sage-800/50 dark:text-sage-100 transition-colors">50 dk</button>
               <button data-mins="90" class="timer-preset px-2.5 py-1 rounded-lg text-xs font-medium bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 transition-colors">90 dk</button>
+              <div class="inline-flex items-center gap-1 bg-stone-100 dark:bg-stone-800 rounded-lg px-2 py-0.5 border border-stone-200/70 dark:border-stone-700">
+                <input id="timer-custom-mins" type="number" min="1" max="240" placeholder="Özel" class="w-11 text-xs bg-transparent text-center focus:outline-none tabular-nums" title="Özel dakika gir" />
+                <button id="btn-timer-set-custom" class="text-[11px] font-semibold text-sage-700 dark:text-sage-400 hover:underline">dk</button>
+              </div>
             </div>
           </div>
           <div class="flex items-center gap-2">
-            <button id="btn-timer-toggle" class="flex-1 py-2.5 px-4 rounded-xl bg-sage-700 hover:bg-sage-800 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors"><i data-lucide="play" class="w-3.5 h-3.5"></i><span>Başlat</span></button>
+            <button id="btn-timer-toggle" class="flex-1 py-2.5 px-3 rounded-xl bg-sage-700 hover:bg-sage-800 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors shadow-sm"><i data-lucide="play" class="w-3.5 h-3.5"></i><span>Başlat</span></button>
             <button id="btn-timer-reset" class="p-2.5 rounded-xl border border-stone-200 dark:border-stone-700 hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-600 dark:text-stone-300 transition-colors" title="Sıfırla"><i data-lucide="rotate-ccw" class="w-4 h-4"></i></button>
-            <button id="btn-timer-complete" class="p-2.5 rounded-xl border border-stone-200 dark:border-stone-700 hover:bg-emerald-50 dark:hover:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 transition-colors" title="Oturumu Tamamla ve İşaretle"><i data-lucide="check" class="w-4 h-4"></i></button>
+            <button id="btn-timer-complete" class="py-2.5 px-3 rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50/70 dark:bg-emerald-950/30 hover:bg-emerald-100 dark:hover:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300 text-xs font-semibold flex items-center gap-1 transition-colors" title="Geçen gerçek süreyi kaydet"><i data-lucide="check" class="w-3.5 h-3.5"></i><span>Bitir</span></button>
           </div>
         </div>
       </div>
@@ -221,24 +215,6 @@
 
       <div id="habits-list" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
 
-      <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800 p-5 shadow-sm space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2"><i data-lucide="feather" class="w-4 h-4 text-sage-600"></i><h3 class="text-sm font-bold">Günün Kısa Muhasebesi (<span id="quick-note-day-label">1. Gün</span>)</h3></div>
-          <div class="flex items-center gap-1.5" id="mood-selector">
-            <span class="text-xs text-stone-500 dark:text-stone-400 mr-1">Enerji:</span>
-            <button data-mood="1" class="mood-btn w-7 h-7 rounded-lg text-sm hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors" title="Zorlayıcı">😔</button>
-            <button data-mood="2" class="mood-btn w-7 h-7 rounded-lg text-sm hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors" title="Durağan">😐</button>
-            <button data-mood="3" class="mood-btn w-7 h-7 rounded-lg text-sm hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors" title="İyi">🙂</button>
-            <button data-mood="4" class="mood-btn w-7 h-7 rounded-lg text-sm hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors" title="Odaklı">🔥</button>
-            <button data-mood="5" class="mood-btn w-7 h-7 rounded-lg text-sm hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors" title="Huzurlu & Zirve">✨</button>
-          </div>
-        </div>
-        <textarea id="quick-journal-input" rows="2" placeholder="Bugün hâkimlik çalışman nasıl geçti? Şeker kontrolünde veya manevi çalışmalarında dikkatini çeken bir şey oldu mu?" class="w-full rounded-xl bg-stone-50 dark:bg-stone-800/60 border border-stone-200 dark:border-stone-700 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500/40 resize-none"></textarea>
-        <div class="flex items-center justify-between">
-          <span id="quick-note-status" class="text-xs text-stone-400">Otomatik kaydedilir</span>
-          <button id="btn-go-journal" class="text-xs font-semibold text-sage-700 dark:text-sage-400 hover:underline flex items-center gap-1"><span>Detaylı Günlüğe Git</span><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></button>
-        </div>
-      </div>
     </section>
 
     <!-- TAB 2: VAKİT & TEFEKKÜR (132 SÖZ & KENDİME NOT) -->
@@ -370,43 +346,6 @@
       </div>
     </section>
 
-    <!-- TAB 4: GÜNLÜK & MUHASEBE -->
-    <section id="tab-journal" class="tab-panel hidden space-y-6">
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div class="lg:col-span-2 bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800 p-5 sm:p-6 shadow-sm space-y-4">
-          <div class="flex items-center justify-between">
-            <div>
-              <h2 class="text-lg font-bold">Günlük &amp; Nefis Muhasebesi</h2>
-              <p id="journal-editor-subtitle" class="text-xs text-stone-500 dark:text-stone-400">1. Gün · 10 Aralık 2026</p>
-            </div>
-            <button id="btn-save-full-journal" class="px-4 py-2 rounded-xl bg-sage-700 hover:bg-sage-800 text-white text-xs font-semibold transition-colors">Kaydet</button>
-          </div>
-          <div class="space-y-3">
-            <div>
-              <label class="block text-xs font-semibold text-stone-600 dark:text-stone-300 mb-1">1. Bugünün Şükür ve Kazanımı</label>
-              <textarea id="j-gratitude" rows="2" placeholder="Bugün seni mutlu eden, şükrettiğin veya başardığın bir an..." class="w-full rounded-xl bg-stone-50 dark:bg-stone-800/60 border border-stone-200 dark:border-stone-700 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500/40"></textarea>
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-stone-600 dark:text-stone-300 mb-1">2. Hâkimlik &amp; Kitap &amp; İslami Çalışma Notları</label>
-              <textarea id="j-study" rows="3" placeholder="Bugün çalıştığın hukuk konusu, okuduğun kitaptan bir alıntı veya İslami çalışmandan kalbine dokunan bir hakikat..." class="w-full rounded-xl bg-stone-50 dark:bg-stone-800/60 border border-stone-200 dark:border-stone-700 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500/40"></textarea>
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-stone-600 dark:text-stone-300 mb-1">3. Zorlandığın Nokta ve Yarın İçin Tek Odak</label>
-              <textarea id="j-tomorrow" rows="2" placeholder="Şeker isteği, uyku saati veya odaklanma konusunda yarın neyi daha iyi yapacaksın?" class="w-full rounded-xl bg-stone-50 dark:bg-stone-800/60 border border-stone-200 dark:border-stone-700 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500/40"></textarea>
-            </div>
-          </div>
-        </div>
-        <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800 p-5 shadow-sm flex flex-col gap-3 max-h-[540px]">
-          <div class="flex items-center justify-between">
-            <h3 class="text-sm font-bold">Geçmiş Kayıtlar</h3>
-            <span id="journal-count-badge" class="text-xs px-2 py-0.5 rounded-full bg-stone-100 dark:bg-stone-800 font-semibold">0 kayıt</span>
-          </div>
-          <input id="journal-search" type="text" placeholder="Günlüklerde ara..." class="w-full rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-sage-500/40" />
-          <div id="journal-history-list" class="flex-1 overflow-y-auto space-y-2 pr-1"></div>
-        </div>
-      </div>
-    </section>
-
     <!-- TAB 5: ANALİZ & GELİŞİM -->
     <section id="tab-analytics" class="tab-panel hidden space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-3">
@@ -446,7 +385,7 @@
               </div>
               <div id="an-rank-ladder" class="grid grid-cols-7 gap-1 pt-1"></div>
             </div>
-            <div id="an-xp-breakdown" class="grid grid-cols-2 sm:grid-cols-5 gap-2 pt-2 border-t border-stone-100 dark:border-stone-800"></div>
+            <div id="an-xp-breakdown" class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-stone-100 dark:border-stone-800"></div>
           </div>
 
           <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800 p-5 sm:p-6 shadow-sm flex flex-col justify-between space-y-4">
@@ -461,15 +400,21 @@
 
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5" id="an-kpi-cards"></div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="grid grid-cols-1 gap-6">
           <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800 p-5 sm:p-6 shadow-sm space-y-3">
             <h3 class="text-sm font-bold">Alışkanlıklarım · Güçlü &amp; Destek Bekleyen</h3>
             <div id="an-habit-highlights" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
             <div id="an-habit-progress-list" class="space-y-2 pt-2"></div>
           </div>
 
-          <!-- Interactive 66-Day XP Simulator -->
-          <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800 p-5 sm:p-6 shadow-sm space-y-4">
+        </div>
+        <details class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800 p-5 shadow-sm group">
+          <summary class="cursor-pointer list-none flex items-center justify-between text-sm font-bold">
+            <span class="flex items-center gap-2"><span>🎛️</span><span>66 Günlük XP Simülatörü (İsteğe Bağlı Hesaplayıcı)</span></span>
+            <span class="text-xs font-medium text-sage-700 dark:text-sage-400 group-open:hidden">Aç ▾</span>
+            <span class="text-xs font-medium text-stone-400 hidden group-open:inline">Kapat ▴</span>
+          </summary>
+          <div class="pt-4 mt-4 border-t border-stone-100 dark:border-stone-800 space-y-4">
             <div>
               <h3 class="text-sm font-bold flex items-center gap-1.5"><span>🎛️</span><span>66 Günlük XP Simülatörü</span></h3>
               <p class="text-xs text-stone-500 dark:text-stone-400">Günlük ortalama tempona göre 66. günün sonunda ulaşacağın rütbeyi hesapla</p>
@@ -500,7 +445,6 @@
                 </div>
               </div>
               <div class="flex flex-wrap gap-4 pt-1">
-                <label class="flex items-center gap-1.5 cursor-pointer"><input id="sim-journal" type="checkbox" checked class="accent-sage-700"><span>Günlük muhasebe (+15)</span></label>
                 <label class="flex items-center gap-1.5 cursor-pointer"><input id="sim-notes" type="checkbox" checked class="accent-sage-700"><span>Tefekkür notları (+10)</span></label>
               </div>
             </div>
@@ -515,7 +459,7 @@
               </div>
             </div>
           </div>
-        </div>
+        </details>
       </div>
 
       <!-- SUBTAB 2: İSTİKRAR -->
@@ -535,7 +479,7 @@
               <p class="text-xs text-stone-500 dark:text-stone-400">Düştükten sonra ayağa kalkabilme ve isteksizliğe rağmen vazife yapabilme gücü</p>
             </div>
             <div id="an-recovery-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
-            <div id="an-desire-insight" class="p-3.5 rounded-xl bg-amber-50/70 dark:bg-amber-900/20 border border-amber-200/80 dark:border-amber-800/60 text-xs text-amber-900 dark:text-amber-200"></div>
+            
           </div>
         </div>
         <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800 p-5 sm:p-6 shadow-sm space-y-3">
@@ -571,12 +515,19 @@
       <!-- SUBTAB 4: ROZETLER -->
       <div id="asub-rozetler" class="asub-panel hidden space-y-6">
         <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800 p-5 sm:p-6 shadow-sm space-y-5">
-          <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h3 class="text-base font-bold">Şahsiyet &amp; Kazanım Rozetleri</h3>
               <p class="text-xs text-stone-500 dark:text-stone-400">Her rozet geliştirdiğin bir irade özelliğini temsil eder; sürpriz rozetler açılana kadar gizlidir.</p>
             </div>
             <span id="badges-summary" class="text-xs font-semibold px-3 py-1 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">0 / 36 Rozet</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5" id="badge-filter-bar">
+            <button data-bcat="Tümü" class="bcat-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-stone-900 text-white dark:bg-stone-100 dark:text-stone-900">Tümü</button>
+            <button data-bcat="İstikrar & Merhale" class="bcat-btn px-3 py-1.5 rounded-full text-xs font-medium bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300">İstikrar &amp; Merhale</button>
+            <button data-bcat="İlim & Derin Odak" class="bcat-btn px-3 py-1.5 rounded-full text-xs font-medium bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300">İlim &amp; Odak</button>
+            <button data-bcat="Vakit & Muhasebe" class="bcat-btn px-3 py-1.5 rounded-full text-xs font-medium bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300">Vakit &amp; Muhasebe</button>
+            <button data-bcat="Gizli & Sürpriz" class="bcat-btn px-3 py-1.5 rounded-full text-xs font-medium bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300">Gizli Sürprizler</button>
           </div>
           <div id="badges-categories-container" class="space-y-6"></div>
         </div>
@@ -667,6 +618,39 @@
   </footer>
 
   <!-- Modals -->
+    <!-- GUIDE MODAL (💡) -->
+  <div id="guide-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200 dark:border-stone-800 max-w-xl w-full p-6 shadow-2xl space-y-4 max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold flex items-center gap-2"><span>💡</span><span>66 Gün Sistemi &amp; XP Rehberi</span></h3>
+        <button id="btn-close-guide-modal" class="p-1 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-800"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="space-y-3.5 text-xs text-stone-600 dark:text-stone-300 leading-relaxed">
+        <div class="p-3.5 rounded-xl bg-sage-50/70 dark:bg-sage-950/30 border border-sage-200/70 dark:border-sage-800/50 space-y-1">
+          <div class="font-bold text-sage-800 dark:text-sage-300">🌱 Temel Felsefe</div>
+          <p>Amaç kusursuz kutucuklar doldurmak değil, 66 gün boyunca 3 fazda (<em>1–22 Kurulum, 23–44 İvme, 45–66 Ustalık</em>) istikrarlı bir şahsiyet inşa etmektir. Aksayan günlerde <strong>🛡️ Asgari Vazife</strong> ile zinciri koruyabilirsin.</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-stone-50 dark:bg-stone-800/60 border border-stone-200/70 dark:border-stone-700/60 space-y-1.5">
+          <div class="font-bold text-stone-900 dark:text-white">⚡ XP Puanları Nasıl Kazanılır?</div>
+          <ul class="space-y-1 list-disc pl-4">
+            <li><strong>Alışkanlıklar:</strong> Her tamamlanan alışkanlık <strong>+10 XP</strong> (günlük tavan 80 XP).</li>
+            <li><strong>Vakit &amp; Tefekkür:</strong> Sabah ve akşam okuması <strong>+10’ar XP</strong>, altına yazdığın kişisel not <strong>+5’er XP</strong>.</li>
+            <li><strong>Odak Zamanlayıcı:</strong> Geçen gerçek süreye göre (<em>25 dk: +10, 50 dk: +20, 90 dk: +36 XP</em>; günlük tavan 60 XP).</li>
+            <li><strong>Özel Bonuslar:</strong> %100 Tam Gün <strong>+15 XP</strong>, aksak günden sonra %70+ dönüş (Yeniden İstikamet) <strong>+25 XP</strong> ve tek seferlik seri eşikleri (3g: +15, 7g: +35, 14g: +70, 21g: +100, 33g: +150, 66g: +300 XP).</li>
+          </ul>
+        </div>
+        <div class="p-3.5 rounded-xl bg-stone-50 dark:bg-stone-800/60 border border-stone-200/70 dark:border-stone-700/60 space-y-1">
+          <div class="font-bold text-stone-900 dark:text-white">🏅 7 Rütbe &amp; 🌳 İstikamet Ağacı</div>
+          <p><strong>Yolcu (0) → Müdavim (600) → Sebatkâr (1.600) → Azim Ehli (3.000) → Mücâhid-i Nefs (4.800) → İstikamet Ehli (7.200) → Sebat Mührü (10.000 XP + 66. Gün)</strong>. Rütben yükseldikçe <strong>🌳 Ağacım</strong> sekmesindeki çevre katmanları da canlanır!</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/70 dark:border-amber-800/50 space-y-1">
+          <div class="font-bold text-amber-800 dark:text-amber-300">📊 İstikrar Endeksi vs. XP</div>
+          <p><strong>XP</strong> birikimli emeğindir ve asla azalmaz. <strong>İstikrar Endeksi</strong> ise son 7 güne (%50), son 14 güne (%30) ve genele (%20) bakarak güncel temponu ölçer.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div id="habit-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200 dark:border-stone-800 max-w-md w-full p-5 sm:p-6 shadow-xl space-y-4">
       <div class="flex items-center justify-between">
@@ -767,20 +751,20 @@
         'Her sabah yeni bir başlangıç, her akşam bir muhasebe fırsatıdır.'
       ];
       const DEFAULT_HABITS = [
+        { id: 'h_uyku', title: 'Sabah ve Uyku', category: 'Sağlık & Beden', emoji: '⏰', target: 'Uyku Öncesi & Sabah Rutini yapıldı mı?', desc: 'Verimli bir gün, kaliteli bir geceyle başlar.' },
+        { id: 'h_kitap', title: 'Kitap okuma', category: 'Zihin & Kariyer', emoji: '📖', target: 'En az 10 sayfa nitelikli okuma', desc: 'Ufku genişleten günlük zihinsel beslenme.' },
         { id: 'h_hakimlik', title: 'Hâkimlik konu çalışması', category: 'Zihin & Kariyer', emoji: '⚖️', target: 'Günlük odak bloğu & soru tekrarı', desc: 'Adalet ve liyakat yolculuğunda her gün sağlam bir temel.' },
-        { id: 'h_seker', title: 'Kontrollü şeker tüketimi', category: 'Sağlık & Beden', emoji: '🍃', target: 'İlave şekersiz / sınırlandırılmış gün', desc: 'Zihin berraklığı ve beden sağlığı için irade kontrolü.' },
-        { id: 'h_uyku', title: 'Uyku düzeni', category: 'Sağlık & Beden', emoji: '🌙', target: 'Planlanan saatte uyku ve zinde uyanış', desc: 'Verimli bir gün, kaliteli bir geceyle başlar.' },
-        { id: 'h_kitap', title: 'Kitap okuma', category: 'Zihin & Kariyer', emoji: '📖', target: 'En az 20–30 sayfa nitelikli okuma', desc: 'Ufku genişleten günlük zihinsel beslenme.' },
-        { id: 'h_egzersiz', title: 'Egzersiz', category: 'Sağlık & Beden', emoji: '🏃', target: 'En az 25–30 dk hareket / antrenman', desc: 'Sağlam kafa sağlam vücutta bulunur.' },
-        { id: 'h_gunluk', title: 'Günlük tutumu', category: 'Ruh & Tefekkür', emoji: '✍️', target: 'Günün kısa muhasebesi ve notu', desc: 'Düşünceleri kağıda dökerek zihni arındırma.' },
-        { id: 'h_islami', title: 'İslami Çalışma', category: 'Ruh & Tefekkür', emoji: '🕌', target: 'Kur’an, tefsir, hadis veya ilmihal okuması', desc: 'Kalbi diri tutan günlük manevi derinlik.' }
+        { id: 'h_egzersiz', title: 'Egzersiz', category: 'Sağlık & Beden', emoji: '🏃', target: '5×5 Hareket programı düzenli sürdürüldü mü?', desc: 'Sağlam kafa sağlam vücutta bulunur.' },
+        { id: 'h_akademik', title: 'Akademik Çalışma', category: 'Zihin & Kariyer', emoji: '📝', target: 'Makale yazımına devam ediliyor mu?', desc: 'İlmî üretim ve derin araştırma disiplini.' },
+        { id: 'h_islami', title: 'İslami Çalışma', category: 'Ruh & Tefekkür', emoji: '🕌', target: 'Kur’an, tefsir, hadis veya ilmihal okuması', desc: 'Kalbi diri tutan günlük manevi derinlik.' },
+        { id: 'h_seker', title: 'Beslenme Kontrolü', category: 'Sağlık & Beden', emoji: '🍃', target: 'Rafine Şeker Yok & Sınırlı Karbonhidrat', desc: 'Zihin berraklığı ve beden sağlığı için irade kontrolü.' }
       ];
       const ASGARI_ITEMS = [
         { id: 'm_hakimlik', title: '25 dk Hâkimlik', emoji: '⚖️' },
         { id: 'm_kitap', title: '5 sayfa kitap', emoji: '📖' },
         { id: 'm_vakit', title: '1 vakit okuması', emoji: '☀️' },
         { id: 'm_hareket', title: '10 dk hareket', emoji: '🏃' },
-        { id: 'm_muhasebe', title: 'Kısa muhasebe', emoji: '✍️' }
+        { id: 'm_muhasebe', title: '1 tefekkür notu', emoji: '✍️' }
       ];
 
       const RANKS_DEF = [
@@ -795,7 +779,7 @@
 
       function createInitialState() {
         return {
-          userName: 'Emirhan BAHAR', startDate: '2026-12-10', activeDay: 1, darkMode: false,
+          userName: 'Yolcu', startDate: '2026-12-10', activeDay: 1, darkMode: false,
           habits: JSON.parse(JSON.stringify(DEFAULT_HABITS)),
           logs: {}, journals: {}, reflections: {}, focusSessions: 0,
           focusLogs: [], desires: {}, asgari: {}, unlockedBadges: {}, dayHabitCounts: {}
@@ -923,7 +907,7 @@
         renderTodayTab();
         if (currentTab === 'vakit') renderVakitTab();
         if (currentTab === 'map') renderMapTab();
-        if (currentTab === 'journal') renderJournalTab();
+        
         if (currentTab === 'analytics') renderAnalyticsTab();
         if (currentTab === 'tree') renderTreeTab();
         if (currentTab === 'settings') renderSettingsTab();
@@ -1004,7 +988,7 @@
           if (mins >= 90) session90Count++;
           if (mins >= 50) session50PlusCount++;
           if (hakimlikIds.includes(fl.habitId)) hakimlikMins += mins;
-          const earn = mins >= 90 ? 36 : mins >= 50 ? 20 : 10;
+          const earn = mins >= 90 ? 36 : mins >= 50 ? 20 : mins >= 25 ? 10 : Math.max(1, Math.floor(mins * 0.4));
           const d = String(fl.day || 1);
           perDayXP[d] = Math.min(60, (perDayXP[d] || 0) + earn);
         });
@@ -1071,8 +1055,7 @@
           if (ref?.evening?.done) vakitReadXP += 10;
           if (ref?.morning?.note?.trim()) vakitNoteXP += 5;
           if (ref?.evening?.note?.trim()) vakitNoteXP += 5;
-          const j = s.journals?.[d];
-          if (j && (j.quick?.trim() || j.gratitude?.trim() || j.study?.trim() || j.tomorrow?.trim())) journalXP += 15;
+          
           if (getDayCompletionRatio(d, s) >= 1) perfectBonusXP += 15;
         }
         const focusStats = getFocusStats(s);
@@ -1200,13 +1183,13 @@
           // III. Vakit, Tefekkür & Muhasebe (9)
           { id: 'v_sahit', cat: 'Vakit & Muhasebe', icon: '☀️', title: 'Vaktin Şahidi', desc: 'Aynı gün sabah ve akşam okumasını tamamla.', cur: bothVakitFirst ? 1 : 0, tgt: 1 },
           { id: 'v_sabah7', cat: 'Vakit & Muhasebe', icon: '🌅', title: 'Sabahın Bereketi', desc: '7 sabah okumasını 09:00 öncesinde tamamla.', cur: Math.min(7, morningBefore9), tgt: 7 },
-          { id: 'v_muh7', cat: 'Vakit & Muhasebe', icon: '🪶', title: 'Gecenin Muhasebesi', desc: '7 gün kişisel muhasebe yaz.', cur: Math.min(7, journalDays), tgt: 7 },
+          { id: 'v_muh7', cat: 'Vakit & Muhasebe', icon: '🪶', title: 'Kalem ve Tefekkür', desc: '7 kişisel tefekkür notu yaz.', cur: Math.min(7, vakitNotes), tgt: 7 },
           { id: 'v_not20', cat: 'Vakit & Muhasebe', icon: '💭', title: 'Sözden Öze', desc: '20 kişisel tefekkür notu yaz.', cur: Math.min(20, vakitNotes), tgt: 20 },
-          { id: 'v_muh33', cat: 'Vakit & Muhasebe', icon: '🪞', title: 'Kendine Ayna', desc: '33 günlük muhasebe kaydet.', cur: Math.min(33, journalDays), tgt: 33 },
+          { id: 'v_muh33', cat: 'Vakit & Muhasebe', icon: '🪞', title: 'Sabah İstikameti', desc: '21 sabah okumasını tamamla.', cur: Math.min(21, Object.values(s.reflections || {}).filter(r => r?.morning?.done).length), tgt: 21 },
           { id: 'v_66', cat: 'Vakit & Muhasebe', icon: '🕌', title: 'Vaktin Muhafızı', desc: '66 vakit okumasını tamamla.', cur: Math.min(66, vakitReads), tgt: 66 },
           { id: 'v_not66', cat: 'Vakit & Muhasebe', icon: '✒️', title: 'Tefekkür Ehli', desc: '66 kişisel tefekkür notu yaz.', cur: Math.min(66, vakitNotes), tgt: 66 },
           { id: 'v_132', cat: 'Vakit & Muhasebe', icon: '🌟', title: '132 Vakit', desc: 'Bütün sabah ve akşam okumalarını tamamla.', cur: Math.min(132, vakitReads), tgt: 132 },
-          { id: 'v_muh50', cat: 'Vakit & Muhasebe', icon: '📔', title: 'Nefsiyle Yüzleşen', desc: '50 farklı günde günlük muhasebe yap.', cur: Math.min(50, journalDays), tgt: 50 },
+          { id: 'v_muh50', cat: 'Vakit & Muhasebe', icon: '🌙', title: 'Akşam Tefekkürü', desc: '21 akşam okumasını tamamla.', cur: Math.min(21, Object.values(s.reflections || {}).filter(r => r?.evening?.done).length), tgt: 21 },
 
           // IV. Gizli & Sürpriz Rozetler (9)
           { id: 's_ayaga', cat: 'Gizli & Sürpriz', icon: '🦅', title: 'Yeniden İstikamet', desc: '%50 altı bir günün ardından %70 ve üzerine çıktın.', secret: true, cur: st.rec.comebackCount >= 1 ? 1 : 0, tgt: 1 },
@@ -1214,7 +1197,7 @@
           { id: 's_kusursuz7', cat: 'Gizli & Sürpriz', icon: '💎', title: 'Kusursuz Hafta', desc: '7 gün üst üste tüm temel alışkanlıklarını tamamladın.', secret: true, cur: perfectWeek ? 1 : 0, tgt: 1 },
           { id: 's_zincir', cat: 'Gizli & Sürpriz', icon: '⛓️', title: 'Zincirden Güçlü', desc: '7+ günlük seri bozulduktan sonra yeni bir 7 günlük seri kurdun.', secret: true, cur: st.rec.streakAfter7Break ? 1 : 0, tgt: 1 },
           { id: 's_azdaolsa', cat: 'Gizli & Sürpriz', icon: '🛡️', title: 'Az da Olsa', desc: 'Aksayan bir günde dahi en az bir vazifeni terk etmedin.', secret: true, cur: (lowPerfWithOne || asgariCount >= 1) ? 1 : 0, tgt: 1 },
-          { id: 's_sessiz', cat: 'Gizli & Sürpriz', icon: '🤫', title: 'Sessiz Mücadele', desc: 'İsteksiz hissettiğin 5 günde %70+ başarı gösterdin.', secret: true, cur: Math.min(5, lowDesireSuccess), tgt: 5 },
+          { id: 's_sessiz', cat: 'Gizli & Sürpriz', icon: '📝', title: 'İlim ve Kalem', desc: '14 farklı günde kitap veya akademik çalışma tamamladın.', secret: true, cur: Math.min(14, countHabitDays(s.habits.filter(h => h.title.toLowerCase().includes('akademik') || h.title.toLowerCase().includes('kitap')).map(h => h.id))), tgt: 14 },
           { id: 's_denge', cat: 'Gizli & Sürpriz', icon: '☯️', title: 'Denge Ehli', desc: 'Üç gelişim alanında da 1 hafta boyunca %80+ başarı sağladın.', secret: true, cur: weekBalance80 ? 1 : 0, tgt: 1 },
           { id: 's_asgari3', cat: 'Gizli & Sürpriz', icon: '🩹', title: 'Günü Kurtaran', desc: 'Zor günlerde 3 kez Asgari Vazife Modu ile istikametini korudun.', secret: true, cur: Math.min(3, asgariCount), tgt: 3 },
           { id: 's_dunden', cat: 'Gizli & Sürpriz', icon: '📈', title: 'Dünden Daha İyi', desc: 'Haftalık başarı ortalamanı önceki haftaya göre %10+ artırdın.', secret: true, cur: prevWeekBetter ? 1 : 0, tgt: 1 }
@@ -1269,7 +1252,7 @@
         document.getElementById('mobile-nav').classList.add('hidden');
         if (tabName === 'vakit') renderVakitTab();
         if (tabName === 'map') renderMapTab();
-        if (tabName === 'journal') renderJournalTab();
+        
         if (tabName === 'analytics') renderAnalyticsTab();
         if (tabName === 'tree') renderTreeTab();
         if (tabName === 'settings') renderSettingsTab();
@@ -1285,7 +1268,7 @@
         document.getElementById('daily-wisdom').textContent = `"${WISDOM_QUOTES[(state.activeDay - 1) % WISDOM_QUOTES.length]}"`;
         document.getElementById('active-day-display').textContent = `${state.activeDay}. Gün`;
         document.getElementById('active-date-display').textContent = formatDayDate(state.activeDay);
-        document.getElementById('quick-note-day-label').textContent = `${state.activeDay}. Gün`;
+        
 
         const log = getDayLog(state.activeDay), total = state.habits.length;
         const done = log.completed.filter(id => state.habits.some(h => h.id === id)).length;
@@ -1299,13 +1282,7 @@
         else if (pct < 50) ctxMsg = 'Bir günün aksaması bütün yolculuğun hükmünü belirlemez. Hâlâ yerine getirebileceğin bir vazife var.';
         document.getElementById('daily-contextual-msg').textContent = ctxMsg;
 
-        const curDesire = Number(state.desires?.[state.activeDay] || 0);
-        document.querySelectorAll('.desire-btn').forEach(btn => {
-          const active = Number(btn.dataset.desire) === curDesire;
-          btn.className = active
-            ? 'desire-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-sage-700 text-white border border-sage-700 transition-colors'
-            : 'desire-btn px-2 py-1 rounded-lg text-[11px] border border-stone-200 dark:border-stone-700 hover:border-sage-400 text-stone-600 dark:text-stone-300 transition-colors';
-        });
+        
 
         const asgDone = (state.asgari && state.asgari[state.activeDay]) || [];
         document.getElementById('asgari-progress-badge').textContent = `${asgDone.length} / ${ASGARI_ITEMS.length}`;
@@ -1363,17 +1340,8 @@
         }).join('');
       }
 
-      function renderQuickJournal() {
-        const entry = getJournalEntry(state.activeDay);
-        document.getElementById('quick-journal-input').value = entry.quick || '';
-        document.querySelectorAll('.mood-btn').forEach(btn => {
-          const active = Number(btn.dataset.mood) === Number(entry.mood);
-          btn.classList.toggle('bg-amber-100', active); btn.classList.toggle('dark:bg-amber-900/40', active);
-          btn.classList.toggle('ring-2', active); btn.classList.toggle('ring-amber-400', active);
-        });
-      }
 
-      function renderTodayTab() { renderHeaderAndKPIs(); renderHabitsList(); renderQuickJournal(); lucide.createIcons(); }
+      function renderTodayTab() { renderHeaderAndKPIs(); renderHabitsList(); lucide.createIcons(); }
 
       // ==================== RENDER: VAKİT & TEFEKKÜR ====================
       function renderVakitTab() {
@@ -1501,38 +1469,14 @@
         }).join('');
       }
 
-      function renderJournalTab() {
-        const entry = getJournalEntry(state.activeDay);
-        document.getElementById('journal-editor-subtitle').textContent = `${state.activeDay}. Gün · ${formatDayDate(state.activeDay)}`;
-        document.getElementById('j-gratitude').value = entry.gratitude || '';
-        document.getElementById('j-study').value = entry.study || '';
-        document.getElementById('j-tomorrow').value = entry.tomorrow || '';
 
-        const query = (document.getElementById('journal-search').value || '').toLowerCase(), entries = [];
-        for (let d = TOTAL_DAYS; d >= 1; d--) {
-          const j = state.journals[d];
-          if (!j) continue;
-          const combined = `${j.quick || ''} ${j.gratitude || ''} ${j.study || ''} ${j.tomorrow || ''}`.trim();
-          if (!combined || (query && !combined.toLowerCase().includes(query) && !`${d}. gün`.includes(query))) continue;
-          entries.push({ day: d, ...j });
-        }
-        document.getElementById('journal-count-badge').textContent = `${entries.length} kayıt`;
-        const listEl = document.getElementById('journal-history-list');
-        if (!entries.length) { listEl.innerHTML = `<p class="text-xs text-stone-400 text-center py-6">Henüz kayıtlı günlük notu yok.</p>`; return; }
-        listEl.innerHTML = entries.map(e => `
-          <button data-journal-day="${e.day}" class="w-full text-left p-3 rounded-xl border transition-colors ${e.day === state.activeDay ? 'bg-sage-50 dark:bg-sage-900/20 border-sage-400 dark:border-sage-700' : 'bg-stone-50 dark:bg-stone-800/50 border-stone-200 dark:border-stone-700 hover:border-sage-400'}">
-            <div class="flex items-center justify-between text-xs font-bold mb-1"><span>${e.day}. Gün · ${formatDayDate(e.day)}</span><span>${['', '😔', '😐', '🙂', '🔥', '✨'][e.mood || 0] || ''}</span></div>
-            <p class="text-xs text-stone-600 dark:text-stone-300 line-clamp-2">${escapeHtml(e.study || e.gratitude || e.quick || e.tomorrow)}</p>
-          </button>`).join('');
-      }
-
-      let merhaleChartInstance = null, currentAnalyticsSubtab = 'genel';
+      let merhaleChartInstance = null, currentAnalyticsSubtab = 'genel', currentBadgeCat = 'Tümü';
 
       function updateSimulator() {
         const h = Number(document.getElementById('sim-habits').value || 6);
         const v = Number(document.getElementById('sim-vakit').value || 2);
         const f = Number(document.getElementById('sim-focus').value || 20);
-        const j = document.getElementById('sim-journal').checked ? 15 : 0;
+        const j = 0;
         const n = document.getElementById('sim-notes').checked ? 10 : 0;
         document.getElementById('sim-habits-val').textContent = `${h} / ${state.habits.length || 8}`;
         const daily = Math.min(80, h * 10) + (v * 10) + f + j + (v > 0 ? n : 0);
@@ -1577,8 +1521,7 @@
           ['Alışkanlıklar', st.habitsXP, '✅'],
           ['Odak', st.focusXP, '⏱️'],
           ['Vakit & Tefekkür', st.vakitXP, '☀️'],
-          ['Muhasebe', st.journalXP, '✍️'],
-          ['Bonuslar', st.bonusXP, '🔥']
+                    ['Bonuslar', st.bonusXP, '🔥']
         ];
         document.getElementById('an-xp-breakdown').innerHTML = xpSrcs.map(([lbl, val, ic]) => `
           <div class="p-2.5 rounded-xl bg-stone-50 dark:bg-stone-800/60">
@@ -1684,14 +1627,7 @@
             <div class="text-lg font-extrabold mt-0.5">${v}</div>
           </div>`).join('');
 
-        let lowDesTot = 0, lowDesOk = 0;
-        for (let d = 1; d <= st.maxD; d++) {
-          const ds = Number(state.desires?.[d] || 0);
-          if (ds > 0 && ds <= 2) { lowDesTot++; if (getDayCompletionRatio(d) >= 0.7) lowDesOk++; }
-        }
-        document.getElementById('an-desire-insight').innerHTML = lowDesTot > 0
-          ? `<strong>İsteksizliğe Rağmen Vazife:</strong> Çalışma isteğinin düşük olduğu <strong>${lowDesTot}</strong> günün <strong>${lowDesOk}</strong> tanesinde vazifelerinin en az %70’ini tamamladın.`
-          : `<strong>İsteksizliğe Rağmen Vazife:</strong> Bugün sekmesinden günlük çalışma isteğini işaretledikçe, isteksiz günlerde bile gösterdiğin irade burada ölçülecek.`;
+        
 
         const labels = [], values = [], cumAvg = [];
         let runSum = 0;
@@ -1754,13 +1690,13 @@
 
         // 4) ROZETLER SUBTAB
         const badges = buildBadges(state, st);
-        let unlockedCount = 0;
-        const catsOrder = ['İstikrar & Merhale', 'İlim & Derin Odak', 'Vakit & Muhasebe', 'Gizli & Sürpriz'];
+        const unlockedCount = badges.filter(b => b.cur >= b.tgt).length;
+        const allCats = ['İstikrar & Merhale', 'İlim & Derin Odak', 'Vakit & Muhasebe', 'Gizli & Sürpriz'];
+        const catsOrder = currentBadgeCat === 'Tümü' ? allCats : allCats.filter(c => c === currentBadgeCat);
         document.getElementById('badges-categories-container').innerHTML = catsOrder.map(cat => {
           const items = badges.filter(b => b.cat === cat);
           const cards = items.map(b => {
             const u = b.cur >= b.tgt;
-            if (u) unlockedCount++;
             const isHiddenSecret = b.secret && !u;
             const pct = Math.min(100, Math.round((b.cur / Math.max(1, b.tgt)) * 100));
             const dateStr = state.unlockedBadges?.[b.id] ? ` · ${state.unlockedBadges[b.id]}` : '';
@@ -2004,9 +1940,14 @@
         document.getElementById('btn-timer-toggle').innerHTML = `<i data-lucide="play" class="w-3.5 h-3.5"></i><span>Başlat</span>`;
         lucide.createIcons();
       }
-      function completeTimerSession() {
+      function completeTimerSession(manualEarly = false) {
         if (isFutureDay(state.activeDay)) { stopTimer(); timerRemaining = timerTotalSeconds; updateTimerDisplay(); showToast('Gelecek günler için oturum kaydedilemez.', 'warn'); return; }
-        const mins = Math.round(timerTotalSeconds / 60);
+        const elapsedSecs = Math.max(0, timerTotalSeconds - timerRemaining);
+        if (manualEarly && elapsedSecs < 60) {
+          showToast('Kaydetmek için önce zamanlayıcıyı başlatıp en az 1 dakika çalışmalısın.', 'warn');
+          return;
+        }
+        const mins = manualEarly ? Math.max(1, Math.round(elapsedSecs / 60)) : Math.max(1, Math.round(timerTotalSeconds / 60));
         stopTimer(); timerRemaining = timerTotalSeconds; updateTimerDisplay();
         state.focusSessions = (state.focusSessions || 0) + 1;
         if (!Array.isArray(state.focusLogs)) state.focusLogs = [];
@@ -2015,12 +1956,12 @@
         const log = getDayLog(state.activeDay);
         if (!state.dayHabitCounts) state.dayHabitCounts = {};
         if (!state.dayHabitCounts[state.activeDay]) state.dayHabitCounts[state.activeDay] = state.habits.length;
-        if (habitId && !log.completed.includes(habitId)) log.completed.push(habitId);
+        if (mins >= 15 && habitId && !log.completed.includes(habitId)) log.completed.push(habitId);
         saveState(false, { focusSessions: state.focusSessions, focusLogs: state.focusLogs, [`logs.${state.activeDay}`]: state.logs[state.activeDay], [`dayHabitCounts.${state.activeDay}`]: state.dayHabitCounts[state.activeDay] });
         checkAndNotifyNewBadges();
         renderTodayTab();
-        const pts = mins >= 90 ? 36 : mins >= 50 ? 20 : 10;
-        showToast(`${mins} dk odak oturumu tamamlandı! (+${pts} XP, günlük tavan 60 XP)`, 'success');
+        const pts = mins >= 90 ? 36 : mins >= 50 ? 20 : mins >= 25 ? 10 : Math.max(1, Math.floor(mins * 0.4));
+        showToast(`${mins} dk odak kaydedildi! (+${pts} XP${mins < 15 ? ' · 15 dk altı alışkanlığı otomatik tiklemez' : ''})`, 'success');
       }
 
       function openHabitModal(habitId = null) {
@@ -2045,6 +1986,15 @@
 
       document.addEventListener('click', (e) => {
         const navBtn = e.target.closest('.nav-btn'); if (navBtn) { switchTab(navBtn.dataset.tab); return; }
+        const bcatBtn = e.target.closest('.bcat-btn');
+        if (bcatBtn) {
+          currentBadgeCat = bcatBtn.dataset.bcat;
+          document.querySelectorAll('.bcat-btn').forEach(b => {
+            const act = b.dataset.bcat === currentBadgeCat;
+            b.className = act ? 'bcat-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-stone-900 text-white dark:bg-stone-100 dark:text-stone-900' : 'bcat-btn px-3 py-1.5 rounded-full text-xs font-medium bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300';
+          });
+          renderAnalyticsTab(); return;
+        }
         const asubBtn = e.target.closest('.asub-btn');
         if (asubBtn) {
           currentAnalyticsSubtab = asubBtn.dataset.asub;
@@ -2055,14 +2005,6 @@
             b.className = act ? 'asub-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-stone-900 text-stone-900 dark:text-white shadow-xs' : 'asub-btn px-3 py-1.5 rounded-lg text-xs font-medium text-stone-600 dark:text-stone-400';
           });
           return;
-        }
-        const desireBtn = e.target.closest('.desire-btn');
-        if (desireBtn) {
-          if (isFutureDay(state.activeDay)) { showToast('Gelecek günler için istek seçilemez.', 'warn'); return; }
-          if (!state.desires) state.desires = {};
-          state.desires[state.activeDay] = Number(desireBtn.dataset.desire);
-          saveState(false, { [`desires.${state.activeDay}`]: state.desires[state.activeDay] });
-          renderHeaderAndKPIs(); showToast('Çalışma isteğin kaydedildi.'); return;
         }
         const asgBtn = e.target.closest('[data-toggle-asgari]');
         if (asgBtn) {
@@ -2102,10 +2044,8 @@
           checkAndNotifyNewBadges();
           renderTodayTab(); return;
         }
-        const moodBtn = e.target.closest('.mood-btn'); if (moodBtn) { getJournalEntry(state.activeDay).mood = Number(moodBtn.dataset.mood); saveState(false, { [`journals.${state.activeDay}`]: state.journals[state.activeDay] }); renderQuickJournal(); return; }
         const jumpBtn = e.target.closest('[data-jump-day]'); if (jumpBtn) { state.activeDay = Number(jumpBtn.dataset.jumpDay); saveState(); switchTab('today'); renderTodayTab(); return; }
         const jumpVakit = e.target.closest('[data-jump-vakit]'); if (jumpVakit) { state.activeDay = Number(jumpVakit.dataset.jumpVakit); saveState(); renderVakitTab(); renderHeaderAndKPIs(); return; }
-        const jDayBtn = e.target.closest('[data-journal-day]'); if (jDayBtn) { state.activeDay = Number(jDayBtn.dataset.journalDay); saveState(); renderJournalTab(); renderHeaderAndKPIs(); return; }
         const moveBtn = e.target.closest('[data-move-habit]');
         if (moveBtn) {
           const id = moveBtn.dataset.moveHabit, dir = Number(moveBtn.dataset.dir);
@@ -2142,11 +2082,6 @@
           log.notes[e.target.dataset.habitNote] = e.target.value;
           saveState(false, { [`logs.${state.activeDay}`]: state.logs[state.activeDay] });
         }
-      });
-      document.getElementById('quick-journal-input').addEventListener('input', (e) => {
-        const entry = getJournalEntry(state.activeDay); entry.quick = e.target.value; entry.updatedAt = new Date().toISOString();
-        saveState(false, { [`journals.${state.activeDay}`]: state.journals[state.activeDay] });
-        document.getElementById('quick-note-status').textContent = 'Kaydedildi ✓';
       });
       document.getElementById('btn-prev-day').addEventListener('click', () => { if (state.activeDay > 1) { state.activeDay--; saveState(true); renderTodayTab(); } });
       document.getElementById('btn-next-day').addEventListener('click', () => { if (state.activeDay < TOTAL_DAYS) { state.activeDay++; saveState(true); renderTodayTab(); } });
@@ -2195,9 +2130,8 @@
       document.getElementById('btn-theme-toggle').addEventListener('click', () => { state.darkMode = !state.darkMode; saveState(); applyTheme(); if (currentTab === 'analytics') renderAnalyticsTab();
         if (currentTab === 'tree') renderTreeTab(); });
       document.getElementById('btn-mobile-menu').addEventListener('click', () => document.getElementById('mobile-nav').classList.toggle('hidden'));
-      document.getElementById('btn-go-journal').addEventListener('click', () => switchTab('journal'));
       document.getElementById('btn-toggle-asgari').addEventListener('click', () => document.getElementById('asgari-panel').classList.toggle('hidden'));
-      ['sim-habits', 'sim-vakit', 'sim-focus', 'sim-journal', 'sim-notes'].forEach(id => {
+      ['sim-habits', 'sim-vakit', 'sim-focus', 'sim-notes'].forEach(id => {
         document.getElementById(id).addEventListener('input', updateSimulator);
         document.getElementById(id).addEventListener('change', updateSimulator);
       });
@@ -2222,15 +2156,6 @@
         saveState(); document.getElementById('habit-modal').classList.add('hidden'); renderTodayTab(); if (currentTab === 'settings') renderSettingsTab();
       });
 
-      document.getElementById('btn-save-full-journal').addEventListener('click', () => {
-        const entry = getJournalEntry(state.activeDay);
-        entry.gratitude = document.getElementById('j-gratitude').value;
-        entry.study = document.getElementById('j-study').value;
-        entry.tomorrow = document.getElementById('j-tomorrow').value;
-        entry.updatedAt = new Date().toISOString();
-        saveState(false, { [`journals.${state.activeDay}`]: state.journals[state.activeDay] }); renderJournalTab(); showToast('Günlük kaydın kaydedildi!', 'success');
-      });
-      document.getElementById('journal-search').addEventListener('input', () => renderJournalTab());
 
       document.getElementById('btn-timer-toggle').addEventListener('click', () => {
         if (timerRunning) stopTimer();
@@ -2247,7 +2172,19 @@
         }
       });
       document.getElementById('btn-timer-reset').addEventListener('click', () => { stopTimer(); timerRemaining = timerTotalSeconds; updateTimerDisplay(); });
-      document.getElementById('btn-timer-complete').addEventListener('click', () => completeTimerSession());
+      document.getElementById('btn-timer-complete').addEventListener('click', () => completeTimerSession(true));
+      document.getElementById('btn-timer-set-custom').addEventListener('click', () => {
+        const val = Number(document.getElementById('timer-custom-mins').value);
+        if (!val || val < 1 || val > 240) { showToast('1 ile 240 arasında dakika gir.', 'warn'); return; }
+        stopTimer(); timerTotalSeconds = Math.round(val) * 60; timerRemaining = timerTotalSeconds; updateTimerDisplay();
+        document.querySelectorAll('.timer-preset').forEach(b => {
+          b.className = 'timer-preset px-2.5 py-1 rounded-lg text-xs font-medium bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 transition-colors';
+        });
+        showToast(`Odak süresi ${Math.round(val)} dk olarak ayarlandı.`);
+      });
+      document.getElementById('timer-custom-mins').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); document.getElementById('btn-timer-set-custom').click(); }
+      });
 
       document.getElementById('btn-save-journey-settings').addEventListener('click', () => {
         state.startDate = document.getElementById('setting-start-date').value || '2026-12-10';
@@ -2284,6 +2221,8 @@
         state = createInitialState(); saveState(); applyTheme();
         document.getElementById('confirm-modal').classList.add('hidden'); switchTab('today'); renderTodayTab(); showToast('Tüm veriler sıfırlandı.');
       });
+      document.getElementById('btn-open-guide').addEventListener('click', () => document.getElementById('guide-modal').classList.remove('hidden'));
+      document.getElementById('btn-close-guide-modal').addEventListener('click', () => document.getElementById('guide-modal').classList.add('hidden'));
       document.getElementById('btn-open-source').addEventListener('click', () => document.getElementById('opensource-modal').classList.remove('hidden'));
       document.getElementById('btn-close-os-modal').addEventListener('click', () => document.getElementById('opensource-modal').classList.add('hidden'));
 
