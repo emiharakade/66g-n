@@ -129,8 +129,19 @@
               <span class="text-stone-600 dark:text-stone-300">Günün Tamamlanma Durumu</span>
               <span id="today-progress-text" class="font-bold text-sage-700 dark:text-sage-500">0 / 7 (%0)</span>
             </div>
-            <div class="w-full h-3 bg-stone-100 dark:bg-stone-800 rounded-full overflow-hidden">
-              <div id="today-progress-bar" class="h-full bg-gradient-to-r from-sage-600 to-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+            <div class="w-full h-2.5 bg-stone-100 dark:bg-stone-800 rounded-full overflow-hidden">
+              <div id="today-progress-bar" class="h-full bg-gradient-to-r from-sage-600 to-emerald-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <p id="daily-contextual-msg" class="text-[11px] text-sage-800 dark:text-sage-300 font-medium pt-0.5"></p>
+          </div>
+          <div class="pt-2 border-t border-stone-100 dark:border-stone-800/80 flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[11px] font-semibold text-stone-500 dark:text-stone-400">Bugün çalışma isteğin nasıl?</span>
+            <div id="desire-selector" class="flex flex-wrap items-center gap-1">
+              <button data-desire="1" class="desire-btn px-2 py-1 rounded-lg text-[11px] border border-stone-200 dark:border-stone-700 hover:border-sage-400 transition-colors" title="Çok isteksizim">1 · Çok isteksiz</button>
+              <button data-desire="2" class="desire-btn px-2 py-1 rounded-lg text-[11px] border border-stone-200 dark:border-stone-700 hover:border-sage-400 transition-colors" title="Pek istekli değilim">2 · İsteksiz</button>
+              <button data-desire="3" class="desire-btn px-2 py-1 rounded-lg text-[11px] border border-stone-200 dark:border-stone-700 hover:border-sage-400 transition-colors" title="Normal hissediyorum">3 · Normal</button>
+              <button data-desire="4" class="desire-btn px-2 py-1 rounded-lg text-[11px] border border-stone-200 dark:border-stone-700 hover:border-sage-400 transition-colors" title="Çalışmaya hazırım">4 · Hazırım</button>
+              <button data-desire="5" class="desire-btn px-2 py-1 rounded-lg text-[11px] border border-stone-200 dark:border-stone-700 hover:border-sage-400 transition-colors" title="Oldukça istekliyim">5 · Çok istekli</button>
             </div>
           </div>
 
@@ -185,6 +196,7 @@
           <button data-cat="Ruh & Tefekkür" class="cat-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 text-stone-600 dark:text-stone-300">Ruh &amp; Tefekkür</button>
         </div>
         <div class="flex items-center gap-2">
+          <button id="btn-toggle-asgari" class="px-3.5 py-2 rounded-xl bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-stone-700 dark:text-stone-200 text-xs font-semibold flex items-center gap-1.5 transition-colors hover:border-sage-500"><span>🛡️</span><span>Asgari Vazife</span></button>
           <button id="btn-go-vakit" class="px-3.5 py-2 rounded-xl bg-amber-50 dark:bg-amber-900/25 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-300 text-xs font-semibold flex items-center gap-1.5 transition-colors hover:bg-amber-100 dark:hover:bg-amber-900/40">
             <i data-lucide="sun-moon" class="w-3.5 h-3.5"></i><span>Günün 2 Vakit Sözü</span>
           </button>
@@ -192,6 +204,17 @@
             <i data-lucide="plus" class="w-3.5 h-3.5 text-sage-600"></i><span>Yeni Alışkanlık Ekle</span>
           </button>
         </div>
+      </div>
+
+      <div id="asgari-panel" class="hidden bg-amber-50/70 dark:bg-amber-950/25 rounded-2xl border border-amber-200 dark:border-amber-800/60 p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-bold text-amber-900 dark:text-amber-200 flex items-center gap-1.5"><span>🛡️</span><span>Asgari Vazife Modu (Zor Gün Kurtarma)</span></h3>
+            <p class="text-xs text-amber-800/80 dark:text-amber-300/80">Bugün bütün vazifelerini yapamayacak kadar yorgunsan günü terk etme; asgari 5 adımla istikametini koru.</p>
+          </div>
+          <span id="asgari-progress-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-200/70 dark:bg-amber-900/60 text-amber-900 dark:text-amber-200">0 / 5</span>
+        </div>
+        <div id="asgari-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2"></div>
       </div>
 
       <div id="habits-list" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
@@ -382,33 +405,179 @@
       </div>
     </section>
 
-    <!-- TAB 5: ANALİZ & ROZETLER -->
+    <!-- TAB 5: ANALİZ & GELİŞİM -->
     <section id="tab-analytics" class="tab-panel hidden space-y-6">
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div class="lg:col-span-2 bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800 p-5 sm:p-6 shadow-sm space-y-3">
-          <div>
-            <h2 class="text-base font-bold">Günlük Tamamlanma Trendi</h2>
-            <p class="text-xs text-stone-500 dark:text-stone-400">66 günlük süreçteki günlük başarı yüzden</p>
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-extrabold tracking-tight">Analiz &amp; Gelişim</h2>
+          <p class="text-xs text-stone-500 dark:text-stone-400">İstikrarın, ilim birikimin, rütbe yolculuğun ve şahsiyet kazanımların</p>
+        </div>
+        <div class="inline-flex items-center gap-1 p-1 rounded-xl bg-stone-200/70 dark:bg-stone-800/80">
+          <button data-asub="genel" class="asub-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-stone-900 text-stone-900 dark:text-white shadow-xs">Genel</button>
+          <button data-asub="istikrar" class="asub-btn px-3 py-1.5 rounded-lg text-xs font-medium text-stone-600 dark:text-stone-400">İstikrar</button>
+          <button data-asub="ilim" class="asub-btn px-3 py-1.5 rounded-lg text-xs font-medium text-stone-600 dark:text-stone-400">İlim</button>
+          <button data-asub="rozetler" class="asub-btn px-3 py-1.5 rounded-lg text-xs font-medium text-stone-600 dark:text-stone-400">Rozetler</button>
+        </div>
+      </div>
+
+      <!-- SUBTAB 1: GENEL -->
+      <div id="asub-genel" class="asub-panel space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800 p-5 sm:p-6 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div id="an-rank-icon" class="w-12 h-12 rounded-2xl bg-amber-100 dark:bg-amber-900/40 flex items-center justify-center text-2xl">🌱</div>
+                <div>
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-sage-700 dark:text-sage-400" id="an-rank-level">SEVİYE 1 / 7</div>
+                  <h3 class="text-xl font-extrabold" id="an-rank-title">Yolcu</h3>
+                  <p class="text-xs text-stone-500 dark:text-stone-400" id="an-rank-desc">Niyet ve başlangıç</p>
+                </div>
+              </div>
+              <div class="text-right">
+                <div class="text-2xl font-extrabold text-sage-700 dark:text-sage-400" id="an-xp-total">0 XP</div>
+                <div class="text-xs text-stone-500 dark:text-stone-400" id="an-xp-next">Sonraki rütbeye 600 XP kaldı</div>
+              </div>
+            </div>
+            <div class="space-y-1.5">
+              <div class="w-full h-3 bg-stone-100 dark:bg-stone-800 rounded-full overflow-hidden">
+                <div id="an-xp-bar" class="h-full bg-gradient-to-r from-sage-600 via-emerald-500 to-amber-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+              </div>
+              <div id="an-rank-ladder" class="grid grid-cols-7 gap-1 pt-1"></div>
+            </div>
+            <div id="an-xp-breakdown" class="grid grid-cols-2 sm:grid-cols-5 gap-2 pt-2 border-t border-stone-100 dark:border-stone-800"></div>
           </div>
-          <div class="relative h-72"><canvas id="trendChart"></canvas></div>
+
+          <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800 p-5 sm:p-6 shadow-sm flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <h3 class="text-sm font-bold flex items-center gap-1.5"><span>🧭</span><span>Üç Boyutlu Gelişim</span></h3>
+              <p class="text-[11px] text-stone-500 dark:text-stone-400">Planladığın faaliyetlere riayet dengesi</p>
+              <div id="an-three-pillars" class="space-y-3 pt-2"></div>
+            </div>
+            <div id="an-balance-note" class="p-3 rounded-xl bg-sage-50/80 dark:bg-sage-900/20 border border-sage-200/80 dark:border-sage-800/60 text-xs text-sage-900 dark:text-sage-200 leading-relaxed"></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5" id="an-kpi-cards"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800 p-5 sm:p-6 shadow-sm space-y-3">
+            <h3 class="text-sm font-bold">Alışkanlıklarım · Güçlü &amp; Destek Bekleyen</h3>
+            <div id="an-habit-highlights" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+            <div id="an-habit-progress-list" class="space-y-2 pt-2"></div>
+          </div>
+
+          <!-- Interactive 66-Day XP Simulator -->
+          <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800 p-5 sm:p-6 shadow-sm space-y-4">
+            <div>
+              <h3 class="text-sm font-bold flex items-center gap-1.5"><span>🎛️</span><span>66 Günlük XP Simülatörü</span></h3>
+              <p class="text-xs text-stone-500 dark:text-stone-400">Günlük ortalama tempona göre 66. günün sonunda ulaşacağın rütbeyi hesapla</p>
+            </div>
+            <div class="space-y-3 text-xs">
+              <div>
+                <div class="flex justify-between mb-1"><span>Günlük tamamlanan alışkanlık</span><strong id="sim-habits-val">6 / 8</strong></div>
+                <input id="sim-habits" type="range" min="1" max="8" value="6" class="w-full accent-sage-700">
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block mb-1">Günlük Vakit Okuması</label>
+                  <select id="sim-vakit" class="w-full rounded-lg border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 px-2.5 py-1.5">
+                    <option value="2">2 / 2 Vakit</option>
+                    <option value="1">1 / 2 Vakit</option>
+                    <option value="0">0 Vakit</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block mb-1">Günlük Odak Süresi</label>
+                  <select id="sim-focus" class="w-full rounded-lg border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 px-2.5 py-1.5">
+                    <option value="0">Odak yok</option>
+                    <option value="10">25 dk (+10 XP)</option>
+                    <option value="20" selected>50 dk (+20 XP)</option>
+                    <option value="36">90 dk (+36 XP)</option>
+                    <option value="60">2+ Oturum (60 XP tavan)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-4 pt-1">
+                <label class="flex items-center gap-1.5 cursor-pointer"><input id="sim-journal" type="checkbox" checked class="accent-sage-700"><span>Günlük muhasebe (+15)</span></label>
+                <label class="flex items-center gap-1.5 cursor-pointer"><input id="sim-notes" type="checkbox" checked class="accent-sage-700"><span>Tefekkür notları (+10)</span></label>
+              </div>
+            </div>
+            <div class="p-4 rounded-xl bg-stone-50 dark:bg-stone-800/70 border border-stone-200/80 dark:border-stone-700 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div class="text-[11px] text-stone-500">Günlük Ort. / 66 Gün Sonu</div>
+                <div class="text-base font-extrabold"><span id="sim-daily-xp">125 XP</span> → <span id="sim-total-xp" class="text-sage-700 dark:text-sage-400">8.250 XP</span></div>
+              </div>
+              <div class="text-right">
+                <div class="text-[11px] text-stone-500">Tahmini Nihai Rütbe</div>
+                <div class="text-sm font-extrabold text-amber-700 dark:text-amber-300" id="sim-rank-out">İstikamet Ehli</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBTAB 2: İSTİKRAR -->
+      <div id="asub-istikrar" class="asub-panel hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800 p-5 sm:p-6 shadow-sm space-y-4">
+            <div>
+              <h3 class="text-sm font-bold">İstikrar Endeksi</h3>
+              <p class="text-xs text-stone-500 dark:text-stone-400">Yakın dönem davranışların daha yüksek ağırlığa sahiptir</p>
+            </div>
+            <div class="text-4xl font-extrabold text-sage-700 dark:text-sage-400" id="an-stability-score">%0</div>
+            <div id="an-stability-bars" class="space-y-2 text-xs"></div>
+          </div>
+          <div class="lg:col-span-2 bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800 p-5 sm:p-6 shadow-sm space-y-4">
+            <div>
+              <h3 class="text-sm font-bold">Geri Dönüş &amp; İrade Göstergeleri</h3>
+              <p class="text-xs text-stone-500 dark:text-stone-400">Düştükten sonra ayağa kalkabilme ve isteksizliğe rağmen vazife yapabilme gücü</p>
+            </div>
+            <div id="an-recovery-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+            <div id="an-desire-insight" class="p-3.5 rounded-xl bg-amber-50/70 dark:bg-amber-900/20 border border-amber-200/80 dark:border-amber-800/60 text-xs text-amber-900 dark:text-amber-200"></div>
+          </div>
         </div>
         <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800 p-5 sm:p-6 shadow-sm space-y-3">
           <div>
-            <h2 class="text-base font-bold">Alışkanlık Dengesi</h2>
-            <p class="text-xs text-stone-500 dark:text-stone-400">Alışkanlık bazında toplam gün sayısı</p>
+            <h3 class="text-base font-bold">İstikrar Eğrisi</h3>
+            <p class="text-xs text-stone-500 dark:text-stone-400">Gerçekleşen günlerdeki günlük başarı yüzdesi ve birikimli ortalama</p>
           </div>
-          <div class="relative h-72"><canvas id="habitBarChart"></canvas></div>
+          <div class="relative h-72"><canvas id="trendChart"></canvas></div>
         </div>
       </div>
-      <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800 p-5 sm:p-6 shadow-sm space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h3 class="text-base font-bold">Başarı Rozetleri &amp; Kilometre Taşları</h3>
-            <p class="text-xs text-stone-500 dark:text-stone-400">Alışkanlıklarını sürdürdükçe yeni rozetlerin kilidini aç</p>
+
+      <!-- SUBTAB 3: İLİM -->
+      <div id="asub-ilim" class="asub-panel hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800 p-5 sm:p-6 shadow-sm space-y-3">
+            <div>
+              <h3 class="text-base font-bold">11 Merhaleye Göre Gelişim</h3>
+              <p class="text-xs text-stone-500 dark:text-stone-400">Altışar günlük dönemlerdeki ortalama başarı yüzden</p>
+            </div>
+            <div class="relative h-72"><canvas id="merhaleChart"></canvas></div>
           </div>
-          <span id="badges-summary" class="text-xs font-semibold px-3 py-1 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">0 / 8 Rozet</span>
+          <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800 p-5 sm:p-6 shadow-sm space-y-3">
+            <div>
+              <h3 class="text-base font-bold">Alışkanlık Dengesi</h3>
+              <p class="text-xs text-stone-500 dark:text-stone-400">Her alışkanlıkta tamamlanan toplam gün sayısı</p>
+            </div>
+            <div class="relative h-72"><canvas id="habitBarChart"></canvas></div>
+          </div>
         </div>
-        <div id="badges-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+        <div id="an-ilim-summary" class="grid grid-cols-2 sm:grid-cols-4 gap-3.5"></div>
+      </div>
+
+      <!-- SUBTAB 4: ROZETLER -->
+      <div id="asub-rozetler" class="asub-panel hidden space-y-6">
+        <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800 p-5 sm:p-6 shadow-sm space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-bold">Şahsiyet &amp; Kazanım Rozetleri</h3>
+              <p class="text-xs text-stone-500 dark:text-stone-400">Her rozet geliştirdiğin bir irade özelliğini temsil eder; sürpriz rozetler açılana kadar gizlidir.</p>
+            </div>
+            <span id="badges-summary" class="text-xs font-semibold px-3 py-1 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">0 / 36 Rozet</span>
+          </div>
+          <div id="badges-categories-container" class="space-y-6"></div>
+        </div>
       </div>
     </section>
 
@@ -568,19 +737,31 @@
         { id: 'h_gunluk', title: 'Günlük tutumu', category: 'Ruh & Tefekkür', emoji: '✍️', target: 'Günün kısa muhasebesi ve notu', desc: 'Düşünceleri kağıda dökerek zihni arındırma.' },
         { id: 'h_islami', title: 'İslami Çalışma', category: 'Ruh & Tefekkür', emoji: '🕌', target: 'Kur’an, tefsir, hadis veya ilmihal okuması', desc: 'Kalbi diri tutan günlük manevi derinlik.' }
       ];
-      const BADGES_DEF = [
-        { id: 'b_first', title: 'İlk Kıvılcım', desc: 'İlk alışkanlığını tamamladın.', icon: '✨', check: s => getTotalCompletions(s) >= 1 },
-        { id: 'b_perfect1', title: 'Kusursuz Gün', desc: 'Bir günde tüm alışkanlıklarını tamamladın.', icon: '🏆', check: s => getPerfectDaysCount(s) >= 1 },
-        { id: 'b_streak7', title: '7 Günlük Seri', desc: 'Üst üste 7 gün en az %70 başarı.', icon: '🔥', check: s => getCurrentStreak(s) >= 7 || getBestStreak(s) >= 7 },
-        { id: 'b_day22', title: 'Faz 1 Tamamlandı', desc: '22. güne ulaştın, direnç kırıldı.', icon: '🧱', check: s => getActiveCompletedSpan(s) >= 22 },
-        { id: 'b_journal5', title: 'Kalem Ehli', desc: 'En az 5 gün günlük muhasebesi yazdın.', icon: '🪶', check: s => getJournalCount(s) >= 5 },
-        { id: 'b_focus3', title: 'Derin Odak', desc: 'Odak zamanlayıcı ile 3 oturum tamamladın.', icon: '⏱️', check: s => (s.focusSessions || 0) >= 3 },
-        { id: 'b_day44', title: 'Faz 2 Ustası', desc: '44. gün eşiği aşıldı, alışkanlık oturuyor.', icon: '🚀', check: s => getActiveCompletedSpan(s) >= 44 },
-        { id: 'b_day66', title: '66 Gün Kahramanı', desc: '66 günlük dönüşüm yolculuğunu tamamladın!', icon: '👑', check: s => getPerfectDaysCount(s) >= 50 || getActiveCompletedSpan(s) >= 66 }
+      const ASGARI_ITEMS = [
+        { id: 'm_hakimlik', title: '25 dk Hâkimlik', emoji: '⚖️' },
+        { id: 'm_kitap', title: '5 sayfa kitap', emoji: '📖' },
+        { id: 'm_vakit', title: '1 vakit okuması', emoji: '☀️' },
+        { id: 'm_hareket', title: '10 dk hareket', emoji: '🏃' },
+        { id: 'm_muhasebe', title: 'Kısa muhasebe', emoji: '✍️' }
+      ];
+
+      const RANKS_DEF = [
+        { level: 1, title: 'Yolcu', minXP: 0, icon: '🌱', desc: 'Niyet ve başlangıç' },
+        { level: 2, title: 'Müdavim', minXP: 600, icon: '🧭', desc: 'Vazifeye devam etme' },
+        { level: 3, title: 'Sebatkâr', minXP: 1600, icon: '🔥', desc: 'Zorluklara rağmen sürdürme' },
+        { level: 4, title: 'Azim Ehli', minXP: 3000, icon: '⚔️', desc: 'İradenin kuvvetlenmesi' },
+        { level: 5, title: 'Mücâhid-i Nefs', minXP: 4800, icon: '⚖️', desc: 'Nefisle bilinçli mücadele' },
+        { level: 6, title: 'İstikamet Ehli', minXP: 7200, icon: '🕌', desc: 'İstikrarın karaktere dönüşmesi yolunda' },
+        { level: 7, title: 'Sebat Mührü', minXP: 10000, icon: '👑', desc: '66 günlük yolculuğun taçlandırılması', requiresDay66: true }
       ];
 
       function createInitialState() {
-        return { userName: 'Emirhan BAHAR', startDate: '2026-12-10', activeDay: 1, darkMode: false, habits: JSON.parse(JSON.stringify(DEFAULT_HABITS)), logs: {}, journals: {}, reflections: {}, focusSessions: 0 };
+        return {
+          userName: 'Emirhan BAHAR', startDate: '2026-12-10', activeDay: 1, darkMode: false,
+          habits: JSON.parse(JSON.stringify(DEFAULT_HABITS)),
+          logs: {}, journals: {}, reflections: {}, focusSessions: 0,
+          focusLogs: [], desires: {}, asgari: {}, unlockedBadges: {}, dayHabitCounts: {}
+        };
       }
       function getCalendarTodayDay(s = state) {
         const p = (s.startDate || '2026-12-10').split('-').map(Number);
@@ -731,29 +912,297 @@
         if (day <= 44) return { name: 'Faz 2: İvme & Uyum (23–44. Gün)', short: 'İvme Fazı' };
         return { name: 'Faz 3: Otomatikleşme & Ustalık (45–66. Gün)', short: 'Otomatikleşme' };
       }
+      function getDayHabitCount(day, s = state) {
+        if (s.dayHabitCounts && s.dayHabitCounts[day]) return s.dayHabitCounts[day];
+        return s.habits.length || 1;
+      }
       function getDayCompletionRatio(day, s = state) {
-        if (!s.habits.length || !s.logs[day]?.completed) return 0;
-        return s.logs[day].completed.filter(id => s.habits.some(h => h.id === id)).length / s.habits.length;
+        if (!s.logs[day]?.completed?.length) return 0;
+        const denom = Math.max(1, getDayHabitCount(day, s));
+        return Math.min(1, s.logs[day].completed.length / denom);
       }
       function getTotalCompletions(s = state) { return Object.values(s.logs).reduce((a, l) => a + (l?.completed?.length || 0), 0); }
       function getVakitDoneCount(s = state) {
         if (!s.reflections) return 0;
         return Object.values(s.reflections).reduce((a, r) => a + (r?.morning?.done ? 1 : 0) + (r?.evening?.done ? 1 : 0), 0);
       }
-      function getPerfectDaysCount(s = state) { let c = 0; for (let d = 1; d <= TOTAL_DAYS; d++) if (getDayCompletionRatio(d, s) >= 1 && s.habits.length) c++; return c; }
-      function getActiveCompletedSpan(s = state) { let m = 0; for (let d = 1; d <= TOTAL_DAYS; d++) if (getDayCompletionRatio(d, s) > 0) m = d; return m; }
-      function getCurrentStreak(s = state) { let st = 0; for (let d = s.activeDay; d >= 1; d--) { if (getDayCompletionRatio(d, s) >= 0.7) st++; else break; } return st; }
-      function getBestStreak(s = state) { let b = 0, c = 0; for (let d = 1; d <= TOTAL_DAYS; d++) { if (getDayCompletionRatio(d, s) >= 0.7) { c++; if (c > b) b = c; } else c = 0; } return b; }
-      function getJournalCount(s = state) { return Object.values(s.journals).filter(j => j && (j.quick?.trim() || j.gratitude?.trim() || j.study?.trim() || j.tomorrow?.trim())).length; }
-      function getXP(s = state) { return getTotalCompletions(s) * 15 + getJournalCount(s) * 20 + (s.focusSessions || 0) * 25 + getVakitDoneCount(s) * 10; }
-      function getLevelInfo(xp) {
-        if (xp < 150) return { level: 1, title: 'Yolcu' };
-        if (xp < 400) return { level: 2, title: 'İstikrarlı' };
-        if (xp < 800) return { level: 3, title: 'Azimli' };
-        if (xp < 1400) return { level: 4, title: 'Hâkim-i Nefs' };
-        return { level: 5, title: '66. Gün Ustası' };
+      function getVakitNotesCount(s = state) {
+        if (!s.reflections) return 0;
+        return Object.values(s.reflections).reduce((a, r) => a + (r?.morning?.note?.trim() ? 1 : 0) + (r?.evening?.note?.trim() ? 1 : 0), 0);
       }
-      function getHabitStreak(id) { let st = 0; for (let d = state.activeDay; d >= 1; d--) { if (state.logs[d]?.completed?.includes(id)) st++; else break; } return st; }
+      function getPerfectDaysCount(s = state) {
+        const maxD = getCalendarTodayDay(s);
+        let c = 0; for (let d = 1; d <= maxD; d++) if (getDayCompletionRatio(d, s) >= 1) c++; return c;
+      }
+      function getActiveCompletedSpan(s = state) { let m = 0; for (let d = 1; d <= TOTAL_DAYS; d++) if (getDayCompletionRatio(d, s) > 0) m = d; return m; }
+      function getCurrentStreak(s = state) {
+        const maxD = getCalendarTodayDay(s);
+        let st = 0;
+        for (let d = maxD; d >= 1; d--) {
+          if (getDayCompletionRatio(d, s) >= 0.7) st++;
+          else if (d === maxD && getDayCompletionRatio(d, s) === 0) continue; // bugünü henüz tamamlamadıysa dünkü seriyi koru
+          else break;
+        }
+        return st;
+      }
+      function getBestStreak(s = state) {
+        const maxD = getCalendarTodayDay(s);
+        let b = 0, c = 0;
+        for (let d = 1; d <= maxD; d++) { if (getDayCompletionRatio(d, s) >= 0.7) { c++; if (c > b) b = c; } else c = 0; }
+        return b;
+      }
+      function getJournalCount(s = state) { return Object.values(s.journals).filter(j => j && (j.quick?.trim() || j.gratitude?.trim() || j.study?.trim() || j.tomorrow?.trim())).length; }
+
+      function getFocusStats(s = state) {
+        const logs = Array.isArray(s.focusLogs) ? s.focusLogs : [];
+        const legacyExtra = Math.max(0, (s.focusSessions || 0) - logs.length);
+        let totalMins = legacyExtra * 50, session90Count = 0, session50PlusCount = legacyExtra, hakimlikMins = 0;
+        const perDayXP = {};
+        const hakimlikIds = s.habits.filter(h => h.id === 'h_hakimlik' || h.title.toLowerCase().includes('hâkimlik') || h.title.toLowerCase().includes('hakimlik')).map(h => h.id);
+        logs.forEach(fl => {
+          const mins = Number(fl.mins || 50);
+          totalMins += mins;
+          if (mins >= 90) session90Count++;
+          if (mins >= 50) session50PlusCount++;
+          if (hakimlikIds.includes(fl.habitId)) hakimlikMins += mins;
+          const earn = mins >= 90 ? 36 : mins >= 50 ? 20 : 10;
+          const d = String(fl.day || 1);
+          perDayXP[d] = Math.min(60, (perDayXP[d] || 0) + earn);
+        });
+        const focusXP = Object.values(perDayXP).reduce((a, b) => a + b, 0) + legacyExtra * 20;
+        const maxD = getCalendarTodayDay(s);
+        const weekStart = Math.max(1, maxD - 6);
+        let weekMins = 0;
+        logs.forEach(fl => { if ((fl.day || 1) >= weekStart && (fl.day || 1) <= maxD) weekMins += Number(fl.mins || 50); });
+        return { totalMins, weekMins, totalSessions: logs.length + legacyExtra, session90Count, session50PlusCount, hakimlikMins, focusXP };
+      }
+
+      function computeRecoveryMetrics(s = state) {
+        const maxD = getCalendarTodayDay(s);
+        let aksakDays = 0, slumps = 0, recoveredSlumps = 0, recoveryDaysSum = 0;
+        let inSlump = false, slumpEnded = false, daysSinceSlump = 0;
+        let comebackCount = 0, twoBadThenThreeGood = false;
+        let streakAfter7Break = false, had7Streak = false, broke7 = false, curAfterBreak = 0;
+
+        for (let d = 1; d <= maxD; d++) {
+          const r = getDayCompletionRatio(d, s);
+          if (r < 0.5 && d < maxD) aksakDays++;
+          if (d >= 2 && r >= 0.7 && getDayCompletionRatio(d - 1, s) < 0.5) comebackCount++;
+
+          if (r < 0.5) {
+            if (!inSlump && d < maxD) { inSlump = true; daysSinceSlump = 0; }
+            else if (inSlump) daysSinceSlump++;
+          } else if (inSlump) {
+            if (r >= 0.7) {
+              slumps++; recoveredSlumps++; recoveryDaysSum += Math.max(1, daysSinceSlump);
+              inSlump = false;
+            } else {
+              daysSinceSlump++;
+              if (daysSinceSlump > 2) { slumps++; inSlump = false; }
+            }
+          }
+          if (d >= 5) {
+            if (getDayCompletionRatio(d-4,s)<0.5 && getDayCompletionRatio(d-3,s)<0.5 && getDayCompletionRatio(d-2,s)>=0.7 && getDayCompletionRatio(d-1,s)>=0.7 && r>=0.7) twoBadThenThreeGood = true;
+          }
+        }
+        // Track streak rebuilt after losing >=7 streak
+        let run = 0;
+        for (let d = 1; d <= maxD; d++) {
+          if (getDayCompletionRatio(d, s) >= 0.7) {
+            run++;
+            if (run >= 7) { if (broke7) streakAfter7Break = true; had7Streak = true; }
+          } else {
+            if (had7Streak) broke7 = true;
+            run = 0;
+          }
+        }
+        const rate = slumps > 0 ? Math.round((recoveredSlumps / slumps) * 100) : 100;
+        const avgRecDays = recoveredSlumps > 0 ? (recoveryDaysSum / recoveredSlumps).toFixed(1) : '0';
+        return { aksakDays, slumps, recoveredSlumps, rate, avgRecDays, comebackCount, twoBadThenThreeGood, streakAfter7Break };
+      }
+
+      function computeStats(s = state) {
+        const maxD = getCalendarTodayDay(s);
+        let habitsXP = 0, vakitReadXP = 0, vakitNoteXP = 0, journalXP = 0, perfectBonusXP = 0;
+        for (let d = 1; d <= maxD; d++) {
+          const completedLen = s.logs[d]?.completed?.length || 0;
+          habitsXP += Math.min(80, completedLen * 10);
+          const ref = s.reflections?.[d];
+          if (ref?.morning?.done) vakitReadXP += 10;
+          if (ref?.evening?.done) vakitReadXP += 10;
+          if (ref?.morning?.note?.trim()) vakitNoteXP += 5;
+          if (ref?.evening?.note?.trim()) vakitNoteXP += 5;
+          const j = s.journals?.[d];
+          if (j && (j.quick?.trim() || j.gratitude?.trim() || j.study?.trim() || j.tomorrow?.trim())) journalXP += 15;
+          if (getDayCompletionRatio(d, s) >= 1) perfectBonusXP += 15;
+        }
+        const focusStats = getFocusStats(s);
+        const rec = computeRecoveryMetrics(s);
+        const bestStreak = getBestStreak(s);
+        const currentStreak = getCurrentStreak(s);
+        const streakBonusDefs = [[3,15],[7,35],[14,70],[21,100],[33,150],[66,300]];
+        let streakBonusXP = 0;
+        streakBonusDefs.forEach(([req, pts]) => { if (bestStreak >= req) streakBonusXP += pts; });
+        const comebackBonusXP = rec.comebackCount * 25;
+        const bonusXP = perfectBonusXP + streakBonusXP + comebackBonusXP;
+        const totalXP = habitsXP + vakitReadXP + vakitNoteXP + journalXP + focusStats.focusXP + bonusXP;
+
+        // Stability index: 50% last 7 + 30% last 14 + 20% overall
+        const avgRange = (from, to) => {
+          let sum = 0, cnt = 0;
+          for (let d = Math.max(1, from); d <= to; d++) { sum += getDayCompletionRatio(d, s) * 100; cnt++; }
+          return cnt ? sum / cnt : 0;
+        };
+        const overallAvg = avgRange(1, maxD);
+        const last7Avg = avgRange(maxD - 6, maxD);
+        const last14Avg = avgRange(maxD - 13, maxD);
+        const stabilityIndex = Math.round(last7Avg * 0.5 + last14Avg * 0.3 + overallAvg * 0.2);
+
+        return {
+          maxD, totalXP, habitsXP, vakitXP: vakitReadXP + vakitNoteXP, journalXP, focusXP: focusStats.focusXP, bonusXP,
+          focusStats, rec, bestStreak, currentStreak, overallAvg: Math.round(overallAvg), last7Avg: Math.round(last7Avg), last14Avg: Math.round(last14Avg), stabilityIndex
+        };
+      }
+
+      function getXP(s = state) { return computeStats(s).totalXP; }
+      function getLevelInfo(xp, s = state) {
+        const maxD = getCalendarTodayDay(s);
+        let current = RANKS_DEF[0];
+        for (const r of RANKS_DEF) {
+          if (xp >= r.minXP && (!r.requiresDay66 || maxD >= 66)) current = r;
+        }
+        const next = RANKS_DEF.find(r => r.level === current.level + 1) || null;
+        return { ...current, next };
+      }
+
+      function buildBadges(s = state, st = computeStats(s)) {
+        const maxD = st.maxD;
+        const hakimlikIds = s.habits.filter(h => h.id === 'h_hakimlik' || h.title.toLowerCase().includes('hâkimlik') || h.title.toLowerCase().includes('hakimlik')).map(h => h.id);
+        const kitapIds = s.habits.filter(h => h.id === 'h_kitap' || h.title.toLowerCase().includes('kitap')).map(h => h.id);
+        const countHabitDays = (ids) => {
+          let c = 0; for (let d = 1; d <= maxD; d++) if (ids.some(id => s.logs[d]?.completed?.includes(id))) c++; return c;
+        };
+        const hakimlikDays = countHabitDays(hakimlikIds), kitapDays = countHabitDays(kitapIds);
+        const vakitReads = getVakitDoneCount(s), vakitNotes = getVakitNotesCount(s), journalDays = getJournalCount(s);
+        const perfectDays = getPerfectDaysCount(s);
+
+        let morningBefore9 = 0, bothVakitFirst = false, activeMerhaleler = 0;
+        for (let d = 1; d <= maxD; d++) {
+          const rf = s.reflections?.[d];
+          if (rf?.morning?.done && rf?.evening?.done) bothVakitFirst = true;
+          if (rf?.morning?.done && rf.morning.time && rf.morning.time < '09:00') morningBefore9++;
+        }
+        MERHALELER.forEach(m => {
+          let has = false;
+          for (let d = m.start; d <= m.end; d++) {
+            if ((s.logs[d]?.completed?.length || 0) > 0 || s.reflections?.[d]?.morning?.done || s.reflections?.[d]?.evening?.done) has = true;
+          }
+          if (has) activeMerhaleler++;
+        });
+        let ilimNobeti7 = 0, curH = 0;
+        for (let d = 1; d <= maxD; d++) { if (hakimlikIds.some(id => s.logs[d]?.completed?.includes(id))) { curH++; if (curH > ilimNobeti7) ilimNobeti7 = curH; } else curH = 0; }
+
+        let perfectWeek = false, cw = 0;
+        for (let d = 1; d <= maxD; d++) { if (getDayCompletionRatio(d, s) >= 1) { cw++; if (cw >= 7) perfectWeek = true; } else cw = 0; }
+
+        let lowDesireSuccess = 0, lowDesireTotal = 0;
+        for (let d = 1; d <= maxD; d++) {
+          const des = Number(s.desires?.[d] || 0);
+          if (des > 0 && des <= 2) { lowDesireTotal++; if (getDayCompletionRatio(d, s) >= 0.7) lowDesireSuccess++; }
+        }
+        let lowPerfWithOne = false;
+        for (let d = 1; d < maxD; d++) { const len = s.logs[d]?.completed?.length || 0; if (len >= 1 && getDayCompletionRatio(d, s) < 0.5) lowPerfWithOne = true; }
+
+        let weekBalance80 = false;
+        if (maxD >= 7) {
+          const cats = ['Zihin & Kariyer', 'Sağlık & Beden', 'Ruh & Tefekkür'];
+          const all80 = cats.every(cat => {
+            const ids = s.habits.filter(h => h.category === cat).map(h => h.id);
+            if (!ids.length) return true;
+            let got = 0, tot = 0;
+            for (let d = maxD - 6; d <= maxD; d++) { tot += ids.length; got += ids.filter(id => s.logs[d]?.completed?.includes(id)).length; }
+            return tot > 0 && (got / tot) >= 0.8;
+          });
+          if (all80) weekBalance80 = true;
+        }
+
+        let prevWeekBetter = false;
+        if (maxD >= 14) {
+          let w1 = 0, w2 = 0;
+          for (let d = maxD - 13; d <= maxD - 7; d++) w1 += getDayCompletionRatio(d, s) * 100;
+          for (let d = maxD - 6; d <= maxD; d++) w2 += getDayCompletionRatio(d, s) * 100;
+          if ((w2 / 7) - (w1 / 7) >= 10) prevWeekBetter = true;
+        }
+        const asgariCount = Object.values(s.asgari || {}).filter(arr => Array.isArray(arr) && arr.length >= 3).length;
+
+        return [
+          // I. İstikrar & Merhale (9)
+          { id: 'r_first', cat: 'İstikrar & Merhale', icon: '✨', title: 'İlk Adım', desc: 'İlk alışkanlığını tamamla.', cur: Math.min(1, getTotalCompletions(s)), tgt: 1 },
+          { id: 'r_perf1', cat: 'İstikrar & Merhale', icon: '🏆', title: 'Niyetin Amelle Buluşması', desc: 'İlk tam (%100) gününü tamamla.', cur: Math.min(1, perfectDays), tgt: 1 },
+          { id: 'r_st3', cat: 'İstikrar & Merhale', icon: '🌱', title: 'İstikrarın Tohumu', desc: '3 gün boyunca en az %70 başarı.', cur: Math.min(3, st.bestStreak), tgt: 3 },
+          { id: 'r_st7', cat: 'İstikrar & Merhale', icon: '🔥', title: 'Bir Haftalık Ahit', desc: '7 günlük istikrar serisine ulaş.', cur: Math.min(7, st.bestStreak), tgt: 7 },
+          { id: 'r_st14', cat: 'İstikrar & Merhale', icon: '🧱', title: 'Sebat', desc: '14 günlük istikrar serisine ulaş.', cur: Math.min(14, st.bestStreak), tgt: 14 },
+          { id: 'r_st21', cat: 'İstikrar & Merhale', icon: '🌳', title: 'İradenin Kökleri', desc: '21 günlük istikrar serisine ulaş.', cur: Math.min(21, st.bestStreak), tgt: 21 },
+          { id: 'r_day33', cat: 'İstikrar & Merhale', icon: '⛰️', title: 'Yolun Yarısı', desc: 'Programın 33. gününe ulaş.', cur: Math.min(33, maxD), tgt: 33 },
+          { id: 'r_merh11', cat: 'İstikrar & Merhale', icon: '🗺️', title: 'Merhale Fatihi', desc: '11 merhalede de faaliyet kaydet.', cur: activeMerhaleler, tgt: 11 },
+          { id: 'r_day66', cat: 'İstikrar & Merhale', icon: '👑', title: 'Ahde Vefa', desc: '66 günlük programı tamamla.', cur: Math.min(66, maxD), tgt: 66 },
+
+          // II. İlim, Hâkimlik & Derin Odak (9)
+          { id: 'i_hak10h', cat: 'İlim & Derin Odak', icon: '⚖️', title: 'Talebe-i İlim', desc: 'Toplam 10 saat (600 dk) hâkimlik odağı.', cur: Math.min(600, st.focusStats.hakimlikMins), tgt: 600 },
+          { id: 'i_f90', cat: 'İlim & Derin Odak', icon: '🌊', title: 'Derinleşme', desc: 'İlk 90 dakikalık odak seansını tamamla.', cur: Math.min(1, st.focusStats.session90Count), tgt: 1 },
+          { id: 'i_f50_10', cat: 'İlim & Derin Odak', icon: '🕯️', title: 'Sükûnet İçinde İlim', desc: '10 adet 50+ dakikalık odak seansı.', cur: Math.min(10, st.focusStats.session50PlusCount), tgt: 10 },
+          { id: 'i_nobet7', cat: 'İlim & Derin Odak', icon: '📚', title: 'İlim Nöbeti', desc: '7 gün üst üste hâkimlik çalış.', cur: Math.min(7, ilimNobeti7), tgt: 7 },
+          { id: 'i_50h', cat: 'İlim & Derin Odak', icon: '⚡', title: 'Zihnin Fethi', desc: 'Toplam 50 saat odak çalışmasına ulaş.', cur: Math.min(50, Math.floor(st.focusStats.totalMins / 60)), tgt: 50 },
+          { id: 'i_100h', cat: 'İlim & Derin Odak', icon: '🏛️', title: 'Yüz Saatlik Emek', desc: '100 saat toplam odak çalışmasına ulaş.', cur: Math.min(100, Math.floor(st.focusStats.totalMins / 60)), tgt: 100 },
+          { id: 'i_hak40', cat: 'İlim & Derin Odak', icon: '📜', title: 'Kürsüye Giden Yol', desc: '40 farklı günde hâkimlik çalışması.', cur: Math.min(40, hakimlikDays), tgt: 40 },
+          { id: 'i_kit20', cat: 'İlim & Derin Odak', icon: '📖', title: 'Kalem ve Kitap', desc: '20 farklı günde kitap okuma alışkanlığı.', cur: Math.min(20, kitapDays), tgt: 20 },
+          { id: 'i_hak50', cat: 'İlim & Derin Odak', icon: '🎓', title: 'İlimde Müdavemet', desc: '50 farklı günde hâkimlik çalışması.', cur: Math.min(50, hakimlikDays), tgt: 50 },
+
+          // III. Vakit, Tefekkür & Muhasebe (9)
+          { id: 'v_sahit', cat: 'Vakit & Muhasebe', icon: '☀️', title: 'Vaktin Şahidi', desc: 'Aynı gün sabah ve akşam okumasını tamamla.', cur: bothVakitFirst ? 1 : 0, tgt: 1 },
+          { id: 'v_sabah7', cat: 'Vakit & Muhasebe', icon: '🌅', title: 'Sabahın Bereketi', desc: '7 sabah okumasını 09:00 öncesinde tamamla.', cur: Math.min(7, morningBefore9), tgt: 7 },
+          { id: 'v_muh7', cat: 'Vakit & Muhasebe', icon: '🪶', title: 'Gecenin Muhasebesi', desc: '7 gün kişisel muhasebe yaz.', cur: Math.min(7, journalDays), tgt: 7 },
+          { id: 'v_not20', cat: 'Vakit & Muhasebe', icon: '💭', title: 'Sözden Öze', desc: '20 kişisel tefekkür notu yaz.', cur: Math.min(20, vakitNotes), tgt: 20 },
+          { id: 'v_muh33', cat: 'Vakit & Muhasebe', icon: '🪞', title: 'Kendine Ayna', desc: '33 günlük muhasebe kaydet.', cur: Math.min(33, journalDays), tgt: 33 },
+          { id: 'v_66', cat: 'Vakit & Muhasebe', icon: '🕌', title: 'Vaktin Muhafızı', desc: '66 vakit okumasını tamamla.', cur: Math.min(66, vakitReads), tgt: 66 },
+          { id: 'v_not66', cat: 'Vakit & Muhasebe', icon: '✒️', title: 'Tefekkür Ehli', desc: '66 kişisel tefekkür notu yaz.', cur: Math.min(66, vakitNotes), tgt: 66 },
+          { id: 'v_132', cat: 'Vakit & Muhasebe', icon: '🌟', title: '132 Vakit', desc: 'Bütün sabah ve akşam okumalarını tamamla.', cur: Math.min(132, vakitReads), tgt: 132 },
+          { id: 'v_muh50', cat: 'Vakit & Muhasebe', icon: '📔', title: 'Nefsiyle Yüzleşen', desc: '50 farklı günde günlük muhasebe yap.', cur: Math.min(50, journalDays), tgt: 50 },
+
+          // IV. Gizli & Sürpriz Rozetler (9)
+          { id: 's_ayaga', cat: 'Gizli & Sürpriz', icon: '🦅', title: 'Yeniden İstikamet', desc: '%50 altı bir günün ardından %70 ve üzerine çıktın.', secret: true, cur: st.rec.comebackCount >= 1 ? 1 : 0, tgt: 1 },
+          { id: 's_kuller', cat: 'Gizli & Sürpriz', icon: '🔥', title: 'Küllerinden Doğuş', desc: 'İki aksak günün ardından 3 günlük istikrar serisi kurdun.', secret: true, cur: st.rec.twoBadThenThreeGood ? 1 : 0, tgt: 1 },
+          { id: 's_kusursuz7', cat: 'Gizli & Sürpriz', icon: '💎', title: 'Kusursuz Hafta', desc: '7 gün üst üste tüm temel alışkanlıklarını tamamladın.', secret: true, cur: perfectWeek ? 1 : 0, tgt: 1 },
+          { id: 's_zincir', cat: 'Gizli & Sürpriz', icon: '⛓️', title: 'Zincirden Güçlü', desc: '7+ günlük seri bozulduktan sonra yeni bir 7 günlük seri kurdun.', secret: true, cur: st.rec.streakAfter7Break ? 1 : 0, tgt: 1 },
+          { id: 's_azdaolsa', cat: 'Gizli & Sürpriz', icon: '🛡️', title: 'Az da Olsa', desc: 'Aksayan bir günde dahi en az bir vazifeni terk etmedin.', secret: true, cur: (lowPerfWithOne || asgariCount >= 1) ? 1 : 0, tgt: 1 },
+          { id: 's_sessiz', cat: 'Gizli & Sürpriz', icon: '🤫', title: 'Sessiz Mücadele', desc: 'İsteksiz hissettiğin 5 günde %70+ başarı gösterdin.', secret: true, cur: Math.min(5, lowDesireSuccess), tgt: 5 },
+          { id: 's_denge', cat: 'Gizli & Sürpriz', icon: '☯️', title: 'Denge Ehli', desc: 'Üç gelişim alanında da 1 hafta boyunca %80+ başarı sağladın.', secret: true, cur: weekBalance80 ? 1 : 0, tgt: 1 },
+          { id: 's_asgari3', cat: 'Gizli & Sürpriz', icon: '🩹', title: 'Günü Kurtaran', desc: 'Zor günlerde 3 kez Asgari Vazife Modu ile istikametini korudun.', secret: true, cur: Math.min(3, asgariCount), tgt: 3 },
+          { id: 's_dunden', cat: 'Gizli & Sürpriz', icon: '📈', title: 'Dünden Daha İyi', desc: 'Haftalık başarı ortalamanı önceki haftaya göre %10+ artırdın.', secret: true, cur: prevWeekBetter ? 1 : 0, tgt: 1 }
+        ];
+      }
+
+      function checkAndNotifyNewBadges(s = state) {
+        if (!s.unlockedBadges) s.unlockedBadges = {};
+        const badges = buildBadges(s);
+        let newly = [];
+        badges.forEach(b => {
+          if (b.cur >= b.tgt && !s.unlockedBadges[b.id]) {
+            s.unlockedBadges[b.id] = new Date().toISOString().slice(0, 10);
+            newly.push(b);
+          }
+        });
+        if (newly.length) {
+          saveState(false, { unlockedBadges: s.unlockedBadges });
+          const first = newly[0];
+          showToast(`${first.icon} Yeni Rozet: ${first.title}${first.secret ? ' (Sürpriz!)' : ''}`, 'success');
+        }
+      }
+
+      function getHabitStreak(id) {
+        const maxD = getCalendarTodayDay(state);
+        let st = 0; for (let d = maxD; d >= 1; d--) { if (state.logs[d]?.completed?.includes(id)) st++; else break; } return st;
+      }
       function escapeHtml(str) { return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
       function nowTimeStr() { const d = new Date(); return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; }
 
@@ -788,8 +1237,8 @@
       }
 
       function renderHeaderAndKPIs() {
-        const xp = getXP(), lvl = getLevelInfo(xp), phase = getPhaseInfo(state.activeDay);
-        document.getElementById('header-level-badge').textContent = `Seviye ${lvl.level} · ${lvl.title}`;
+        const st = computeStats(), xp = st.totalXP, lvl = getLevelInfo(xp), phase = getPhaseInfo(state.activeDay);
+        document.getElementById('header-level-badge').textContent = `${lvl.icon} Svy ${lvl.level} · ${lvl.title}`;
         document.getElementById('header-subtitle').textContent = `${state.activeDay}. Gün / ${TOTAL_DAYS} · ${phase.short}`;
         document.getElementById('phase-label').textContent = phase.name;
         document.getElementById('greeting-title').textContent = `Hoş geldin, ${state.userName.split(' ')[0]}`;
@@ -803,7 +1252,29 @@
         const pct = total ? Math.round((done / total) * 100) : 0;
         document.getElementById('today-progress-text').textContent = `${done} / ${total} (%${pct})`;
         document.getElementById('today-progress-bar').style.width = `${pct}%`;
-        document.getElementById('kpi-streak').textContent = `${getCurrentStreak()} Gün`;
+        const prevRatio = state.activeDay > 1 ? getDayCompletionRatio(state.activeDay - 1) : 1;
+        let ctxMsg = 'Her gün büyük ilerlemeler kaydetmek zorunda değilsin. Yürümeye devam etmen kâfidir.';
+        if (pct >= 100) ctxMsg = 'Bugünkü gayretinle yetinme; onu yarının istikrarına dönüştür.';
+        else if (pct >= 70 && prevRatio < 0.5) ctxMsg = 'Bugün yalnızca vazifelerini yerine getirmedin; vazifeyi terk etme eğilimine de karşı koydun.';
+        else if (pct < 50) ctxMsg = 'Bir günün aksaması bütün yolculuğun hükmünü belirlemez. Hâlâ yerine getirebileceğin bir vazife var.';
+        document.getElementById('daily-contextual-msg').textContent = ctxMsg;
+
+        const curDesire = Number(state.desires?.[state.activeDay] || 0);
+        document.querySelectorAll('.desire-btn').forEach(btn => {
+          const active = Number(btn.dataset.desire) === curDesire;
+          btn.className = active
+            ? 'desire-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-sage-700 text-white border border-sage-700 transition-colors'
+            : 'desire-btn px-2 py-1 rounded-lg text-[11px] border border-stone-200 dark:border-stone-700 hover:border-sage-400 text-stone-600 dark:text-stone-300 transition-colors';
+        });
+
+        const asgDone = (state.asgari && state.asgari[state.activeDay]) || [];
+        document.getElementById('asgari-progress-badge').textContent = `${asgDone.length} / ${ASGARI_ITEMS.length}`;
+        document.getElementById('asgari-list').innerHTML = ASGARI_ITEMS.map(item => {
+          const ok = asgDone.includes(item.id);
+          return `<button data-toggle-asgari="${item.id}" class="p-2.5 rounded-xl border text-left text-xs font-semibold flex items-center gap-2 transition-colors ${ok ? 'bg-amber-600 text-white border-amber-700' : 'bg-white dark:bg-stone-900 border-amber-200 dark:border-amber-800/60 hover:border-amber-400'}"><span>${item.emoji}</span><span class="truncate">${item.title}</span></button>`;
+        }).join('');
+
+        document.getElementById('kpi-streak').textContent = `${st.currentStreak} Gün`;
         document.getElementById('kpi-xp').textContent = `${xp} XP`;
         document.getElementById('kpi-journey').textContent = `%${Math.round((state.activeDay / TOTAL_DAYS) * 100)}`;
 
@@ -1015,34 +1486,263 @@
           </button>`).join('');
       }
 
+      let merhaleChartInstance = null, currentAnalyticsSubtab = 'genel';
+
+      function updateSimulator() {
+        const h = Number(document.getElementById('sim-habits').value || 6);
+        const v = Number(document.getElementById('sim-vakit').value || 2);
+        const f = Number(document.getElementById('sim-focus').value || 20);
+        const j = document.getElementById('sim-journal').checked ? 15 : 0;
+        const n = document.getElementById('sim-notes').checked ? 10 : 0;
+        document.getElementById('sim-habits-val').textContent = `${h} / ${state.habits.length || 8}`;
+        const daily = Math.min(80, h * 10) + (v * 10) + f + j + (v > 0 ? n : 0);
+        const total = daily * 66;
+        let simRank = RANKS_DEF[0];
+        for (const r of RANKS_DEF) if (total >= r.minXP) simRank = r;
+        document.getElementById('sim-daily-xp').textContent = `${daily} XP`;
+        document.getElementById('sim-total-xp').textContent = `${total.toLocaleString('tr-TR')} XP`;
+        document.getElementById('sim-rank-out').textContent = `${simRank.icon} ${simRank.title} (Svy ${simRank.level}/7)`;
+      }
+
       function renderAnalyticsTab() {
+        const st = computeStats();
+        const lvl = getLevelInfo(st.totalXP);
         const isDark = document.documentElement.classList.contains('dark');
         const gridColor = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.06)', textColor = isDark ? '#A8A29E' : '#57534E';
-        const span = Math.max(14, state.activeDay), labels = [], values = [];
-        for (let d = 1; d <= span; d++) { labels.push(`${d}.G`); values.push(Math.round(getDayCompletionRatio(d) * 100)); }
 
+        // 1) GENEL SUBTAB
+        document.getElementById('an-rank-icon').textContent = lvl.icon;
+        document.getElementById('an-rank-level').textContent = `SEVİYE ${lvl.level} / 7 · ${st.maxD}. GÜN`;
+        document.getElementById('an-rank-title').textContent = lvl.title;
+        document.getElementById('an-rank-desc').textContent = lvl.desc;
+        document.getElementById('an-xp-total').textContent = `${st.totalXP.toLocaleString('tr-TR')} XP`;
+
+        if (lvl.next) {
+          const span = Math.max(1, lvl.next.minXP - lvl.minXP);
+          const pct = Math.min(100, Math.max(0, Math.round(((st.totalXP - lvl.minXP) / span) * 100)));
+          const rem = Math.max(0, lvl.next.minXP - st.totalXP);
+          document.getElementById('an-xp-next').textContent = `${lvl.next.title} rütbesine ${rem.toLocaleString('tr-TR')} XP kaldı`;
+          document.getElementById('an-xp-bar').style.width = `${pct}%`;
+        } else {
+          document.getElementById('an-xp-next').textContent = 'En yüksek mertebeye ulaşıldı!';
+          document.getElementById('an-xp-bar').style.width = '100%';
+        }
+
+        document.getElementById('an-rank-ladder').innerHTML = RANKS_DEF.map(r => {
+          const passed = st.totalXP >= r.minXP && (!r.requiresDay66 || st.maxD >= 66);
+          return `<div title="${r.title} (${r.minXP} XP)" class="text-center p-1.5 rounded-lg border text-[10px] ${passed ? 'bg-sage-50 dark:bg-sage-900/30 border-sage-400 text-sage-800 dark:text-sage-200 font-bold' : 'bg-stone-50 dark:bg-stone-800/40 border-stone-200 dark:border-stone-800 text-stone-400'}"><div>${r.icon}</div><div class="truncate">${r.title.split(' ')[0]}</div></div>`;
+        }).join('');
+
+        const xpSrcs = [
+          ['Alışkanlıklar', st.habitsXP, '✅'],
+          ['Odak', st.focusXP, '⏱️'],
+          ['Vakit & Tefekkür', st.vakitXP, '☀️'],
+          ['Muhasebe', st.journalXP, '✍️'],
+          ['Bonuslar', st.bonusXP, '🔥']
+        ];
+        document.getElementById('an-xp-breakdown').innerHTML = xpSrcs.map(([lbl, val, ic]) => `
+          <div class="p-2.5 rounded-xl bg-stone-50 dark:bg-stone-800/60">
+            <div class="text-[10px] text-stone-500 dark:text-stone-400">${ic} ${lbl}</div>
+            <div class="text-sm font-extrabold mt-0.5">${val.toLocaleString('tr-TR')} XP</div>
+          </div>`).join('');
+
+        // Three-pillar balance
+        const cats = [
+          { name: 'Zihin & Kariyer', icon: '⚖️', color: 'bg-sage-600' },
+          { name: 'Sağlık & Beden', icon: '🏃', color: 'bg-emerald-500' },
+          { name: 'Ruh & Tefekkür', icon: '🕌', color: 'bg-amber-500' }
+        ];
+        const catScores = cats.map(c => {
+          const ids = state.habits.filter(h => h.category === c.name).map(h => h.id);
+          let got = 0, tot = st.maxD * Math.max(1, ids.length);
+          for (let d = 1; d <= st.maxD; d++) got += ids.filter(id => state.logs[d]?.completed?.includes(id)).length;
+          if (c.name === 'Ruh & Tefekkür') {
+            tot += st.maxD * 2;
+            for (let d = 1; d <= st.maxD; d++) {
+              if (state.reflections?.[d]?.morning?.done) got++;
+              if (state.reflections?.[d]?.evening?.done) got++;
+            }
+          }
+          const pct = tot ? Math.round((got / tot) * 100) : 0;
+          return { ...c, pct };
+        });
+        document.getElementById('an-three-pillars').innerHTML = catScores.map(c => `
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs font-semibold"><span>${c.icon} ${c.name}</span><span>%${c.pct}</span></div>
+            <div class="w-full h-2 bg-stone-100 dark:bg-stone-800 rounded-full overflow-hidden"><div class="h-full ${c.color} rounded-full" style="width:${c.pct}%"></div></div>
+          </div>`).join('');
+        const weakestCat = [...catScores].sort((a, b) => a.pct - b.pct)[0];
+        const strongestCat = [...catScores].sort((a, b) => b.pct - a.pct)[0];
+        document.getElementById('an-balance-note').innerHTML = `<strong>Denge Notu:</strong> <strong>${strongestCat.name}</strong> (%${strongestCat.pct}) alanında istikrarın güçlü. Önümüzdeki günlerde <strong>${weakestCat.name}</strong> (%${weakestCat.pct}) alanına biraz daha alan açabilirsin.`;
+
+        const kpiCards = [
+          ['Genel İstikrar', `%${st.overallAvg}`, `Son 7 gün: %${st.last7Avg}`, '📊'],
+          ['Toplam Odak', `${(st.focusStats.totalMins / 60).toFixed(1)} sa.`, `Bu hafta: ${(st.focusStats.weekMins / 60).toFixed(1)} sa.`, '⏱️'],
+          ['Mevcut Seri', `${st.currentStreak} gün`, `En uzun: ${st.bestStreak} gün`, '🔥'],
+          ['Yeniden İstikamet', `%${st.rec.rate}`, `${st.rec.slumps} aksaklığın ${st.rec.recoveredSlumps}'inde`, '🦅']
+        ];
+        document.getElementById('an-kpi-cards').innerHTML = kpiCards.map(([t, v, sub, ic]) => `
+          <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800 p-4 shadow-sm">
+            <div class="text-xs text-stone-500 dark:text-stone-400 flex items-center justify-between"><span>${t}</span><span>${ic}</span></div>
+            <div class="text-2xl font-extrabold mt-1">${v}</div>
+            <div class="text-[11px] text-stone-400 mt-0.5">${sub}</div>
+          </div>`).join('');
+
+        // Habit highlights & progress
+        const habitRates = state.habits.map(h => {
+          let c = 0; for (let d = 1; d <= st.maxD; d++) if (state.logs[d]?.completed?.includes(h.id)) c++;
+          return { ...h, count: c, pct: st.maxD ? Math.round((c / st.maxD) * 100) : 0 };
+        });
+        const bestH = [...habitRates].sort((a, b) => b.pct - a.pct)[0];
+        const weakH = [...habitRates].sort((a, b) => a.pct - b.pct)[0];
+        document.getElementById('an-habit-highlights').innerHTML = bestH ? `
+          <div class="p-3 rounded-xl bg-emerald-50/70 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800/60">
+            <div class="text-[10px] font-bold text-emerald-700 dark:text-emerald-400 uppercase">En Güçlü Alışkanlık</div>
+            <div class="text-sm font-bold mt-0.5">${bestH.emoji} ${escapeHtml(bestH.title)}</div>
+            <div class="text-xs text-emerald-800 dark:text-emerald-300">%${bestH.pct} (${bestH.count}/${st.maxD} gün)</div>
+          </div>
+          <div class="p-3 rounded-xl bg-amber-50/70 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800/60">
+            <div class="text-[10px] font-bold text-amber-700 dark:text-amber-400 uppercase">Destek Bekleyen</div>
+            <div class="text-sm font-bold mt-0.5">${weakH.emoji} ${escapeHtml(weakH.title)}</div>
+            <div class="text-xs text-amber-800 dark:text-amber-300">%${weakH.pct} (${weakH.count}/${st.maxD} gün)</div>
+          </div>` : '';
+        document.getElementById('an-habit-progress-list').innerHTML = habitRates.map(h => `
+          <div class="flex items-center gap-2.5 text-xs">
+            <span class="w-40 truncate font-medium">${h.emoji} ${escapeHtml(h.title)}</span>
+            <div class="flex-1 h-2 bg-stone-100 dark:bg-stone-800 rounded-full overflow-hidden"><div class="h-full bg-sage-600 rounded-full" style="width:${h.pct}%"></div></div>
+            <span class="w-10 text-right font-bold text-stone-600 dark:text-stone-300">%${h.pct}</span>
+          </div>`).join('');
+
+        const simInput = document.getElementById('sim-habits');
+        simInput.max = Math.max(7, state.habits.length);
+        if (Number(simInput.value) > Number(simInput.max)) simInput.value = simInput.max;
+        updateSimulator();
+
+        // 2) İSTİKRAR SUBTAB
+        document.getElementById('an-stability-score').textContent = `%${st.stabilityIndex}`;
+        document.getElementById('an-stability-bars').innerHTML = [
+          ['Son 7 Gün (%50 ağırlık)', st.last7Avg],
+          ['Son 14 Gün (%30 ağırlık)', st.last14Avg],
+          ['Genel Ortalama (%20 ağırlık)', st.overallAvg]
+        ].map(([l, v]) => `
+          <div>
+            <div class="flex justify-between mb-1"><span>${l}</span><strong>%${v}</strong></div>
+            <div class="w-full h-2 bg-stone-100 dark:bg-stone-800 rounded-full overflow-hidden"><div class="h-full bg-sage-600 rounded-full" style="width:${v}%"></div></div>
+          </div>`).join('');
+
+        const recCards = [
+          ['En Uzun Seri', `${st.bestStreak} gün`],
+          ['Mevcut Seri', `${st.currentStreak} gün`],
+          ['Aksak Gün', `${st.rec.aksakDays} gün`],
+          ['Başarılı Dönüş', `${st.rec.recoveredSlumps} / ${st.rec.slumps}`],
+          ['Geri Dönüş Oranı', `%${st.rec.rate}`],
+          ['Ort. Toparlanma', `${st.rec.avgRecDays} gün`]
+        ];
+        document.getElementById('an-recovery-grid').innerHTML = recCards.map(([l, v]) => `
+          <div class="p-3 rounded-xl bg-stone-50 dark:bg-stone-800/60 border border-stone-200/60 dark:border-stone-700/60">
+            <div class="text-[11px] text-stone-500 dark:text-stone-400">${l}</div>
+            <div class="text-lg font-extrabold mt-0.5">${v}</div>
+          </div>`).join('');
+
+        let lowDesTot = 0, lowDesOk = 0;
+        for (let d = 1; d <= st.maxD; d++) {
+          const ds = Number(state.desires?.[d] || 0);
+          if (ds > 0 && ds <= 2) { lowDesTot++; if (getDayCompletionRatio(d) >= 0.7) lowDesOk++; }
+        }
+        document.getElementById('an-desire-insight').innerHTML = lowDesTot > 0
+          ? `<strong>İsteksizliğe Rağmen Vazife:</strong> Çalışma isteğinin düşük olduğu <strong>${lowDesTot}</strong> günün <strong>${lowDesOk}</strong> tanesinde vazifelerinin en az %70’ini tamamladın.`
+          : `<strong>İsteksizliğe Rağmen Vazife:</strong> Bugün sekmesinden günlük çalışma isteğini işaretledikçe, isteksiz günlerde bile gösterdiğin irade burada ölçülecek.`;
+
+        const labels = [], values = [], cumAvg = [];
+        let runSum = 0;
+        for (let d = 1; d <= st.maxD; d++) {
+          const val = Math.round(getDayCompletionRatio(d) * 100);
+          runSum += val;
+          labels.push(`${d}.G`); values.push(val); cumAvg.push(Math.round(runSum / d));
+        }
         if (trendChartInstance) trendChartInstance.destroy();
         trendChartInstance = new Chart(document.getElementById('trendChart').getContext('2d'), {
           type: 'line',
-          data: { labels, datasets: [{ label: 'Tamamlanma (%)', data: values, borderColor: '#0F766E', backgroundColor: 'rgba(15, 118, 110, 0.14)', fill: true, tension: 0.32, pointRadius: 3 }] },
+          data: {
+            labels,
+            datasets: [
+              { label: 'Günlük Başarı (%)', data: values, borderColor: '#0F766E', backgroundColor: 'rgba(15, 118, 110, 0.14)', fill: true, tension: 0.3, pointRadius: 3 },
+              { label: 'Birikimli Ortalama (%)', data: cumAvg, borderColor: '#D97706', borderDash: [5, 5], tension: 0.3, pointRadius: 0 }
+            ]
+          },
+          options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 0, max: 100, grid: { color: gridColor }, ticks: { color: textColor, callback: v => '%' + v } }, x: { grid: { display: false }, ticks: { color: textColor } } } }
+        });
+
+        // 3) İLİM SUBTAB
+        const mLabels = [], mValues = [];
+        MERHALELER.forEach(m => {
+          if (m.start <= st.maxD) {
+            const end = Math.min(m.end, st.maxD);
+            let sum = 0, cnt = 0;
+            for (let d = m.start; d <= end; d++) { sum += getDayCompletionRatio(d) * 100; cnt++; }
+            mLabels.push(`${m.roman}. Merhale`);
+            mValues.push(cnt ? Math.round(sum / cnt) : 0);
+          }
+        });
+        if (merhaleChartInstance) merhaleChartInstance.destroy();
+        merhaleChartInstance = new Chart(document.getElementById('merhaleChart').getContext('2d'), {
+          type: 'bar',
+          data: { labels: mLabels, datasets: [{ label: 'Merhale Ortalaması (%)', data: mValues, backgroundColor: '#0F766E', borderRadius: 6 }] },
           options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 0, max: 100, grid: { color: gridColor }, ticks: { color: textColor, callback: v => '%' + v } }, x: { grid: { display: false }, ticks: { color: textColor } } }, plugins: { legend: { display: false } } }
         });
 
         const hLabels = state.habits.map(h => h.emoji + ' ' + h.title.slice(0, 14));
-        const hData = state.habits.map(h => { let c = 0; for (let d = 1; d <= TOTAL_DAYS; d++) if (state.logs[d]?.completed?.includes(h.id)) c++; return c; });
+        const hData = state.habits.map(h => { let c = 0; for (let d = 1; d <= st.maxD; d++) if (state.logs[d]?.completed?.includes(h.id)) c++; return c; });
         if (habitBarChartInstance) habitBarChartInstance.destroy();
         habitBarChartInstance = new Chart(document.getElementById('habitBarChart').getContext('2d'), {
           type: 'bar',
           data: { labels: hLabels, datasets: [{ label: 'Tamamlanan Gün', data: hData, backgroundColor: '#14B8A6', borderRadius: 6 }] },
-          options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, scales: { x: { beginAtZero: true, suggestedMax: 10, grid: { color: gridColor }, ticks: { color: textColor, stepSize: 1 } }, y: { grid: { display: false }, ticks: { color: textColor, font: { size: 11 } } } }, plugins: { legend: { display: false } } }
+          options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, scales: { x: { beginAtZero: true, suggestedMax: Math.max(5, st.maxD), grid: { color: gridColor }, ticks: { color: textColor, stepSize: 1 } }, y: { grid: { display: false }, ticks: { color: textColor, font: { size: 11 } } } }, plugins: { legend: { display: false } } }
         });
 
+        const asgSaved = Object.values(state.asgari || {}).filter(a => Array.isArray(a) && a.length >= 3).length;
+        document.getElementById('an-ilim-summary').innerHTML = [
+          ['Toplam Odak Oturumu', `${st.focusStats.totalSessions} oturum`],
+          ['Hâkimlik Odağı', `${(st.focusStats.hakimlikMins / 60).toFixed(1)} saat`],
+          ['Vakit & Tefekkür', `${getVakitDoneCount()} / 132`],
+          ['Asgari Vazife Kurtarma', `${asgSaved} gün`]
+        ].map(([l, v]) => `
+          <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800 p-4 shadow-sm">
+            <div class="text-xs text-stone-500 dark:text-stone-400">${l}</div>
+            <div class="text-xl font-extrabold mt-1">${v}</div>
+          </div>`).join('');
+
+        // 4) ROZETLER SUBTAB
+        const badges = buildBadges(state, st);
         let unlockedCount = 0;
-        document.getElementById('badges-grid').innerHTML = BADGES_DEF.map(b => {
-          const u = b.check(state); if (u) unlockedCount++;
-          return `<div class="rounded-2xl border p-4 flex items-start gap-3 ${u ? 'bg-amber-50/70 dark:bg-amber-900/20 border-amber-300 dark:border-amber-700' : 'bg-stone-50 dark:bg-stone-800/40 border-stone-200 dark:border-stone-800 opacity-60'}"><div class="text-2xl shrink-0">${b.icon}</div><div><div class="text-xs font-bold">${b.title}</div><div class="text-[11px] text-stone-500 dark:text-stone-400 mt-0.5">${b.desc}</div></div></div>`;
+        const catsOrder = ['İstikrar & Merhale', 'İlim & Derin Odak', 'Vakit & Muhasebe', 'Gizli & Sürpriz'];
+        document.getElementById('badges-categories-container').innerHTML = catsOrder.map(cat => {
+          const items = badges.filter(b => b.cat === cat);
+          const cards = items.map(b => {
+            const u = b.cur >= b.tgt;
+            if (u) unlockedCount++;
+            const isHiddenSecret = b.secret && !u;
+            const pct = Math.min(100, Math.round((b.cur / Math.max(1, b.tgt)) * 100));
+            const dateStr = state.unlockedBadges?.[b.id] ? ` · ${state.unlockedBadges[b.id]}` : '';
+            return `
+              <div class="rounded-2xl border p-3.5 flex flex-col justify-between gap-2.5 ${u ? 'bg-amber-50/70 dark:bg-amber-900/20 border-amber-300 dark:border-amber-700' : 'bg-stone-50 dark:bg-stone-800/40 border-stone-200 dark:border-stone-800 opacity-75'}">
+                <div class="flex items-start gap-2.5">
+                  <div class="text-2xl shrink-0">${isHiddenSecret ? '🔒' : b.icon}</div>
+                  <div class="min-w-0">
+                    <div class="text-xs font-bold">${isHiddenSecret ? 'Gizli Sürpriz Rozet' : b.title}${u ? ' ✓' : ''}</div>
+                    <div class="text-[11px] text-stone-500 dark:text-stone-400 mt-0.5">${isHiddenSecret ? 'İlgili irade davranışını gösterdiğinde kendiliğinden açılır.' : b.desc}</div>
+                  </div>
+                </div>
+                ${isHiddenSecret ? '' : `
+                <div class="space-y-1">
+                  <div class="flex justify-between text-[10px] font-semibold text-stone-500"><span>${b.cur} / ${b.tgt}</span><span>%${pct}${dateStr}</span></div>
+                  <div class="w-full h-1.5 bg-stone-200/80 dark:bg-stone-700 rounded-full overflow-hidden"><div class="h-full ${u ? 'bg-amber-500' : 'bg-sage-600'} rounded-full" style="width:${pct}%"></div></div>
+                </div>`}
+              </div>`;
+          }).join('');
+          return `<div class="space-y-2.5"><h4 class="text-xs font-extrabold uppercase tracking-wider text-stone-500 dark:text-stone-400">${cat}</h4><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">${cards}</div></div>`;
         }).join('');
-        document.getElementById('badges-summary').textContent = `${unlockedCount} / ${BADGES_DEF.length} Rozet`;
+        document.getElementById('badges-summary').textContent = `${unlockedCount} / ${badges.length} Rozet`;
       }
 
       function renderSettingsTab() {
@@ -1075,11 +1775,22 @@
         lucide.createIcons();
       }
       function completeTimerSession() {
+        if (isFutureDay(state.activeDay)) { stopTimer(); timerRemaining = timerTotalSeconds; updateTimerDisplay(); showToast('Gelecek günler için oturum kaydedilemez.', 'warn'); return; }
+        const mins = Math.round(timerTotalSeconds / 60);
         stopTimer(); timerRemaining = timerTotalSeconds; updateTimerDisplay();
         state.focusSessions = (state.focusSessions || 0) + 1;
-        const habitId = document.getElementById('timer-habit-select').value, log = getDayLog(state.activeDay);
+        if (!Array.isArray(state.focusLogs)) state.focusLogs = [];
+        const habitId = document.getElementById('timer-habit-select').value;
+        state.focusLogs.push({ day: state.activeDay, mins, habitId, hour: new Date().getHours(), ts: new Date().toISOString() });
+        const log = getDayLog(state.activeDay);
+        if (!state.dayHabitCounts) state.dayHabitCounts = {};
+        if (!state.dayHabitCounts[state.activeDay]) state.dayHabitCounts[state.activeDay] = state.habits.length;
         if (habitId && !log.completed.includes(habitId)) log.completed.push(habitId);
-        saveState(); renderTodayTab(); showToast('Odak oturumu tamamlandı! +25 XP', 'success');
+        saveState(false, { focusSessions: state.focusSessions, focusLogs: state.focusLogs, [`logs.${state.activeDay}`]: state.logs[state.activeDay], [`dayHabitCounts.${state.activeDay}`]: state.dayHabitCounts[state.activeDay] });
+        checkAndNotifyNewBadges();
+        renderTodayTab();
+        const pts = mins >= 90 ? 36 : mins >= 50 ? 20 : 10;
+        showToast(`${mins} dk odak oturumu tamamlandı! (+${pts} XP, günlük tavan 60 XP)`, 'success');
       }
 
       function openHabitModal(habitId = null) {
@@ -1104,6 +1815,35 @@
 
       document.addEventListener('click', (e) => {
         const navBtn = e.target.closest('.nav-btn'); if (navBtn) { switchTab(navBtn.dataset.tab); return; }
+        const asubBtn = e.target.closest('.asub-btn');
+        if (asubBtn) {
+          currentAnalyticsSubtab = asubBtn.dataset.asub;
+          document.querySelectorAll('.asub-panel').forEach(p => p.classList.add('hidden'));
+          document.getElementById(`asub-${currentAnalyticsSubtab}`)?.classList.remove('hidden');
+          document.querySelectorAll('.asub-btn').forEach(b => {
+            const act = b.dataset.asub === currentAnalyticsSubtab;
+            b.className = act ? 'asub-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-stone-900 text-stone-900 dark:text-white shadow-xs' : 'asub-btn px-3 py-1.5 rounded-lg text-xs font-medium text-stone-600 dark:text-stone-400';
+          });
+          return;
+        }
+        const desireBtn = e.target.closest('.desire-btn');
+        if (desireBtn) {
+          if (isFutureDay(state.activeDay)) { showToast('Gelecek günler için istek seçilemez.', 'warn'); return; }
+          if (!state.desires) state.desires = {};
+          state.desires[state.activeDay] = Number(desireBtn.dataset.desire);
+          saveState(false, { [`desires.${state.activeDay}`]: state.desires[state.activeDay] });
+          renderHeaderAndKPIs(); showToast('Çalışma isteğin kaydedildi.'); return;
+        }
+        const asgBtn = e.target.closest('[data-toggle-asgari]');
+        if (asgBtn) {
+          if (isFutureDay(state.activeDay)) { showToast('Gelecek günler henüz gelmedi.', 'warn'); return; }
+          if (!state.asgari) state.asgari = {};
+          if (!Array.isArray(state.asgari[state.activeDay])) state.asgari[state.activeDay] = [];
+          const id = asgBtn.dataset.toggleAsgari, arr = state.asgari[state.activeDay], i = arr.indexOf(id);
+          if (i >= 0) arr.splice(i, 1); else arr.push(id);
+          saveState(false, { [`asgari.${state.activeDay}`]: arr });
+          checkAndNotifyNewBadges(); renderHeaderAndKPIs(); return;
+        }
         const catBtn = e.target.closest('.cat-filter-btn');
         if (catBtn) {
           currentCategory = catBtn.dataset.cat;
@@ -1126,7 +1866,11 @@
               showToast(`${state.activeDay}. Günün tüm alışkanlıkları tamamlandı!`, 'success');
             }
           }
-          saveState(false, { [`logs.${state.activeDay}`]: state.logs[state.activeDay] }); renderTodayTab(); return;
+          if (!state.dayHabitCounts) state.dayHabitCounts = {};
+          if (!state.dayHabitCounts[state.activeDay]) state.dayHabitCounts[state.activeDay] = state.habits.length;
+          saveState(false, { [`logs.${state.activeDay}`]: state.logs[state.activeDay], [`dayHabitCounts.${state.activeDay}`]: state.dayHabitCounts[state.activeDay] });
+          checkAndNotifyNewBadges();
+          renderTodayTab(); return;
         }
         const moodBtn = e.target.closest('.mood-btn'); if (moodBtn) { getJournalEntry(state.activeDay).mood = Number(moodBtn.dataset.mood); saveState(false, { [`journals.${state.activeDay}`]: state.journals[state.activeDay] }); renderQuickJournal(); return; }
         const jumpBtn = e.target.closest('[data-jump-day]'); if (jumpBtn) { state.activeDay = Number(jumpBtn.dataset.jumpDay); saveState(); switchTab('today'); renderTodayTab(); return; }
@@ -1221,6 +1965,11 @@
       document.getElementById('btn-theme-toggle').addEventListener('click', () => { state.darkMode = !state.darkMode; saveState(); applyTheme(); if (currentTab === 'analytics') renderAnalyticsTab(); });
       document.getElementById('btn-mobile-menu').addEventListener('click', () => document.getElementById('mobile-nav').classList.toggle('hidden'));
       document.getElementById('btn-go-journal').addEventListener('click', () => switchTab('journal'));
+      document.getElementById('btn-toggle-asgari').addEventListener('click', () => document.getElementById('asgari-panel').classList.toggle('hidden'));
+      ['sim-habits', 'sim-vakit', 'sim-focus', 'sim-journal', 'sim-notes'].forEach(id => {
+        document.getElementById(id).addEventListener('input', updateSimulator);
+        document.getElementById(id).addEventListener('change', updateSimulator);
+      });
       document.getElementById('btn-go-vakit').addEventListener('click', () => switchTab('vakit'));
       document.getElementById('btn-quick-add-habit').addEventListener('click', () => openHabitModal());
       document.getElementById('btn-settings-add-habit').addEventListener('click', () => openHabitModal());
