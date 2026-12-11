@@ -852,6 +852,32 @@
     </div>
   </div>
 
+
+  <!-- DAY SUBGOALS OVERRIDE MODAL (BUGÜNE ÖZEL ALT HEDEFLER) -->
+  <div id="day-subgoals-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200 dark:border-stone-800 max-w-md w-full max-h-[88vh] overflow-y-auto p-5 sm:p-6 shadow-xl space-y-4">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <h3 id="day-sg-modal-title" class="text-base font-bold">Bugüne Özel Alt Hedefler</h3>
+          <p id="day-sg-modal-subtitle" class="text-[11px] text-stone-500 dark:text-stone-400 mt-0.5">Yalnızca seçili günü etkiler; genel şablonun korunur.</p>
+        </div>
+        <button id="btn-close-day-sg-modal" class="p-1.5 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-800"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div id="day-sg-modal-list" class="space-y-1.5"></div>
+      <div class="flex items-center gap-2">
+        <input id="day-sg-new-input" type="text" placeholder="Bu güne özel alt hedef ekle..." class="flex-1 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-sage-500/40" />
+        <button type="button" id="btn-add-day-sg" class="px-3 py-1.5 rounded-xl bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 text-xs font-semibold hover:opacity-90 shrink-0">+ Ekle</button>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-stone-200/80 dark:border-stone-800">
+        <button type="button" id="btn-reset-day-sg-default" class="px-3 py-2 rounded-xl border border-stone-200 dark:border-stone-700 text-xs font-semibold text-stone-600 dark:text-stone-300 hover:bg-stone-50 dark:hover:bg-stone-800">Genel Şablona Dön</button>
+        <div class="flex items-center gap-2">
+          <button type="button" id="btn-cancel-day-sg" class="px-3 py-2 rounded-xl border border-stone-200 dark:border-stone-700 text-xs font-semibold">İptal</button>
+          <button type="button" id="btn-save-day-sg" class="px-4 py-2 rounded-xl bg-sage-700 hover:bg-sage-800 text-white text-xs font-semibold">Bugünü Kaydet</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- GUIDE MODAL (💡) -->
   <div id="guide-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200 dark:border-stone-800 max-w-xl w-full p-6 shadow-2xl space-y-4 max-h-[85vh] overflow-y-auto">
@@ -1257,7 +1283,20 @@
         else auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(err => showToast('Giriş başarısız: ' + (err.message || ''), 'warn'));
       });
 
-      function getDayLog(day) { if (!state.logs[day]) state.logs[day] = { completed: [], notes: {}, subgoals: {} }; if (!Array.isArray(state.logs[day].completed)) state.logs[day].completed = []; if (!state.logs[day].notes) state.logs[day].notes = {}; if (!state.logs[day].subgoals) state.logs[day].subgoals = {}; return state.logs[day]; }
+      function getDayLog(day) {
+        if (!state.logs[day]) state.logs[day] = { completed: [], notes: {}, subgoals: {}, subgoalOverrides: {} };
+        if (!Array.isArray(state.logs[day].completed)) state.logs[day].completed = [];
+        if (!state.logs[day].notes) state.logs[day].notes = {};
+        if (!state.logs[day].subgoals) state.logs[day].subgoals = {};
+        if (!state.logs[day].subgoalOverrides) state.logs[day].subgoalOverrides = {};
+        return state.logs[day];
+      }
+      function getDaySubgoals(day, habit, s = state) {
+        if (!habit) return [];
+        const ov = s.logs?.[day]?.subgoalOverrides?.[habit.id];
+        if (Array.isArray(ov)) return ov;
+        return Array.isArray(habit.subgoals) ? habit.subgoals : [];
+      }
       function getJournalEntry(day) { if (!state.journals[day]) state.journals[day] = { quick: '', gratitude: '', study: '', tomorrow: '', mood: 0, updatedAt: '' }; return state.journals[day]; }
       function getReflectionEntry(day) {
         if (!state.reflections) state.reflections = {};
@@ -1403,9 +1442,10 @@
           if (getDayCompletionRatio(d, s) >= 1) perfectBonusXP += 15;
           const sgMap = s.logs?.[d]?.subgoals || {};
           s.habits.forEach(h => {
-            if (Array.isArray(h.subgoals) && h.subgoals.length >= 2) {
+            const activeSgs = getDaySubgoals(d, h, s);
+            if (activeSgs.length >= 2) {
               const checked = sgMap[h.id] || [];
-              if (h.subgoals.every(sg => checked.includes(sg.id))) perfectBonusXP += 10;
+              if (activeSgs.every(sg => checked.includes(sg.id))) perfectBonusXP += 10;
             }
           });
         }
@@ -1668,7 +1708,8 @@
         container.innerHTML = filtered.map(h => {
           const isDone = log.completed.includes(h.id), streak = getHabitStreak(h.id), noteVal = (log.notes && log.notes[h.id]) || '';
           const todayFocusMins = dayFocusLogs.filter(fl => fl.habitId === h.id).reduce((sum, fl) => sum + Number(fl.mins || 0), 0);
-          const subgoals = Array.isArray(h.subgoals) ? h.subgoals : [];
+          const isDayOverride = Array.isArray(log.subgoalOverrides?.[h.id]);
+          const subgoals = getDaySubgoals(state.activeDay, h);
           const hasSubgoals = subgoals.length > 0;
           const checkedSubs = (log.subgoals && Array.isArray(log.subgoals[h.id])) ? log.subgoals[h.id] : [];
           const doneSubCount = hasSubgoals ? subgoals.filter(sg => checkedSubs.includes(sg.id)).length : 0;
@@ -1677,8 +1718,11 @@
           const subgoalsHtml = hasSubgoals ? `
               <div class="pt-2 border-t border-stone-100 dark:border-stone-800/80 space-y-2">
                 <div class="flex items-center justify-between gap-2 text-[11px]">
-                  <span class="font-semibold text-stone-600 dark:text-stone-300">Alt Hedefler · <span class="${doneSubCount === subgoals.length ? 'text-emerald-600 dark:text-emerald-400' : 'text-sage-700 dark:text-sage-400'}">${doneSubCount}/${subgoals.length} (%${subPct})</span></span>
-                  <button type="button" data-edit-habit="${h.id}" class="text-[11px] font-medium text-stone-400 hover:text-sage-700 dark:hover:text-sage-300 transition-colors">Düzenle</button>
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="font-semibold text-stone-600 dark:text-stone-300">Alt Hedefler · <span class="${doneSubCount === subgoals.length ? 'text-emerald-600 dark:text-emerald-400' : 'text-sage-700 dark:text-sage-400'}">${doneSubCount}/${subgoals.length} (%${subPct})</span></span>
+                    ${isDayOverride ? `<span class="px-1.5 py-0.5 rounded-md text-[10px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">Bugüne özel</span>` : ''}
+                  </div>
+                  <button type="button" data-edit-day-subgoals="${h.id}" class="text-[11px] font-medium text-stone-400 hover:text-sage-700 dark:hover:text-sage-300 transition-colors" title="Sadece bugün için alt hedefleri düzenle">Bugünü Düzenle</button>
                 </div>
                 <div class="w-full h-1.5 rounded-full bg-stone-100 dark:bg-stone-800 overflow-hidden">
                   <div class="h-full rounded-full transition-all duration-300 ${doneSubCount === subgoals.length ? 'bg-emerald-500' : 'bg-sage-600'}" style="width: ${subPct}%"></div>
@@ -2449,7 +2493,8 @@
           if (!Array.isArray(log.subgoals[habitId])) log.subgoals[habitId] = [];
           const arr = log.subgoals[habitId], pos = arr.indexOf(sgId);
           if (pos >= 0) arr.splice(pos, 1); else arr.push(sgId);
-          const allDone = Array.isArray(h.subgoals) && h.subgoals.length > 0 && h.subgoals.every(sg => arr.includes(sg.id));
+          const activeSgs = getDaySubgoals(state.activeDay, h);
+          const allDone = activeSgs.length > 0 && activeSgs.every(sg => arr.includes(sg.id));
           const cIdx = log.completed.indexOf(habitId);
           if (allDone && cIdx < 0) {
             log.completed.push(habitId);
@@ -2470,12 +2515,13 @@
         if (toggleBtn) {
           if (isFutureDay(state.activeDay)) { showToast('Gelecek günler henüz gelmedi; günü geldiğinde işaretleyebilirsin.', 'warn'); return; }
           const id = toggleBtn.dataset.toggleHabit, h = state.habits.find(x => x.id === id), log = getDayLog(state.activeDay), idx = log.completed.indexOf(id);
+          const activeSgs = getDaySubgoals(state.activeDay, h);
           if (idx >= 0) {
             log.completed.splice(idx, 1);
-            if (h && Array.isArray(h.subgoals) && h.subgoals.length) log.subgoals[id] = [];
+            if (activeSgs.length) log.subgoals[id] = [];
           } else {
             log.completed.push(id);
-            if (h && Array.isArray(h.subgoals) && h.subgoals.length) log.subgoals[id] = h.subgoals.map(sg => sg.id);
+            if (activeSgs.length) log.subgoals[id] = activeSgs.map(sg => sg.id);
             showToast('Harika! +10 XP kazandın', 'success');
             if (getDayCompletionRatio(state.activeDay) >= 1 && typeof confetti === 'function') {
               confetti({ particleCount: 70, spread: 65, origin: { y: 0.7 } });
@@ -2502,6 +2548,7 @@
           }
           return;
         }
+        const editDaySg = e.target.closest('[data-edit-day-subgoals]'); if (editDaySg) { openDaySubgoalsModal(editDaySg.dataset.editDaySubgoals); return; }
         const editBtn = e.target.closest('[data-edit-habit]'); if (editBtn) { openHabitModal(editBtn.dataset.editHabit); return; }
         const delBtn = e.target.closest('[data-delete-habit]');
         if (delBtn) {
@@ -3267,6 +3314,95 @@
           saveState(false, { examTracker: state.examTracker });
           renderExamsTab(); return;
         }
+      });
+
+
+      // ==================== BUGÜNE ÖZEL ALT HEDEFLER MODALI ====================
+      let daySgHabitId = null, daySgTempList = [];
+      function renderDaySgModalList() {
+        const list = document.getElementById('day-sg-modal-list');
+        if (!list) return;
+        if (!daySgTempList.length) {
+          list.innerHTML = `<p class="text-[11px] text-stone-400 italic py-1">Bu gün için alt hedef kalmadı. Kaydedersen bu günde alt hedef görünmez; istersen 'Genel Şablona Dön' diyebilirsin.</p>`;
+          return;
+        }
+        list.innerHTML = daySgTempList.map((sg, idx) => `
+          <div class="flex items-center gap-1.5">
+            <input type="text" data-daysg-title="${idx}" value="${escapeHtml(sg.title)}" class="flex-1 rounded-lg bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-sage-500/40" />
+            <button type="button" data-daysg-move="${idx}" data-dir="-1" ${idx === 0 ? 'disabled' : ''} class="p-1.5 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-500 disabled:opacity-30" title="Yukarı">↑</button>
+            <button type="button" data-daysg-move="${idx}" data-dir="1" ${idx === daySgTempList.length - 1 ? 'disabled' : ''} class="p-1.5 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-500 disabled:opacity-30" title="Aşağı">↓</button>
+            <button type="button" data-daysg-del="${idx}" class="p-1.5 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/30 text-red-500 text-xs font-bold" title="Sil">×</button>
+          </div>`).join('');
+      }
+      function openDaySubgoalsModal(habitId) {
+        if (isFutureDay(state.activeDay)) { showToast('Gelecek günler henüz gelmedi.', 'warn'); return; }
+        const h = state.habits.find(x => x.id === habitId); if (!h) return;
+        daySgHabitId = habitId;
+        daySgTempList = getDaySubgoals(state.activeDay, h).map(sg => ({ ...sg }));
+        document.getElementById('day-sg-modal-title').textContent = `${state.activeDay}. Güne Özel Alt Hedefler`;
+        document.getElementById('day-sg-modal-subtitle').textContent = `${h.emoji} ${h.title} · Yalnızca ${state.activeDay}. günü etkiler; Alışkanlıklar'daki genel şablonun değişmez.`;
+        document.getElementById('day-sg-new-input').value = '';
+        renderDaySgModalList();
+        document.getElementById('day-subgoals-modal').classList.remove('hidden');
+        lucide.createIcons();
+      }
+      function syncDayCompletionForSubgoals(day, habitId) {
+        const h = state.habits.find(x => x.id === habitId); if (!h) return;
+        const log = getDayLog(day);
+        const activeSgs = getDaySubgoals(day, h);
+        const checked = Array.isArray(log.subgoals[habitId]) ? log.subgoals[habitId] : [];
+        const cIdx = log.completed.indexOf(habitId);
+        if (activeSgs.length > 0) {
+          const allDone = activeSgs.every(sg => checked.includes(sg.id));
+          if (allDone && cIdx < 0) log.completed.push(habitId);
+          else if (!allDone && cIdx >= 0) log.completed.splice(cIdx, 1);
+        }
+      }
+      document.getElementById('btn-close-day-sg-modal').addEventListener('click', () => document.getElementById('day-subgoals-modal').classList.add('hidden'));
+      document.getElementById('btn-cancel-day-sg').addEventListener('click', () => document.getElementById('day-subgoals-modal').classList.add('hidden'));
+      document.getElementById('btn-add-day-sg').addEventListener('click', () => {
+        const inp = document.getElementById('day-sg-new-input');
+        const title = inp.value.trim(); if (!title) return;
+        daySgTempList.push({ id: 'sg_d_' + Date.now() + '_' + Math.floor(Math.random() * 1000), title });
+        inp.value = ''; renderDaySgModalList();
+      });
+      document.getElementById('day-sg-new-input').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); document.getElementById('btn-add-day-sg').click(); }
+      });
+      document.getElementById('day-sg-modal-list').addEventListener('input', (e) => {
+        const idx = e.target.dataset.daysgTitle;
+        if (idx !== undefined && daySgTempList[Number(idx)]) daySgTempList[Number(idx)].title = e.target.value;
+      });
+      document.getElementById('day-sg-modal-list').addEventListener('click', (e) => {
+        const delBtn = e.target.closest('[data-daysg-del]');
+        if (delBtn) { daySgTempList.splice(Number(delBtn.dataset.daysgDel), 1); renderDaySgModalList(); return; }
+        const mvBtn = e.target.closest('[data-daysg-move]');
+        if (mvBtn) {
+          const i = Number(mvBtn.dataset.daysgMove), j = i + Number(mvBtn.dataset.dir);
+          if (i >= 0 && j >= 0 && j < daySgTempList.length) {
+            const [it] = daySgTempList.splice(i, 1); daySgTempList.splice(j, 0, it); renderDaySgModalList();
+          }
+        }
+      });
+      document.getElementById('btn-save-day-sg').addEventListener('click', () => {
+        if (!daySgHabitId) return;
+        const log = getDayLog(state.activeDay);
+        log.subgoalOverrides[daySgHabitId] = daySgTempList.map(sg => ({ id: sg.id, title: (sg.title || '').trim() })).filter(sg => sg.title.length > 0);
+        syncDayCompletionForSubgoals(state.activeDay, daySgHabitId);
+        saveState(false, { [`logs.${state.activeDay}`]: state.logs[state.activeDay] });
+        document.getElementById('day-subgoals-modal').classList.add('hidden');
+        renderTodayTab();
+        showToast(`${state.activeDay}. güne özel alt hedefler kaydedildi.`, 'success');
+      });
+      document.getElementById('btn-reset-day-sg-default').addEventListener('click', () => {
+        if (!daySgHabitId) return;
+        const log = getDayLog(state.activeDay);
+        delete log.subgoalOverrides[daySgHabitId];
+        syncDayCompletionForSubgoals(state.activeDay, daySgHabitId);
+        saveState(false, { [`logs.${state.activeDay}`]: state.logs[state.activeDay] });
+        document.getElementById('day-subgoals-modal').classList.add('hidden');
+        renderTodayTab();
+        showToast(`${state.activeDay}. gün genel şablona döndürüldü.`);
       });
 
       applyTheme(); switchTab('today'); renderTodayTab(); updateTimerDisplay(); initFirebase();
