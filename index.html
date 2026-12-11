@@ -63,6 +63,7 @@
         <button data-tab="map" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">66 Gün Haritası</button>
         <button data-tab="analytics" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">Analiz &amp; Gelişim</button>
         <button data-tab="tree" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">🌳 Ağacım</button>
+        <button data-tab="exams" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">⚖️ Denemeler</button>
         <button data-tab="settings" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">Alışkanlıklar</button>
       </nav>
 
@@ -170,8 +171,9 @@
               <button data-mins="25" class="timer-preset px-2.5 py-1 rounded-lg text-xs font-medium bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 transition-colors">25 dk</button>
               <button data-mins="50" class="timer-preset px-2.5 py-1 rounded-lg text-xs font-medium bg-sage-100 text-sage-800 dark:bg-sage-800/50 dark:text-sage-100 transition-colors">50 dk</button>
               <button data-mins="90" class="timer-preset px-2.5 py-1 rounded-lg text-xs font-medium bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 transition-colors">90 dk</button>
+              <button data-mins="120" class="timer-preset px-2.5 py-1 rounded-lg text-xs font-medium bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 transition-colors">120 dk</button>
               <div class="inline-flex items-center gap-1 bg-stone-100 dark:bg-stone-800 rounded-lg px-2 py-0.5 border border-stone-200/70 dark:border-stone-700">
-                <input id="timer-custom-mins" type="number" min="1" max="240" placeholder="Özel" class="w-11 text-xs bg-transparent text-center focus:outline-none tabular-nums" title="Özel dakika gir" />
+                <input id="timer-custom-mins" type="number" min="1" placeholder="Özel" class="w-12 text-xs bg-transparent text-center focus:outline-none tabular-nums" title="Sınırsız dakika gir (örn. 240, 300)" />
                 <button id="btn-timer-set-custom" class="text-[11px] font-semibold text-sage-700 dark:text-sage-400 hover:underline">dk</button>
               </div>
             </div>
@@ -608,6 +610,181 @@
         </div>
       </div>
     </section>
+
+    <!-- TAB 7: ADLİ YARGI DENEME TAKİBİ (BAĞIMSIZ) -->
+    <section id="tab-exams" class="tab-panel hidden space-y-6">
+      <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800 p-5 sm:p-6 shadow-sm flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h2 class="text-xl font-bold tracking-tight">⚖️ Adli Yargı · Haftalık Deneme Takibi</h2>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sky-100 text-sky-800 dark:bg-sky-900/40 dark:text-sky-300">XP'den Bağımsız</span>
+          </div>
+          <p class="text-xs sm:text-sm text-stone-500 dark:text-stone-400 mt-1">100 Soru (30 GY-GK · 35 Ortak Alan · 35 Adli Özel Alan) · 130 dk · 4 Yanlış 1 Doğruyu Götürür</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="flex bg-stone-100 dark:bg-stone-800 p-1 rounded-xl gap-1">
+            <button data-exsub="overview" class="exsub-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-stone-900 text-stone-900 dark:text-white shadow-xs">Özet &amp; Denemeler</button>
+            <button data-exsub="analytics" class="exsub-btn px-3 py-1.5 rounded-lg text-xs font-medium text-stone-600 dark:text-stone-400">Analiz &amp; Isı Haritası</button>
+            <button data-exsub="mistakes" class="exsub-btn px-3 py-1.5 rounded-lg text-xs font-medium text-stone-600 dark:text-stone-400">Yanlış &amp; Eksikler</button>
+            <button data-exsub="config" class="exsub-btn px-3 py-1.5 rounded-lg text-xs font-medium text-stone-600 dark:text-stone-400">Sınav Ayarı</button>
+          </div>
+          <button id="btn-open-new-exam" class="px-3.5 py-2 rounded-xl bg-sage-700 hover:bg-sage-800 text-white text-xs font-semibold flex items-center gap-1.5 transition-colors shadow-sm"><i data-lucide="plus" class="w-4 h-4"></i><span>Yeni Deneme</span></button>
+        </div>
+      </div>
+
+      <!-- SUBTAB 1: ÖZET & DENEMELER -->
+      <div id="exsub-overview" class="exsub-panel space-y-6">
+        <div id="exam-kpis" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800 p-5 shadow-sm space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm font-bold flex items-center gap-2"><span>📅</span><span>Haftalık Otomatik Değerlendirme</span></h3>
+              <span id="exam-weekly-badge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300">Bu Hafta</span>
+            </div>
+            <div id="exam-weekly-summary" class="text-xs text-stone-600 dark:text-stone-300 space-y-2"></div>
+          </div>
+
+          <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800 p-5 shadow-sm space-y-3">
+            <h3 class="text-sm font-bold">🎯 Sınav Hedeflerin</h3>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-semibold text-stone-500 mb-1">Hedef Net (100)</label>
+                <input id="exam-goal-net" type="number" min="1" max="100" step="0.5" class="w-full rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-3 py-1.5 text-sm font-bold tabular-nums" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-stone-500 mb-1">Haftalık Deneme</label>
+                <input id="exam-goal-weekly" type="number" min="1" max="14" class="w-full rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-3 py-1.5 text-sm font-bold tabular-nums" />
+              </div>
+            </div>
+            <button id="btn-save-exam-goals" class="w-full py-2 rounded-xl bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 text-xs font-semibold hover:opacity-90">Hedefleri Kaydet</button>
+            <p class="text-[11px] text-stone-400 leading-relaxed">Tahminî Deneme Puanı: GY-GK %20 + Alan Bilgisi %80 ağırlığıyla hesaplanır; ÖSYM standart sapma puanı değildir.</p>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800 p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-bold">Deneme Geçmişi</h3>
+              <p class="text-xs text-stone-500 dark:text-stone-400">Kronolojik sıralı denemelerin; detaylarını açabilir, düzenleyebilir veya silebilirsin.</p>
+            </div>
+          </div>
+          <div id="exam-list" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- SUBTAB 2: ANALİZ & ISI HARİTASI -->
+      <div id="exsub-analytics" class="exsub-panel hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800 p-5 shadow-sm space-y-3">
+            <h3 class="text-sm font-bold">Toplam Net &amp; Tahminî Puan Gelişimi</h3>
+            <div class="h-64"><canvas id="exam-trend-chart"></canvas></div>
+          </div>
+          <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800 p-5 shadow-sm space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm font-bold">Ders Bazlı Net Gelişimi</h3>
+              <select id="exam-subject-chart-select" class="text-xs rounded-lg bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-2.5 py-1 max-w-[210px]"></select>
+            </div>
+            <div class="h-64"><canvas id="exam-subject-chart"></canvas></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800 p-5 shadow-sm space-y-3">
+            <h3 class="text-sm font-bold">Alan &amp; Doğru/Yanlış/Boş Dağılımı</h3>
+            <div id="exam-group-breakdown" class="space-y-3 text-xs"></div>
+          </div>
+          <div id="exam-subject-highlights" class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+        </div>
+
+        <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800 p-5 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold">Ders × Deneme Performans Isı Haritası</h3>
+              <p class="text-[11px] text-stone-500 dark:text-stone-400">Hücrelerde her dersin neti ve doğru başarı yüzdesi gösterilir.</p>
+            </div>
+            <div class="flex items-center gap-2 text-[10px]">
+              <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-semibold">≥%85</span>
+              <span class="px-2 py-0.5 rounded bg-sage-500/20 text-sage-700 dark:text-sage-300 font-semibold">%70–84</span>
+              <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-700 dark:text-amber-300 font-semibold">%50–69</span>
+              <span class="px-2 py-0.5 rounded bg-red-500/20 text-red-700 dark:text-red-300 font-semibold">&lt;%50</span>
+            </div>
+          </div>
+          <div id="exam-heatmap-container" class="overflow-x-auto"></div>
+        </div>
+      </div>
+
+      <!-- SUBTAB 3: YANLIŞ & EKSİK KONULAR -->
+      <div id="exsub-mistakes" class="exsub-panel hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800 p-5 shadow-sm space-y-3">
+            <h3 class="text-sm font-bold">➕ Yanlış / Eksik Konu Kaydet</h3>
+            <form id="exam-mistake-form" class="space-y-2.5">
+              <div>
+                <label class="block text-[11px] font-semibold mb-1">Deneme (Opsiyonel)</label>
+                <select id="mistake-exam-select" class="w-full rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-3 py-1.5 text-xs"></select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold mb-1">Ders</label>
+                <select id="mistake-subject-select" required class="w-full rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-3 py-1.5 text-xs"></select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold mb-1">Konu / Madde</label>
+                <input id="mistake-topic-input" type="text" required placeholder="Örn: Sebepsiz Zenginleşme zamanaşımı" class="w-full rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-sage-500/40" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold mb-1">Hata Sebebi</label>
+                <select id="mistake-reason-select" class="w-full rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-3 py-1.5 text-xs">
+                  <option value="Bilgi eksikliği">Bilgi eksikliği</option>
+                  <option value="Konuyu unutma">Konuyu unutma</option>
+                  <option value="Kavramları karıştırma">Kavramları karıştırma</option>
+                  <option value="Kanun hükmünü yanlış hatırlama">Kanun hükmünü yanlış hatırlama</option>
+                  <option value="Dikkatsizlik">Dikkatsizlik</option>
+                  <option value="Soruyu yanlış okuma">Soruyu yanlış okuma</option>
+                  <option value="Süre yetersizliği">Süre yetersizliği</option>
+                  <option value="İki seçenek arasında kalma">İki seçenek arasında kalma</option>
+                </select>
+              </div>
+              <button type="submit" class="w-full py-2 rounded-xl bg-sage-700 hover:bg-sage-800 text-white text-xs font-semibold transition-colors">Eksik Konuyu Ekle</button>
+            </form>
+            <div class="pt-3 border-t border-stone-200/70 dark:border-stone-800 space-y-2">
+              <h4 class="text-xs font-bold">Tekrar Eden Hata Sebepleri</h4>
+              <div id="exam-mistake-patterns" class="space-y-1.5 text-xs"></div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-2 bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800 p-5 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sm font-bold">Eksik Konu Havuzu</h3>
+              <div class="flex items-center gap-1.5">
+                <button data-mfilter="open" class="mfilter-btn px-2.5 py-1 rounded-full text-[11px] font-semibold bg-stone-900 text-white dark:bg-stone-100 dark:text-stone-900">Açık</button>
+                <button data-mfilter="resolved" class="mfilter-btn px-2.5 py-1 rounded-full text-[11px] font-medium bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300">Giderildi</button>
+                <button data-mfilter="all" class="mfilter-btn px-2.5 py-1 rounded-full text-[11px] font-medium bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300">Tümü</button>
+              </div>
+            </div>
+            <div id="exam-mistakes-list" class="space-y-2 max-h-[520px] overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBTAB 4: SINAV YAPILANDIRMASI -->
+      <div id="exsub-config" class="exsub-panel hidden">
+        <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800 p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-bold">Adli Yargı Soru Dağılımı Yapılandırması</h3>
+              <p class="text-xs text-stone-500 dark:text-stone-400">İleride ÖSYM soru sayıları değişirse buradan güncelleyebilirsin. Geçmiş denemeler kendi soru dağılımını korur.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="btn-reset-exam-config" class="px-3 py-1.5 rounded-xl border border-stone-200 dark:border-stone-700 text-xs font-semibold hover:bg-stone-50 dark:hover:bg-stone-800">Varsayılana Dön</button>
+              <button id="btn-save-exam-config" class="px-3.5 py-1.5 rounded-xl bg-sage-700 hover:bg-sage-800 text-white text-xs font-semibold">Yapılandırmayı Kaydet</button>
+            </div>
+          </div>
+          <div id="exam-config-editor" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <footer class="border-t border-stone-200/80 dark:border-stone-800 py-4 px-4 sm:px-6 text-center text-xs text-stone-500 dark:text-stone-400">
@@ -618,7 +795,64 @@
   </footer>
 
   <!-- Modals -->
-    <!-- GUIDE MODAL (💡) -->
+  
+  <!-- EXAM MODAL (DENEME EKLE / DÜZENLE) -->
+  <div id="exam-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200 dark:border-stone-800 max-w-3xl w-full max-h-[92vh] overflow-y-auto p-5 sm:p-6 shadow-xl space-y-4">
+      <div class="flex items-center justify-between sticky top-0 bg-white dark:bg-stone-900 pb-2 border-b border-stone-100 dark:border-stone-800 z-10">
+        <div>
+          <h3 id="exam-modal-title" class="text-base font-bold">Yeni Adli Yargı Denemesi</h3>
+          <p class="text-[11px] text-stone-500">Doğru ve Yanlış gir; Boş ve Net otomatik hesaplanır.</p>
+        </div>
+        <button id="btn-close-exam-modal" class="p-1.5 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-800"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form id="exam-form" class="space-y-4">
+        <input type="hidden" id="exam-id-input" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="sm:col-span-2">
+            <label class="block text-[11px] font-semibold mb-1">Deneme Adı</label>
+            <input id="exam-name-input" type="text" required placeholder="Örn: Adli Yargı TG Deneme 1" class="w-full rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-sage-500/40" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold mb-1">Yayınevi</label>
+            <input id="exam-pub-input" type="text" placeholder="Örn: Hakimlik Akademi" class="w-full rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-sage-500/40" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold mb-1">Deneme No</label>
+            <input id="exam-no-input" type="number" min="1" placeholder="1" class="w-full rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-3 py-1.5 text-xs tabular-nums" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold mb-1">Tarih</label>
+            <input id="exam-date-input" type="date" required class="w-full rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-3 py-1.5 text-xs" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold mb-1">1. Oturum Süre (dk / 80)</label>
+            <input id="exam-s1-input" type="number" min="0" max="180" placeholder="75" class="w-full rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-3 py-1.5 text-xs tabular-nums" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold mb-1">2. Oturum Süre (dk / 50)</label>
+            <input id="exam-s2-input" type="number" min="0" max="180" placeholder="45" class="w-full rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-3 py-1.5 text-xs tabular-nums" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold mb-1">Kısa Not</label>
+            <input id="exam-note-input" type="text" placeholder="Genel izlenim..." class="w-full rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-3 py-1.5 text-xs" />
+          </div>
+        </div>
+
+        <div id="exam-modal-subjects" class="space-y-4"></div>
+
+        <div class="sticky bottom-0 bg-stone-50 dark:bg-stone-800/95 border border-stone-200 dark:border-stone-700 rounded-xl p-3 flex flex-wrap items-center justify-between gap-3">
+          <div id="exam-modal-live-summary" class="text-xs font-semibold">Toplam: 0D · 0Y · 100B · Net: 0.00 · Tahminî Puan: 0.00</div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="btn-cancel-exam-modal" class="px-3.5 py-2 rounded-xl border border-stone-300 dark:border-stone-600 text-xs font-semibold">İptal</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-sage-700 hover:bg-sage-800 text-white text-xs font-semibold">Denemeyi Kaydet</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- GUIDE MODAL (💡) -->
   <div id="guide-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200 dark:border-stone-800 max-w-xl w-full p-6 shadow-2xl space-y-4 max-h-[85vh] overflow-y-auto">
       <div class="flex items-center justify-between">
@@ -652,7 +886,7 @@
   </div>
 
   <div id="habit-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200 dark:border-stone-800 max-w-md w-full p-5 sm:p-6 shadow-xl space-y-4">
+    <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200 dark:border-stone-800 max-w-lg w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 shadow-xl space-y-4">
       <div class="flex items-center justify-between">
         <h3 id="habit-modal-title" class="text-base font-bold">Yeni Alışkanlık Ekle</h3>
         <button id="btn-close-habit-modal" class="p-1.5 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-800"><i data-lucide="x" class="w-4 h-4"></i></button>
@@ -684,6 +918,22 @@
         <div>
           <label class="block text-xs font-semibold mb-1">Kısa Motivasyon / Hatırlatma</label>
           <input id="habit-desc-input" type="text" placeholder="Neden bu alışkanlığı ediniyorsun?" class="w-full rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500/40" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Odak Oto-Tik Eşiği (dk)</label>
+          <input id="habit-autotick-input" type="number" min="0" placeholder="15" class="w-full rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500/40 tabular-nums" />
+          <p class="text-[11px] text-stone-400 dark:text-stone-500 mt-1">0 = Odak süresinden bağımsız (otomatik tik atmaz). Örn. 15, 60, 240 dk.</p>
+        </div>
+        <div class="pt-2 border-t border-stone-200/80 dark:border-stone-800 space-y-2">
+          <div class="flex items-center justify-between">
+            <label class="block text-xs font-semibold">Alt Hedefler (İsteğe Bağlı)</label>
+            <span class="text-[11px] text-stone-400">Tümü bitince ana tik dolar</span>
+          </div>
+          <div id="modal-subgoals-list" class="space-y-1.5"></div>
+          <div class="flex items-center gap-2">
+            <input id="modal-new-subgoal-input" type="text" placeholder="Yeni alt hedef ekle (örn: Çıkmış soru)" class="flex-1 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-sage-500/40" />
+            <button type="button" id="btn-add-modal-subgoal" class="px-3 py-1.5 rounded-xl bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 text-xs font-semibold hover:opacity-90 shrink-0">+ Ekle</button>
+          </div>
         </div>
         <div class="flex justify-end gap-2 pt-2">
           <button type="button" id="btn-cancel-habit-modal" class="px-4 py-2 rounded-xl border border-stone-200 dark:border-stone-700 text-xs font-semibold">İptal</button>
@@ -760,7 +1010,7 @@
       const DEFAULT_HABITS = [
         { id: 'h_uyku', title: 'Sabah ve Uyku', category: 'Sağlık & Beden', emoji: '⏰', target: 'Uyku Öncesi & Sabah Rutini yapıldı mı?', desc: 'Verimli bir gün, kaliteli bir geceyle başlar.' },
         { id: 'h_kitap', title: 'Kitap okuma', category: 'Zihin & Kariyer', emoji: '📖', target: 'En az 10 sayfa nitelikli okuma', desc: 'Ufku genişleten günlük zihinsel beslenme.' },
-        { id: 'h_hakimlik', title: 'Hâkimlik konu çalışması', category: 'Zihin & Kariyer', emoji: '⚖️', target: 'Günlük odak bloğu & soru tekrarı', desc: 'Adalet ve liyakat yolculuğunda her gün sağlam bir temel.' },
+        { id: 'h_hakimlik', title: 'Hâkimlik konu çalışması', category: 'Zihin & Kariyer', emoji: '⚖️', target: 'Konu, soru ve mevzuat bütünlüğü', desc: 'Adalet ve liyakat yolculuğunda her gün sağlam bir temel.', autoTickMins: 0, subgoals: [ { id: 'sg_konu', title: 'Konu Çalışması' }, { id: 'sg_soru', title: 'Soru Çözümü & Pratik' }, { id: 'sg_tekrar', title: 'Mevzuat & Günlük Tekrar' } ] },
         { id: 'h_egzersiz', title: 'Egzersiz', category: 'Sağlık & Beden', emoji: '🏃', target: '5×5 Hareket programı düzenli sürdürüldü mü?', desc: 'Sağlam kafa sağlam vücutta bulunur.' },
         { id: 'h_akademik', title: 'Akademik Çalışma', category: 'Zihin & Kariyer', emoji: '📝', target: 'Makale yazımına devam ediliyor mu?', desc: 'İlmî üretim ve derin araştırma disiplini.' },
         { id: 'h_islami', title: 'İslami Çalışma', category: 'Ruh & Tefekkür', emoji: '🕌', target: 'Kur’an, tefsir, hadis veya ilmihal okuması', desc: 'Kalbi diri tutan günlük manevi derinlik.' },
@@ -784,12 +1034,51 @@
         { level: 7, title: 'Sebat Mührü', minXP: 10000, icon: '👑', desc: '66 günlük yolculuğun taçlandırılması', requiresDay66: true }
       ];
 
+      function createDefaultExamConfig() {
+        return [
+          { id: 'ex_turkce', group: 'GYGK', name: 'Türkçe', qCount: 6 },
+          { id: 'ex_mat', group: 'GYGK', name: 'Matematik', qCount: 6 },
+          { id: 'ex_kultur', group: 'GYGK', name: 'Türk Kültür ve Medeniyetleri', qCount: 6 },
+          { id: 'ex_inkilap', group: 'GYGK', name: 'Atatürk İlkeleri ve İnkılap Tarihi', qCount: 6 },
+          { id: 'ex_yurttaslik', group: 'GYGK', name: 'Temel Yurttaşlık Bilgisi', qCount: 6 },
+          { id: 'ex_anayasa', group: 'ORTAK', name: 'Anayasa Hukuku', qCount: 6 },
+          { id: 'ex_idare', group: 'ORTAK', name: 'İdare Hukuku', qCount: 6 },
+          { id: 'ex_iyuk', group: 'ORTAK', name: 'İdari Yargılama Usulü Hukuku', qCount: 6 },
+          { id: 'ex_hmk', group: 'ORTAK', name: 'Medeni Usul Hukuku', qCount: 6 },
+          { id: 'ex_medeni', group: 'ORTAK', name: 'Medeni Hukuk', qCount: 6 },
+          { id: 'ex_mohuk', group: 'ORTAK', name: 'Milletlerarası Hukuk ve MÖHUK', qCount: 5 },
+          { id: 'ex_borclar', group: 'OZEL', name: 'Borçlar Hukuku', qCount: 6 },
+          { id: 'ex_ceza', group: 'OZEL', name: 'Ceza Genel ve Özel Hukuku', qCount: 6 },
+          { id: 'ex_cmk', group: 'OZEL', name: 'Ceza Muhakemesi Hukuku', qCount: 6 },
+          { id: 'ex_ticaret', group: 'OZEL', name: 'Ticaret Hukuku', qCount: 6 },
+          { id: 'ex_icra', group: 'OZEL', name: 'İcra ve İflas Hukuku', qCount: 6 },
+          { id: 'ex_is', group: 'OZEL', name: 'İş Hukuku', qCount: 5 }
+        ];
+      }
+      function createInitialExamTracker() {
+        return {
+          goals: { targetNet: 85, weeklyTarget: 1 },
+          config: createDefaultExamConfig(),
+          exams: [],
+          mistakes: []
+        };
+      }
+      function ensureExamTracker(s = state) {
+        if (!s.examTracker || typeof s.examTracker !== 'object') s.examTracker = createInitialExamTracker();
+        if (!s.examTracker.goals) s.examTracker.goals = { targetNet: 85, weeklyTarget: 1 };
+        if (!Array.isArray(s.examTracker.config) || !s.examTracker.config.length) s.examTracker.config = createDefaultExamConfig();
+        if (!Array.isArray(s.examTracker.exams)) s.examTracker.exams = [];
+        if (!Array.isArray(s.examTracker.mistakes)) s.examTracker.mistakes = [];
+        return s.examTracker;
+      }
+
       function createInitialState() {
         return {
           userName: 'Yolcu', startDate: '2026-12-10', activeDay: 1, darkMode: false,
           habits: JSON.parse(JSON.stringify(DEFAULT_HABITS)),
           logs: {}, journals: {}, reflections: {}, focusSessions: 0,
-          focusLogs: [], desires: {}, asgari: {}, unlockedBadges: {}, dayHabitCounts: {}
+          focusLogs: [], desires: {}, asgari: {}, unlockedBadges: {}, dayHabitCounts: {},
+          examTracker: createInitialExamTracker()
         };
       }
       function getCalendarTodayDay(s = state) {
@@ -804,14 +1093,44 @@
         return day > getCalendarTodayDay(s);
       }
 
+      const DEFAULT_HAKIMLIK_SUBGOALS = [
+        { id: 'sg_konu', title: 'Konu Çalışması' },
+        { id: 'sg_soru', title: 'Soru Çözümü & Pratik' },
+        { id: 'sg_tekrar', title: 'Mevzuat & Günlük Tekrar' }
+      ];
+      function isHakimlikHabit(h) {
+        if (!h) return false;
+        const t = (h.title || '').toLowerCase();
+        return h.id === 'h_hakimlik' || t.includes('hâkimlik') || t.includes('hakimlik');
+      }
+      function getHabitAutoTickMins(h) {
+        if (!h) return 15;
+        if (h.autoTickMins !== undefined && h.autoTickMins !== null && h.autoTickMins !== '') return Math.max(0, Number(h.autoTickMins) || 0);
+        return isHakimlikHabit(h) ? 0 : 15;
+      }
+      function normalizeHabits(s) {
+        if (!s) return;
+        ensureExamTracker(s);
+        if (!Array.isArray(s.habits)) return;
+        s.habits = s.habits.map(h => {
+          const isHak = isHakimlikHabit(h);
+          const next = { ...h };
+          if (next.autoTickMins === undefined) next.autoTickMins = isHak ? 0 : 15;
+          if (isHak && next.subgoals === undefined) next.subgoals = DEFAULT_HAKIMLIK_SUBGOALS.map(sg => ({ ...sg }));
+          return next;
+        });
+      }
+
       function loadState(uid = null) {
         try {
           const raw = localStorage.getItem(getStorageKey(uid)) || (!uid ? localStorage.getItem(LEGACY_STORAGE_KEY) : null);
           const s = raw ? { ...createInitialState(), ...JSON.parse(raw) } : createInitialState();
+          normalizeHabits(s);
           s.activeDay = getCalendarTodayDay(s);
           return s;
         } catch (e) {
           const s = createInitialState();
+          normalizeHabits(s);
           s.activeDay = getCalendarTodayDay(s);
           return s;
         }
@@ -877,6 +1196,7 @@
                 if (snap.exists) {
                   const data = snap.data(); delete data.updatedAt;
                   state = { ...createInitialState(), ...data };
+                  normalizeHabits(state);
                   state.activeDay = getCalendarTodayDay(state);
                   saveState(true); applyTheme(); renderAllActiveViews();
                   showToast('Bulut verilerin yüklendi!', 'success');
@@ -901,6 +1221,7 @@
                 const remote = docSnap.data(); delete remote.updatedAt;
                 const keptDay = state.activeDay;
                 state = { ...createInitialState(), ...remote, activeDay: keptDay };
+                normalizeHabits(state);
                 saveState(true); applyTheme(); renderAllActiveViews();
                 if (activeId && document.getElementById(activeId)) {
                   const el = document.getElementById(activeId);
@@ -925,6 +1246,7 @@
         if (currentTab === 'map') renderMapTab();
         
         if (currentTab === 'analytics') renderAnalyticsTab();
+        if (currentTab === 'exams') renderExamsTab();
         if (currentTab === 'tree') renderTreeTab();
         if (currentTab === 'settings') renderSettingsTab();
       }
@@ -935,7 +1257,7 @@
         else auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(err => showToast('Giriş başarısız: ' + (err.message || ''), 'warn'));
       });
 
-      function getDayLog(day) { if (!state.logs[day]) state.logs[day] = { completed: [], notes: {} }; return state.logs[day]; }
+      function getDayLog(day) { if (!state.logs[day]) state.logs[day] = { completed: [], notes: {}, subgoals: {} }; if (!Array.isArray(state.logs[day].completed)) state.logs[day].completed = []; if (!state.logs[day].notes) state.logs[day].notes = {}; if (!state.logs[day].subgoals) state.logs[day].subgoals = {}; return state.logs[day]; }
       function getJournalEntry(day) { if (!state.journals[day]) state.journals[day] = { quick: '', gratitude: '', study: '', tomorrow: '', mood: 0, updatedAt: '' }; return state.journals[day]; }
       function getReflectionEntry(day) {
         if (!state.reflections) state.reflections = {};
@@ -1004,9 +1326,9 @@
           if (mins >= 90) session90Count++;
           if (mins >= 50) session50PlusCount++;
           if (hakimlikIds.includes(fl.habitId)) hakimlikMins += mins;
-          const earn = mins >= 90 ? 36 : mins >= 50 ? 20 : mins >= 25 ? 10 : Math.max(1, Math.floor(mins * 0.4));
+          const earn = mins >= 90 ? Math.max(36, Math.floor(mins * 0.4)) : mins >= 50 ? 20 : mins >= 25 ? 10 : Math.max(1, Math.floor(mins * 0.4));
           const d = String(fl.day || 1);
-          perDayXP[d] = Math.min(60, (perDayXP[d] || 0) + earn);
+          perDayXP[d] = Math.min(200, (perDayXP[d] || 0) + earn);
         });
         const focusXP = Object.values(perDayXP).reduce((a, b) => a + b, 0) + legacyExtra * 20;
         const maxD = getCalendarTodayDay(s);
@@ -1079,6 +1401,13 @@
           if (ref?.evening?.note?.trim()) vakitNoteXP += 5;
           
           if (getDayCompletionRatio(d, s) >= 1) perfectBonusXP += 15;
+          const sgMap = s.logs?.[d]?.subgoals || {};
+          s.habits.forEach(h => {
+            if (Array.isArray(h.subgoals) && h.subgoals.length >= 2) {
+              const checked = sgMap[h.id] || [];
+              if (h.subgoals.every(sg => checked.includes(sg.id))) perfectBonusXP += 10;
+            }
+          });
         }
         const focusStats = getFocusStats(s);
         const rec = computeRecoveryMetrics(s);
@@ -1276,6 +1605,7 @@
         if (tabName === 'map') renderMapTab();
         
         if (tabName === 'analytics') renderAnalyticsTab();
+        if (tabName === 'exams') renderExamsTab();
         if (tabName === 'tree') renderTreeTab();
         if (tabName === 'settings') renderSettingsTab();
         lucide.createIcons();
@@ -1334,8 +1664,35 @@
           container.innerHTML = `<div class="col-span-full bg-white dark:bg-stone-900 rounded-2xl border border-dashed border-stone-300 dark:border-stone-700 p-8 text-center text-sm text-stone-500">Bu kategoride henüz alışkanlık yok.</div>`;
           return;
         }
+        const dayFocusLogs = (Array.isArray(state.focusLogs) ? state.focusLogs : []).filter(fl => Number(fl.day || 1) === Number(state.activeDay));
         container.innerHTML = filtered.map(h => {
           const isDone = log.completed.includes(h.id), streak = getHabitStreak(h.id), noteVal = (log.notes && log.notes[h.id]) || '';
+          const todayFocusMins = dayFocusLogs.filter(fl => fl.habitId === h.id).reduce((sum, fl) => sum + Number(fl.mins || 0), 0);
+          const subgoals = Array.isArray(h.subgoals) ? h.subgoals : [];
+          const hasSubgoals = subgoals.length > 0;
+          const checkedSubs = (log.subgoals && Array.isArray(log.subgoals[h.id])) ? log.subgoals[h.id] : [];
+          const doneSubCount = hasSubgoals ? subgoals.filter(sg => checkedSubs.includes(sg.id)).length : 0;
+          const subPct = hasSubgoals ? Math.round((doneSubCount / subgoals.length) * 100) : 0;
+          const autoMins = getHabitAutoTickMins(h);
+          const subgoalsHtml = hasSubgoals ? `
+              <div class="pt-2 border-t border-stone-100 dark:border-stone-800/80 space-y-2">
+                <div class="flex items-center justify-between gap-2 text-[11px]">
+                  <span class="font-semibold text-stone-600 dark:text-stone-300">Alt Hedefler · <span class="${doneSubCount === subgoals.length ? 'text-emerald-600 dark:text-emerald-400' : 'text-sage-700 dark:text-sage-400'}">${doneSubCount}/${subgoals.length} (%${subPct})</span></span>
+                  <button type="button" data-edit-habit="${h.id}" class="text-[11px] font-medium text-stone-400 hover:text-sage-700 dark:hover:text-sage-300 transition-colors">Düzenle</button>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-stone-100 dark:bg-stone-800 overflow-hidden">
+                  <div class="h-full rounded-full transition-all duration-300 ${doneSubCount === subgoals.length ? 'bg-emerald-500' : 'bg-sage-600'}" style="width: ${subPct}%"></div>
+                </div>
+                <div class="space-y-1">
+                  ${subgoals.map(sg => {
+                    const sgDone = checkedSubs.includes(sg.id);
+                    return `<button type="button" data-toggle-subgoal="${h.id}::${sg.id}" ${isFutureDay(state.activeDay) ? 'disabled' : ''} class="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg border text-left text-xs transition-colors ${sgDone ? 'bg-emerald-50/80 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800/60 text-emerald-900 dark:text-emerald-200' : 'bg-stone-50/70 dark:bg-stone-800/40 border-stone-200/70 dark:border-stone-700/60 text-stone-700 dark:text-stone-300 hover:border-sage-400'} ${isFutureDay(state.activeDay) ? 'opacity-50 cursor-not-allowed' : ''}">
+                      <span class="w-4 h-4 rounded-md border flex items-center justify-center shrink-0 ${sgDone ? 'bg-emerald-600 border-emerald-600 text-white' : 'border-stone-300 dark:border-stone-600'}">${sgDone ? '<i data-lucide="check" class="w-3 h-3"></i>' : ''}</span>
+                      <span class="${sgDone ? 'line-through opacity-75' : 'font-medium'} truncate">${escapeHtml(sg.title)}</span>
+                    </button>`;
+                  }).join('')}
+                </div>
+              </div>` : '';
           return `
             <div draggable="true" data-habit-drag="${h.id}" class="habit-card rounded-2xl border p-4 sm:p-5 shadow-sm flex flex-col justify-between gap-3 transition-all ${isDone ? 'bg-sage-50/70 dark:bg-emerald-950/40 border-sage-500/60 dark:border-emerald-700/70' : 'bg-white dark:bg-stone-900 border-stone-200/80 dark:border-stone-800'}">
               <div class="flex items-start justify-between gap-3">
@@ -1345,6 +1702,10 @@
                     <div class="flex items-center gap-1.5 flex-wrap"><span class="text-base">${h.emoji}</span><h4 class="font-bold text-sm sm:text-base ${isDone ? 'line-through text-stone-500 dark:text-stone-400' : ''}">${escapeHtml(h.title)}</h4></div>
                     <p class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">${escapeHtml(h.target)}</p>
                     ${h.desc ? `<p class="text-[11px] text-stone-400 dark:text-stone-500 mt-1">${escapeHtml(h.desc)}</p>` : ''}
+                    <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
+                      ${(todayFocusMins > 0 || isHakimlikHabit(h)) ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-sky-50 dark:bg-sky-950/50 text-sky-700 dark:text-sky-300 border border-sky-200/70 dark:border-sky-800/50">⏱️ Bugün: ${formatFocusDuration(todayFocusMins)}</span>` : ''}
+                      ${autoMins === 0 ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-stone-100 dark:bg-stone-800 text-stone-500 dark:text-stone-400">Oto-tik kapalı</span>` : ''}
+                    </div>
                   </div>
                 </div>
                 <div class="flex flex-col items-end gap-1 shrink-0">
@@ -1355,6 +1716,7 @@
                   <span class="text-[10px] text-stone-400">${escapeHtml(h.category)}</span>
                 </div>
               </div>
+              ${subgoalsHtml}
               <div class="pt-1.5 border-t border-stone-100 dark:border-stone-800/80">
                 <textarea id="habit-note-${h.id}" data-habit-note="${h.id}" rows="2" placeholder="İnneme'l-a'mâlü bi'n-niyyât" class="w-full text-xs leading-relaxed rounded-lg px-2.5 py-1.5 bg-stone-50/80 dark:bg-stone-800/50 border border-transparent focus:border-sage-400 dark:focus:border-sage-600 text-stone-700 dark:text-stone-200 placeholder:text-stone-400 focus:outline-none resize-y transition-colors">${escapeHtml(noteVal)}</textarea>
               </div>
@@ -1941,7 +2303,7 @@
             <div class="flex items-center gap-2.5 min-w-0">
               <span class="cursor-grab active:cursor-grabbing text-stone-400 hover:text-stone-600 dark:hover:text-stone-200 shrink-0" title="Sürükleyip sırala"><i data-lucide="grip-vertical" class="w-4 h-4"></i></span>
               <span class="text-xl">${h.emoji}</span>
-              <div class="min-w-0"><div class="text-sm font-bold truncate">${escapeHtml(h.title)}</div><div class="text-xs text-stone-500 dark:text-stone-400 truncate">${escapeHtml(h.category)} · ${escapeHtml(h.target)}</div></div>
+              <div class="min-w-0"><div class="text-sm font-bold truncate">${escapeHtml(h.title)}</div><div class="text-xs text-stone-500 dark:text-stone-400 truncate">${escapeHtml(h.category)} · ${escapeHtml(h.target)} · ${getHabitAutoTickMins(h) > 0 ? `Oto-tik: ${getHabitAutoTickMins(h)} dk` : 'Oto-tik: Kapalı'}${Array.isArray(h.subgoals) && h.subgoals.length ? ` · ${h.subgoals.length} alt hedef` : ''}</div></div>
             </div>
             <div class="flex items-center gap-1 shrink-0">
               <button data-move-habit="${h.id}" data-dir="-1" ${idx === 0 ? 'disabled' : ''} class="p-1.5 rounded-lg hover:bg-white dark:hover:bg-stone-700 text-stone-500 dark:text-stone-300 disabled:opacity-30" title="Yukarı Taşı"><i data-lucide="arrow-up" class="w-3.5 h-3.5"></i></button>
@@ -1978,12 +2340,36 @@
         const log = getDayLog(state.activeDay);
         if (!state.dayHabitCounts) state.dayHabitCounts = {};
         if (!state.dayHabitCounts[state.activeDay]) state.dayHabitCounts[state.activeDay] = state.habits.length;
-        if (mins >= 15 && habitId && !log.completed.includes(habitId)) log.completed.push(habitId);
+        const targetHabit = state.habits.find(h => h.id === habitId);
+        const autoMins = getHabitAutoTickMins(targetHabit);
+        let autoChecked = false;
+        if (autoMins > 0 && mins >= autoMins && habitId && !log.completed.includes(habitId)) {
+          log.completed.push(habitId);
+          autoChecked = true;
+        }
         saveState(false, { focusSessions: state.focusSessions, focusLogs: state.focusLogs, [`logs.${state.activeDay}`]: state.logs[state.activeDay], [`dayHabitCounts.${state.activeDay}`]: state.dayHabitCounts[state.activeDay] });
         checkAndNotifyNewBadges();
         renderTodayTab();
-        const pts = mins >= 90 ? 36 : mins >= 50 ? 20 : mins >= 25 ? 10 : Math.max(1, Math.floor(mins * 0.4));
-        showToast(`${mins} dk odak kaydedildi! (+${pts} XP${mins < 15 ? ' · 15 dk altı alışkanlığı otomatik tiklemez' : ''})`, 'success');
+        const pts = mins >= 90 ? Math.max(36, Math.floor(mins * 0.4)) : mins >= 50 ? 20 : mins >= 25 ? 10 : Math.max(1, Math.floor(mins * 0.4));
+        const note = autoMins === 0 ? ' · Bu alışkanlıkta oto-tik kapalı' : (!autoChecked && mins < autoMins ? ` · Oto-tik için ${autoMins} dk gerekir` : '');
+        showToast(`${mins} dk odak kaydedildi! (+${pts} XP${note})`, 'success');
+      }
+
+      let modalSubgoals = [];
+      function renderModalSubgoals() {
+        const list = document.getElementById('modal-subgoals-list');
+        if (!list) return;
+        if (!modalSubgoals.length) {
+          list.innerHTML = `<p class="text-[11px] text-stone-400 italic py-1">Henüz alt hedef yok. Aşağıdan ekleyebilirsin.</p>`;
+          return;
+        }
+        list.innerHTML = modalSubgoals.map((sg, idx) => `
+          <div class="flex items-center gap-1.5">
+            <input type="text" data-modal-sg-title="${idx}" value="${escapeHtml(sg.title)}" class="flex-1 rounded-lg bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-sage-500/40" />
+            <button type="button" data-modal-sg-move="${idx}" data-dir="-1" ${idx === 0 ? 'disabled' : ''} class="p-1.5 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-500 disabled:opacity-30" title="Yukarı">↑</button>
+            <button type="button" data-modal-sg-move="${idx}" data-dir="1" ${idx === modalSubgoals.length - 1 ? 'disabled' : ''} class="p-1.5 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-500 disabled:opacity-30" title="Aşağı">↓</button>
+            <button type="button" data-modal-sg-del="${idx}" class="p-1.5 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/30 text-red-500 text-xs font-bold" title="Sil">×</button>
+          </div>`).join('');
       }
 
       function openHabitModal(habitId = null) {
@@ -1997,12 +2383,18 @@
           document.getElementById('habit-emoji-input').value = h.emoji;
           document.getElementById('habit-target-input').value = h.target;
           document.getElementById('habit-desc-input').value = h.desc || '';
+          document.getElementById('habit-autotick-input').value = getHabitAutoTickMins(h);
+          modalSubgoals = Array.isArray(h.subgoals) ? h.subgoals.map(sg => ({ ...sg })) : [];
         } else {
           document.getElementById('habit-modal-title').textContent = 'Yeni Alışkanlık Ekle';
           document.getElementById('habit-form').reset();
           document.getElementById('habit-id-input').value = '';
           document.getElementById('habit-emoji-input').value = '🎯';
+          document.getElementById('habit-autotick-input').value = 15;
+          modalSubgoals = [];
         }
+        document.getElementById('modal-new-subgoal-input').value = '';
+        renderModalSubgoals();
         modal.classList.remove('hidden');
       }
 
@@ -2048,13 +2440,43 @@
           });
           renderHabitsList(); lucide.createIcons(); return;
         }
+        const sgBtn = e.target.closest('[data-toggle-subgoal]');
+        if (sgBtn) {
+          if (isFutureDay(state.activeDay)) { showToast('Gelecek günler henüz gelmedi; günü geldiğinde işaretleyebilirsin.', 'warn'); return; }
+          const [habitId, sgId] = sgBtn.dataset.toggleSubgoal.split('::');
+          const h = state.habits.find(x => x.id === habitId); if (!h) return;
+          const log = getDayLog(state.activeDay);
+          if (!Array.isArray(log.subgoals[habitId])) log.subgoals[habitId] = [];
+          const arr = log.subgoals[habitId], pos = arr.indexOf(sgId);
+          if (pos >= 0) arr.splice(pos, 1); else arr.push(sgId);
+          const allDone = Array.isArray(h.subgoals) && h.subgoals.length > 0 && h.subgoals.every(sg => arr.includes(sg.id));
+          const cIdx = log.completed.indexOf(habitId);
+          if (allDone && cIdx < 0) {
+            log.completed.push(habitId);
+            showToast(`${h.title} tüm alt hedefleriyle tamamlandı! (+20 XP)`, 'success');
+            if (getDayCompletionRatio(state.activeDay) >= 1 && typeof confetti === 'function') {
+              confetti({ particleCount: 70, spread: 65, origin: { y: 0.7 } });
+            }
+          } else if (!allDone && cIdx >= 0) {
+            log.completed.splice(cIdx, 1);
+          }
+          if (!state.dayHabitCounts) state.dayHabitCounts = {};
+          if (!state.dayHabitCounts[state.activeDay]) state.dayHabitCounts[state.activeDay] = state.habits.length;
+          saveState(false, { [`logs.${state.activeDay}`]: state.logs[state.activeDay], [`dayHabitCounts.${state.activeDay}`]: state.dayHabitCounts[state.activeDay] });
+          checkAndNotifyNewBadges();
+          renderTodayTab(); return;
+        }
         const toggleBtn = e.target.closest('[data-toggle-habit]');
         if (toggleBtn) {
           if (isFutureDay(state.activeDay)) { showToast('Gelecek günler henüz gelmedi; günü geldiğinde işaretleyebilirsin.', 'warn'); return; }
-          const id = toggleBtn.dataset.toggleHabit, log = getDayLog(state.activeDay), idx = log.completed.indexOf(id);
-          if (idx >= 0) log.completed.splice(idx, 1);
-          else {
-            log.completed.push(id); showToast('Harika! +15 XP kazandın', 'success');
+          const id = toggleBtn.dataset.toggleHabit, h = state.habits.find(x => x.id === id), log = getDayLog(state.activeDay), idx = log.completed.indexOf(id);
+          if (idx >= 0) {
+            log.completed.splice(idx, 1);
+            if (h && Array.isArray(h.subgoals) && h.subgoals.length) log.subgoals[id] = [];
+          } else {
+            log.completed.push(id);
+            if (h && Array.isArray(h.subgoals) && h.subgoals.length) log.subgoals[id] = h.subgoals.map(sg => sg.id);
+            showToast('Harika! +10 XP kazandın', 'success');
             if (getDayCompletionRatio(state.activeDay) >= 1 && typeof confetti === 'function') {
               confetti({ particleCount: 70, spread: 65, origin: { y: 0.7 } });
               showToast(`${state.activeDay}. Günün tüm alışkanlıkları tamamlandı!`, 'success');
@@ -2163,15 +2585,47 @@
       document.getElementById('btn-close-habit-modal').addEventListener('click', () => document.getElementById('habit-modal').classList.add('hidden'));
       document.getElementById('btn-cancel-habit-modal').addEventListener('click', () => document.getElementById('habit-modal').classList.add('hidden'));
 
+      document.getElementById('btn-add-modal-subgoal').addEventListener('click', () => {
+        const inp = document.getElementById('modal-new-subgoal-input');
+        const title = inp.value.trim();
+        if (!title) return;
+        modalSubgoals.push({ id: 'sg_' + Date.now() + '_' + Math.floor(Math.random() * 1000), title });
+        inp.value = '';
+        renderModalSubgoals();
+      });
+      document.getElementById('modal-new-subgoal-input').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); document.getElementById('btn-add-modal-subgoal').click(); }
+      });
+      document.getElementById('modal-subgoals-list').addEventListener('input', (e) => {
+        const idx = e.target.dataset.modalSgTitle;
+        if (idx !== undefined && modalSubgoals[Number(idx)]) modalSubgoals[Number(idx)].title = e.target.value;
+      });
+      document.getElementById('modal-subgoals-list').addEventListener('click', (e) => {
+        const delBtn = e.target.closest('[data-modal-sg-del]');
+        if (delBtn) { modalSubgoals.splice(Number(delBtn.dataset.modalSgDel), 1); renderModalSubgoals(); return; }
+        const mvBtn = e.target.closest('[data-modal-sg-move]');
+        if (mvBtn) {
+          const i = Number(mvBtn.dataset.modalSgMove), j = i + Number(mvBtn.dataset.dir);
+          if (i >= 0 && j >= 0 && j < modalSubgoals.length) {
+            const [it] = modalSubgoals.splice(i, 1); modalSubgoals.splice(j, 0, it); renderModalSubgoals();
+          }
+        }
+      });
+
       document.getElementById('habit-form').addEventListener('submit', (e) => {
         e.preventDefault();
         const id = document.getElementById('habit-id-input').value;
+        const rawAuto = document.getElementById('habit-autotick-input').value;
+        const autoTickMins = rawAuto === '' ? 15 : Math.max(0, Math.round(Number(rawAuto) || 0));
+        const cleanSubgoals = modalSubgoals.map(sg => ({ id: sg.id, title: (sg.title || '').trim() })).filter(sg => sg.title.length > 0);
         const payload = {
           title: document.getElementById('habit-title-input').value.trim(),
           category: document.getElementById('habit-cat-input').value,
           emoji: document.getElementById('habit-emoji-input').value.trim() || '🎯',
           target: document.getElementById('habit-target-input').value.trim(),
-          desc: document.getElementById('habit-desc-input').value.trim()
+          desc: document.getElementById('habit-desc-input').value.trim(),
+          autoTickMins,
+          subgoals: cleanSubgoals
         };
         if (id) { const i = state.habits.findIndex(h => h.id === id); if (i >= 0) state.habits[i] = { ...state.habits[i], ...payload }; showToast('Alışkanlık güncellendi.', 'success'); }
         else { state.habits.push({ id: 'h_' + Date.now(), ...payload }); showToast('Yeni alışkanlık eklendi!', 'success'); }
@@ -2197,7 +2651,7 @@
       document.getElementById('btn-timer-complete').addEventListener('click', () => completeTimerSession(true));
       document.getElementById('btn-timer-set-custom').addEventListener('click', () => {
         const val = Number(document.getElementById('timer-custom-mins').value);
-        if (!val || val < 1 || val > 240) { showToast('1 ile 240 arasında dakika gir.', 'warn'); return; }
+        if (!val || val < 1) { showToast('En az 1 dakika girmelisin.', 'warn'); return; }
         stopTimer(); timerTotalSeconds = Math.round(val) * 60; timerRemaining = timerTotalSeconds; updateTimerDisplay();
         document.querySelectorAll('.timer-preset').forEach(b => {
           b.className = 'timer-preset px-2.5 py-1 rounded-lg text-xs font-medium bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 transition-colors';
@@ -2247,6 +2701,7 @@
           startDate: state.startDate,
           darkMode: state.darkMode,
           habits: state.habits,
+          examTracker: state.examTracker,
           activeDay: getCalendarTodayDay(state)
         };
         saveState(); applyTheme();
@@ -2304,6 +2759,514 @@
       document.addEventListener('dragend', () => {
         draggedHabitId = null;
         document.querySelectorAll('[data-habit-drag]').forEach(el => el.classList.remove('opacity-50', 'ring-2', 'ring-sage-500'));
+      });
+
+
+      // ==================== ADLİ YARGI DENEME TAKİBİ (BAĞIMSIZ) ====================
+      let currentExamSubtab = 'overview', currentMistakeFilter = 'open', examTrendChartInst = null, examSubjectChartInst = null, editingExamConfigSnapshot = null;
+
+      function calcExamMetrics(exam) {
+        const cfg = Array.isArray(exam.configSnapshot) && exam.configSnapshot.length ? exam.configSnapshot : ensureExamTracker().config;
+        const scores = exam.scores || {};
+        const groups = { GYGK: { d: 0, y: 0, b: 0, q: 0, net: 0 }, ORTAK: { d: 0, y: 0, b: 0, q: 0, net: 0 }, OZEL: { d: 0, y: 0, b: 0, q: 0, net: 0 } };
+        const bySubject = {};
+        cfg.forEach(sub => {
+          const q = Math.max(0, Number(sub.qCount || 0));
+          const d = Math.min(q, Math.max(0, Number(scores[sub.id]?.d || 0)));
+          const y = Math.min(q - d, Math.max(0, Number(scores[sub.id]?.y || 0)));
+          const b = Math.max(0, q - d - y);
+          const net = d - (y / 4);
+          const pct = q > 0 ? Math.round((d / q) * 100) : 0;
+          bySubject[sub.id] = { id: sub.id, name: sub.name, group: sub.group, q, d, y, b, net, pct };
+          const g = groups[sub.group] || groups.OZEL;
+          g.d += d; g.y += y; g.b += b; g.q += q; g.net += net;
+        });
+        const alan = { d: groups.ORTAK.d + groups.OZEL.d, y: groups.ORTAK.y + groups.OZEL.y, b: groups.ORTAK.b + groups.OZEL.b, q: groups.ORTAK.q + groups.OZEL.q, net: groups.ORTAK.net + groups.OZEL.net };
+        const totalD = groups.GYGK.d + alan.d, totalY = groups.GYGK.y + alan.y, totalB = groups.GYGK.b + alan.b, totalQ = groups.GYGK.q + alan.q;
+        const totalNet = groups.GYGK.net + alan.net;
+        const gygkRate = groups.GYGK.q > 0 ? Math.max(0, (groups.GYGK.net / groups.GYGK.q) * 100) : 0;
+        const alanRate = alan.q > 0 ? Math.max(0, (alan.net / alan.q) * 100) : 0;
+        const estimatedScore = Number((gygkRate * 0.2 + alanRate * 0.8).toFixed(2));
+        return { cfg, groups, alan, bySubject, totalD, totalY, totalB, totalQ, totalNet, estimatedScore };
+      }
+
+      function getSortedExams() {
+        const et = ensureExamTracker();
+        return [...et.exams].sort((a, b) => (a.date || '').localeCompare(b.date || '') || (Number(a.no || 0) - Number(b.no || 0)) || (a.createdAt || '').localeCompare(b.createdAt || ''));
+      }
+
+      function getIsoWeekKey(dateStr) {
+        const d = dateStr ? new Date(dateStr + 'T12:00:00') : new Date();
+        const day = (d.getDay() + 6) % 7;
+        d.setDate(d.getDate() - day + 3);
+        const firstThu = new Date(d.getFullYear(), 0, 4);
+        const week = 1 + Math.round(((d - firstThu) / 86400000 - 3 + ((firstThu.getDay() + 6) % 7)) / 7);
+        return `${d.getFullYear()}-W${String(week).padStart(2, '0')}`;
+      }
+
+      function renderExamsTab() {
+        const et = ensureExamTracker();
+        const sorted = getSortedExams();
+        const enriched = sorted.map(ex => ({ ...ex, m: calcExamMetrics(ex) }));
+        document.getElementById('exam-goal-net').value = et.goals.targetNet ?? 85;
+        document.getElementById('exam-goal-weekly').value = et.goals.weeklyTarget ?? 1;
+
+        const last = enriched[enriched.length - 1];
+        const prev = enriched.length > 1 ? enriched[enriched.length - 2] : null;
+        const last3 = enriched.slice(-3);
+        const avg3Net = last3.length ? (last3.reduce((s, x) => s + x.m.totalNet, 0) / last3.length) : 0;
+        const avg3Score = last3.length ? (last3.reduce((s, x) => s + x.m.estimatedScore, 0) / last3.length) : 0;
+        const avgAllNet = enriched.length ? (enriched.reduce((s, x) => s + x.m.totalNet, 0) / enriched.length) : 0;
+        const bestNet = enriched.length ? Math.max(...enriched.map(x => x.m.totalNet)) : 0;
+        const bestScore = enriched.length ? Math.max(...enriched.map(x => x.m.estimatedScore)) : 0;
+        const targetNet = Number(et.goals.targetNet || 85);
+        const targetPct = last ? Math.min(100, Math.max(0, Math.round((last.m.totalNet / targetNet) * 100))) : 0;
+        const netDelta = (last && prev) ? (last.m.totalNet - prev.m.totalNet) : null;
+
+        document.getElementById('exam-kpis').innerHTML = [
+          ['Son Deneme Neti', last ? `${last.m.totalNet.toFixed(2)}` : '—', last ? `Tahminî Puan: ${last.m.estimatedScore.toFixed(2)}${netDelta !== null ? ` (${netDelta >= 0 ? '+' : ''}${netDelta.toFixed(2)})` : ''}` : 'Henüz deneme yok', '📝'],
+          ['Son 3 Deneme Ort.', last3.length ? `${avg3Net.toFixed(2)}` : '—', last3.length ? `Tahminî Puan Ort: ${avg3Score.toFixed(2)}` : 'En az 1 deneme ekle', '📈'],
+          ['Genel Ort. & Rekor', enriched.length ? `${avgAllNet.toFixed(2)}` : '—', enriched.length ? `Rekor: ${bestNet.toFixed(2)} net (${bestScore.toFixed(1)} p)` : `${enriched.length} deneme`, '🏆'],
+          ['Hedef Nete Uzaklık', last ? `%${targetPct}` : '%0', last ? (last.m.totalNet >= targetNet ? `Hedef (${targetNet}) aşıldı!` : `${targetNet} net hedefine ${(targetNet - last.m.totalNet).toFixed(2)} net kaldı`) : `Hedef: ${targetNet} net`, '🎯']
+        ].map(([t, v, s, ic]) => `
+          <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800 p-4 shadow-sm">
+            <div class="flex items-center justify-between text-xs text-stone-500 dark:text-stone-400"><span>${t}</span><span>${ic}</span></div>
+            <div class="text-2xl font-extrabold mt-1 tabular-nums">${v}</div>
+            <div class="text-[11px] text-stone-500 dark:text-stone-400 mt-0.5">${s}</div>
+          </div>`).join('');
+
+        const thisWeekKey = getIsoWeekKey(new Date().toISOString().slice(0, 10));
+        const weekAgoDate = new Date(); weekAgoDate.setDate(weekAgoDate.getDate() - 7);
+        const prevWeekKey = getIsoWeekKey(weekAgoDate.toISOString().slice(0, 10));
+        const thisWeekExams = enriched.filter(x => getIsoWeekKey(x.date) === thisWeekKey);
+        const prevWeekExams = enriched.filter(x => getIsoWeekKey(x.date) === prevWeekKey);
+        const wTarget = Number(et.goals.weeklyTarget || 1);
+        document.getElementById('exam-weekly-badge').textContent = `${thisWeekExams.length} / ${wTarget} Deneme (${thisWeekExams.length >= wTarget ? 'Hedef Tamam ✓' : 'Devam Ediyor'})`;
+        const wAvg = arr => arr.length ? arr.reduce((s, x) => s + x.m.totalNet, 0) / arr.length : null;
+        const twAvg = wAvg(thisWeekExams), pwAvg = wAvg(prevWeekExams);
+        const openMistakes = et.mistakes.filter(m => !m.resolved);
+        const reasonCounts = {};
+        openMistakes.forEach(m => { reasonCounts[m.reason] = (reasonCounts[m.reason] || 0) + 1; });
+        const topReason = Object.entries(reasonCounts).sort((a, b) => b[1] - a[1])[0];
+        const subjMistakes = {};
+        openMistakes.forEach(m => { subjMistakes[m.subjectName] = (subjMistakes[m.subjectName] || 0) + 1; });
+        const topSubjMistake = Object.entries(subjMistakes).sort((a, b) => b[1] - a[1])[0];
+
+        let improvedSubs = [], declinedSubs = [];
+        if (last && prev) {
+          Object.values(last.m.bySubject).forEach(sub => {
+            const pSub = prev.m.bySubject[sub.id];
+            if (!pSub) return;
+            const diff = sub.net - pSub.net;
+            if (diff >= 0.75) improvedSubs.push(`${sub.name} (+${diff.toFixed(2)})`);
+            else if (diff <= -0.75) declinedSubs.push(`${sub.name} (${diff.toFixed(2)})`);
+          });
+        }
+        document.getElementById('exam-weekly-summary').innerHTML = !enriched.length
+          ? `<p class="text-stone-400">İlk Adli Yargı denemeni eklediğinde haftalık performans özeti, ilerleyen/gerileyen dersler ve öncelikli konular burada otomatik oluşacak.</p>`
+          : `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div class="p-2.5 rounded-xl bg-stone-50 dark:bg-stone-800/50"><strong>Bu Hafta:</strong> ${thisWeekExams.length} deneme${twAvg !== null ? ` · Ort. ${twAvg.toFixed(2)} net` : ''}${twAvg !== null && pwAvg !== null ? ` (Geçen haftaya göre ${(twAvg - pwAvg) >= 0 ? '+' : ''}${(twAvg - pwAvg).toFixed(2)})` : ''}</div>
+              <div class="p-2.5 rounded-xl bg-stone-50 dark:bg-stone-800/50"><strong>Öncelikli Alan:</strong> ${topSubjMistake ? `${escapeHtml(topSubjMistake[0])} (${topSubjMistake[1]} açık eksik)` : 'Açık eksik kaydı yok'} ${topReason ? `· Sık hata: ${escapeHtml(topReason[0])}` : ''}</div>
+              <div class="p-2.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 text-emerald-800 dark:text-emerald-300"><strong>İlerleyen Dersler:</strong> ${improvedSubs.length ? escapeHtml(improvedSubs.slice(0, 3).join(', ')) : 'Son iki deneme kıyaslaması bekleniyor'}</div>
+              <div class="p-2.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 text-amber-800 dark:text-amber-300"><strong>Dikkat İsteyen Dersler:</strong> ${declinedSubs.length ? escapeHtml(declinedSubs.slice(0, 3).join(', ')) : 'Belirgin düşüş yok'}</div>
+            </div>`;
+
+        const listEl = document.getElementById('exam-list');
+        if (!enriched.length) {
+          listEl.innerHTML = `<div class="rounded-xl border border-dashed border-stone-300 dark:border-stone-700 p-8 text-center text-xs text-stone-400">Henüz kayıtlı deneme yok. Sağ üstteki <strong>Yeni Deneme</strong> butonundan ilk denemeni ekleyebilirsin.</div>`;
+        } else {
+          listEl.innerHTML = [...enriched].reverse().map(ex => {
+            const m = ex.m;
+            const s1 = ex.session1Mins ? `${ex.session1Mins}/80 dk` : '—';
+            const s2 = ex.session2Mins ? `${ex.session2Mins}/50 dk` : '—';
+            const totalTime = (Number(ex.session1Mins || 0) + Number(ex.session2Mins || 0));
+            const speed = totalTime > 0 ? `${Math.round((totalTime * 60) / (m.totalD + m.totalY || 1))} sn/soru` : '';
+            return `
+              <div class="rounded-xl border border-stone-200/80 dark:border-stone-800 p-4 bg-stone-50/60 dark:bg-stone-800/30 space-y-3">
+                <div class="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-stone-200 dark:bg-stone-700">#${ex.no || '·'}</span>
+                      <h4 class="font-bold text-sm">${escapeHtml(ex.name)}</h4>
+                      ${ex.publisher ? `<span class="text-xs text-stone-500">· ${escapeHtml(ex.publisher)}</span>` : ''}
+                    </div>
+                    <div class="text-[11px] text-stone-500 mt-1 flex flex-wrap gap-x-3 gap-y-0.5">
+                      <span>📅 ${escapeHtml(ex.date || '')}</span>
+                      <span>⏱️ 1. Oturum: ${s1} · 2. Oturum: ${s2}${speed ? ` (${speed})` : ''}</span>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <div class="text-right">
+                      <div class="text-base font-extrabold text-sage-700 dark:text-sage-400 tabular-nums">${m.totalNet.toFixed(2)} Net</div>
+                      <div class="text-[11px] text-stone-500 tabular-nums">Tahminî Puan: <strong>${m.estimatedScore.toFixed(2)}</strong> · ${m.totalD}D ${m.totalY}Y ${m.totalB}B</div>
+                    </div>
+                    <button data-toggle-exam-detail="${ex.id}" class="p-1.5 rounded-lg hover:bg-white dark:hover:bg-stone-700 text-stone-500" title="Ders Detayları"><i data-lucide="chevron-down" class="w-4 h-4"></i></button>
+                    <button data-edit-exam="${ex.id}" class="p-1.5 rounded-lg hover:bg-white dark:hover:bg-stone-700 text-stone-500" title="Düzenle"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+                    <button data-delete-exam="${ex.id}" class="p-1.5 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/30 text-red-500" title="Sil"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                  </div>
+                </div>
+                <div class="flex flex-wrap gap-2 text-[11px]">
+                  <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-stone-900 border border-stone-200/70 dark:border-stone-700">GY-GK: <strong>${m.groups.GYGK.net.toFixed(2)}</strong> / ${m.groups.GYGK.q}</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-stone-900 border border-stone-200/70 dark:border-stone-700">Ortak Alan: <strong>${m.groups.ORTAK.net.toFixed(2)}</strong> / ${m.groups.ORTAK.q}</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-stone-900 border border-stone-200/70 dark:border-stone-700">Adli Özel: <strong>${m.groups.OZEL.net.toFixed(2)}</strong> / ${m.groups.OZEL.q}</span>
+                  ${ex.note ? `<span class="px-2.5 py-1 rounded-lg bg-amber-50/70 dark:bg-amber-950/30 text-amber-800 dark:text-amber-300">💬 ${escapeHtml(ex.note)}</span>` : ''}
+                </div>
+                <div id="exam-detail-${ex.id}" class="hidden pt-2 border-t border-stone-200/70 dark:border-stone-700 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                  ${Object.values(m.bySubject).map(s => `<div class="flex items-center justify-between text-[11px] px-2.5 py-1.5 rounded-lg bg-white dark:bg-stone-900 border border-stone-200/60 dark:border-stone-800"><span class="truncate pr-2">${escapeHtml(s.name)}</span><span class="font-bold tabular-nums shrink-0">${s.net.toFixed(2)} <span class="font-normal text-stone-400">(${s.d}D ${s.y}Y ${s.b}B · %${s.pct})</span></span></div>`).join('')}
+                </div>
+              </div>`;
+          }).join('');
+        }
+
+        renderExamAnalytics(enriched);
+        renderExamMistakes(enriched);
+        renderExamConfigEditor();
+        lucide.createIcons();
+      }
+
+      function renderExamAnalytics(enriched) {
+        const isDark = !!state.darkMode, gridC = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)', tickC = isDark ? '#a8a29e' : '#78716c';
+        const labels = enriched.map((x, i) => `#${x.no || i + 1} (${(x.date || '').slice(5)})`);
+        if (examTrendChartInst) examTrendChartInst.destroy();
+        const tCtx = document.getElementById('exam-trend-chart')?.getContext('2d');
+        if (tCtx) {
+          examTrendChartInst = new Chart(tCtx, {
+            type: 'line',
+            data: {
+              labels,
+              datasets: [
+                { label: 'Toplam Net', data: enriched.map(x => Number(x.m.totalNet.toFixed(2))), borderColor: '#2d6a4f', backgroundColor: 'rgba(45,106,79,0.12)', fill: true, tension: 0.3, borderWidth: 2.5 },
+                { label: 'Tahminî Puan', data: enriched.map(x => x.m.estimatedScore), borderColor: '#d97706', borderDash: [5, 4], tension: 0.3, borderWidth: 2, fill: false }
+              ]
+            },
+            options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 0, max: 100, grid: { color: gridC }, ticks: { color: tickC } }, x: { grid: { display: false }, ticks: { color: tickC } } }, plugins: { legend: { labels: { color: tickC, boxWidth: 12 } } } }
+          });
+        }
+
+        const cfg = ensureExamTracker().config;
+        const subSel = document.getElementById('exam-subject-chart-select');
+        const prevSub = subSel.value;
+        subSel.innerHTML = cfg.map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('');
+        if (prevSub && cfg.some(c => c.id === prevSub)) subSel.value = prevSub;
+        const selId = subSel.value || cfg[0]?.id;
+        if (examSubjectChartInst) examSubjectChartInst.destroy();
+        const sCtx = document.getElementById('exam-subject-chart')?.getContext('2d');
+        if (sCtx && selId) {
+          const selCfg = cfg.find(c => c.id === selId);
+          examSubjectChartInst = new Chart(sCtx, {
+            type: 'line',
+            data: {
+              labels,
+              datasets: [{ label: selCfg ? selCfg.name : 'Net', data: enriched.map(x => Number((x.m.bySubject[selId]?.net ?? 0).toFixed(2))), borderColor: '#0284c7', backgroundColor: 'rgba(2,132,199,0.12)', fill: true, tension: 0.3, borderWidth: 2.5 }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 0, max: selCfg?.qCount || 6, grid: { color: gridC }, ticks: { color: tickC } }, x: { grid: { display: false }, ticks: { color: tickC } } }, plugins: { legend: { display: false } } }
+          });
+        }
+
+        const gbEl = document.getElementById('exam-group-breakdown');
+        if (!enriched.length) {
+          gbEl.innerHTML = `<p class="text-stone-400">Veri için deneme ekle.</p>`;
+          document.getElementById('exam-subject-highlights').innerHTML = '';
+          document.getElementById('exam-heatmap-container').innerHTML = `<p class="text-xs text-stone-400 py-4 text-center">Isı haritası için en az 1 deneme ekle.</p>`;
+          return;
+        }
+        const avgGroup = k => enriched.reduce((s, x) => s + (x.m.groups[k].q ? (x.m.groups[k].net / x.m.groups[k].q) * 100 : 0), 0) / enriched.length;
+        const totD = enriched.reduce((s, x) => s + x.m.totalD, 0), totY = enriched.reduce((s, x) => s + x.m.totalY, 0), totB = enriched.reduce((s, x) => s + x.m.totalB, 0);
+        const totAll = Math.max(1, totD + totY + totB);
+        gbEl.innerHTML = [
+          ['Genel Yetenek & Kültür (%20 Ağırlık)', Math.round(avgGroup('GYGK')), 'bg-sky-500'],
+          ['Ortak Alan Bilgisi', Math.round(avgGroup('ORTAK')), 'bg-sage-600'],
+          ['Adli Yargı Özel Alan', Math.round(avgGroup('OZEL')), 'bg-emerald-600']
+        ].map(([lbl, pct, clr]) => `<div><div class="flex justify-between mb-1"><span>${lbl}</span><strong>%${pct}</strong></div><div class="w-full h-2 rounded-full bg-stone-100 dark:bg-stone-800 overflow-hidden"><div class="h-full ${clr}" style="width:${Math.max(0, Math.min(100, pct))}%"></div></div></div>`).join('') +
+        `<div class="pt-2 border-t border-stone-200/70 dark:border-stone-800 flex justify-between text-[11px] text-stone-500"><span>Doğru: <strong>%${Math.round((totD / totAll) * 100)}</strong></span><span>Yanlış: <strong>%${Math.round((totY / totAll) * 100)}</strong></span><span>Boş: <strong>%${Math.round((totB / totAll) * 100)}</strong></span></div>`;
+
+        const subAgg = cfg.map(c => {
+          const vals = enriched.map(x => x.m.bySubject[c.id]).filter(Boolean);
+          const avgPct = vals.length ? vals.reduce((s, v) => s + v.pct, 0) / vals.length : 0;
+          const delta = vals.length >= 2 ? vals[vals.length - 1].net - vals[0].net : 0;
+          return { name: c.name, avgPct: Math.round(avgPct), delta };
+        });
+        const bestSubs = [...subAgg].sort((a, b) => b.avgPct - a.avgPct).slice(0, 3);
+        const worstSubs = [...subAgg].sort((a, b) => a.avgPct - b.avgPct).slice(0, 3);
+        const risingSubs = [...subAgg].filter(s => s.delta > 0).sort((a, b) => b.delta - a.delta).slice(0, 3);
+        const fallingSubs = [...subAgg].filter(s => s.delta < 0).sort((a, b) => a.delta - b.delta).slice(0, 3);
+        document.getElementById('exam-subject-highlights').innerHTML = [
+          ['🌟 En Başarılı Dersler', bestSubs.map(s => `${s.name} (%${s.avgPct})`), 'border-emerald-200 dark:border-emerald-900/50'],
+          ['⚠️ En Zayıf Dersler', worstSubs.map(s => `${s.name} (%${s.avgPct})`), 'border-red-200 dark:border-red-900/50'],
+          ['📈 En Çok Gelişenler', risingSubs.length ? risingSubs.map(s => `${s.name} (+${s.delta.toFixed(2)} net)`) : ['En az 2 deneme gerekir'], 'border-sky-200 dark:border-sky-900/50'],
+          ['📉 Düşüş Yaşananlar', fallingSubs.length ? fallingSubs.map(s => `${s.name} (${s.delta.toFixed(2)} net)`) : ['Belirgin düşüş yok'], 'border-amber-200 dark:border-amber-900/50']
+        ].map(([title, items, bdr]) => `<div class="rounded-2xl border ${bdr} bg-white dark:bg-stone-900 p-4 shadow-sm space-y-1.5"><h4 class="text-xs font-bold">${title}</h4><ul class="text-xs text-stone-600 dark:text-stone-300 space-y-1">${items.map(i => `<li>• ${escapeHtml(i)}</li>`).join('')}</ul></div>`).join('');
+
+        const hmHead = `<th class="text-left py-2 px-2.5 font-semibold sticky left-0 bg-white dark:bg-stone-900">Ders</th>` + enriched.map((x, i) => `<th class="py-2 px-2 text-center font-semibold">#${x.no || i + 1}</th>`).join('');
+        const hmRows = cfg.map(c => {
+          const cells = enriched.map(x => {
+            const s = x.m.bySubject[c.id];
+            if (!s) return `<td class="p-1.5 text-center text-stone-400">·</td>`;
+            const clr = s.pct >= 85 ? 'bg-emerald-500/20 text-emerald-800 dark:text-emerald-300' : s.pct >= 70 ? 'bg-sage-500/20 text-sage-800 dark:text-sage-300' : s.pct >= 50 ? 'bg-amber-500/20 text-amber-800 dark:text-amber-300' : 'bg-red-500/20 text-red-800 dark:text-red-300';
+            return `<td class="p-1 text-center"><div class="rounded-lg px-1.5 py-1 text-[11px] font-bold tabular-nums ${clr}" title="${s.d}D ${s.y}Y ${s.b}B">${s.net.toFixed(1)}</div></td>`;
+          }).join('');
+          return `<tr class="border-t border-stone-100 dark:border-stone-800"><td class="py-1.5 px-2.5 text-xs font-medium sticky left-0 bg-white dark:bg-stone-900 whitespace-nowrap">${escapeHtml(c.name)}</td>${cells}</tr>`;
+        }).join('');
+        document.getElementById('exam-heatmap-container').innerHTML = `<table class="w-full text-xs border-collapse"><thead><tr class="text-[11px] text-stone-500">${hmHead}</tr></thead><tbody>${hmRows}</tbody></table>`;
+      }
+
+      function renderExamMistakes(enriched) {
+        const et = ensureExamTracker();
+        const mExamSel = document.getElementById('mistake-exam-select');
+        const mSubjSel = document.getElementById('mistake-subject-select');
+        mExamSel.innerHTML = `<option value="">Genel / Denemesiz</option>` + [...enriched].reverse().map(x => `<option value="${x.id}">#${x.no || '·'} ${escapeHtml(x.name)}</option>`).join('');
+        mSubjSel.innerHTML = et.config.map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('');
+
+        const counts = {};
+        et.mistakes.filter(m => !m.resolved).forEach(m => { counts[m.reason] = (counts[m.reason] || 0) + 1; });
+        const patArr = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+        document.getElementById('exam-mistake-patterns').innerHTML = !patArr.length
+          ? `<p class="text-stone-400">Açık hata kaydı yok.</p>`
+          : patArr.map(([r, c]) => `<div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-stone-50 dark:bg-stone-800/50"><span>${escapeHtml(r)}</span><strong>${c}</strong></div>`).join('');
+
+        const list = et.mistakes.filter(m => currentMistakeFilter === 'all' ? true : currentMistakeFilter === 'resolved' ? m.resolved : !m.resolved);
+        const listEl = document.getElementById('exam-mistakes-list');
+        if (!list.length) {
+          listEl.innerHTML = `<p class="text-xs text-stone-400 text-center py-8">Bu filtrede kayıtlı eksik konu yok.</p>`;
+          return;
+        }
+        listEl.innerHTML = [...list].reverse().map(m => {
+          const ex = et.exams.find(e => e.id === m.examId);
+          return `
+            <div class="flex items-center justify-between gap-3 p-3 rounded-xl border ${m.resolved ? 'bg-emerald-50/50 dark:bg-emerald-950/20 border-emerald-200/70 dark:border-emerald-900/40 opacity-75' : 'bg-stone-50 dark:bg-stone-800/40 border-stone-200/80 dark:border-stone-700/60'}">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-stone-200 dark:bg-stone-700">${escapeHtml(m.subjectName)}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">${escapeHtml(m.reason)}</span>
+                  ${ex ? `<span class="text-[10px] text-stone-400">#${ex.no || '·'} ${escapeHtml(ex.name)}</span>` : ''}
+                </div>
+                <div class="text-xs font-semibold mt-1 ${m.resolved ? 'line-through' : ''}">${escapeHtml(m.topic)}</div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button data-toggle-mistake="${m.id}" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold ${m.resolved ? 'bg-stone-200 dark:bg-stone-700 text-stone-700 dark:text-stone-200' : 'bg-emerald-600 text-white hover:bg-emerald-700'}">${m.resolved ? 'Tekrar Aç' : '✓ Giderildi'}</button>
+                <button data-delete-mistake="${m.id}" class="p-1.5 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/30 text-red-500 text-xs font-bold">×</button>
+              </div>
+            </div>`;
+        }).join('');
+      }
+
+      function renderExamConfigEditor() {
+        const cfg = ensureExamTracker().config;
+        const groups = [
+          ['GYGK', 'A. Genel Yetenek & Kültür'],
+          ['ORTAK', 'B. Ortak Alan Bilgisi'],
+          ['OZEL', 'C. Adli Yargı Özel Alan']
+        ];
+        document.getElementById('exam-config-editor').innerHTML = groups.map(([gKey, gTitle]) => {
+          const subs = cfg.filter(c => c.group === gKey);
+          const sum = subs.reduce((s, c) => s + Number(c.qCount || 0), 0);
+          return `<div class="rounded-xl border border-stone-200/80 dark:border-stone-800 p-3.5 space-y-2.5 bg-stone-50/50 dark:bg-stone-800/30">
+            <div class="flex items-center justify-between text-xs font-bold"><span>${gTitle}</span><span class="text-sage-700 dark:text-sage-400">${sum} soru</span></div>
+            ${subs.map(c => `<div class="flex items-center justify-between gap-2 text-xs"><span class="truncate">${escapeHtml(c.name)}</span><input type="number" min="1" max="50" data-excfg-q="${c.id}" value="${c.qCount}" class="w-14 rounded-lg bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700 px-2 py-1 text-center font-bold tabular-nums" /></div>`).join('')}
+          </div>`;
+        }).join('');
+      }
+
+      function updateExamModalLiveSummary() {
+        const cfg = editingExamConfigSnapshot || ensureExamTracker().config;
+        const scores = {};
+        cfg.forEach(c => {
+          const dEl = document.querySelector(`[data-ex-d="${c.id}"]`), yEl = document.querySelector(`[data-ex-y="${c.id}"]`);
+          const q = Number(c.qCount || 0);
+          let d = Math.min(q, Math.max(0, Number(dEl?.value || 0)));
+          let y = Math.min(q - d, Math.max(0, Number(yEl?.value || 0)));
+          if (dEl && Number(dEl.value) !== d && dEl.value !== '') dEl.value = d;
+          if (yEl && Number(yEl.value) !== y && yEl.value !== '') yEl.value = y;
+          const b = q - d - y, net = d - y / 4;
+          const bEl = document.getElementById(`ex-b-${c.id}`), nEl = document.getElementById(`ex-n-${c.id}`);
+          if (bEl) bEl.textContent = b;
+          if (nEl) nEl.textContent = net.toFixed(2);
+          scores[c.id] = { d, y };
+        });
+        const m = calcExamMetrics({ configSnapshot: cfg, scores });
+        document.getElementById('exam-modal-live-summary').textContent = `Toplam: ${m.totalD}D · ${m.totalY}Y · ${m.totalB}B · Net: ${m.totalNet.toFixed(2)} · Tahminî Puan: ${m.estimatedScore.toFixed(2)}`;
+      }
+
+      function openExamModal(examId = null) {
+        const et = ensureExamTracker();
+        const ex = examId ? et.exams.find(x => x.id === examId) : null;
+        editingExamConfigSnapshot = ex?.configSnapshot ? JSON.parse(JSON.stringify(ex.configSnapshot)) : JSON.parse(JSON.stringify(et.config));
+        document.getElementById('exam-modal-title').textContent = ex ? 'Denemeyi Düzenle' : 'Yeni Adli Yargı Denemesi';
+        document.getElementById('exam-id-input').value = ex ? ex.id : '';
+        document.getElementById('exam-name-input').value = ex ? ex.name : `Adli Yargı Deneme ${et.exams.length + 1}`;
+        document.getElementById('exam-pub-input').value = ex?.publisher || '';
+        document.getElementById('exam-no-input').value = ex?.no || (et.exams.length + 1);
+        document.getElementById('exam-date-input').value = ex?.date || new Date().toISOString().slice(0, 10);
+        document.getElementById('exam-s1-input').value = ex?.session1Mins || '';
+        document.getElementById('exam-s2-input').value = ex?.session2Mins || '';
+        document.getElementById('exam-note-input').value = ex?.note || '';
+
+        const groups = [['GYGK', 'A. Genel Yetenek & Genel Kültür (1. Oturum)'], ['ORTAK', 'B. Ortak Alan Bilgisi (1. Oturum)'], ['OZEL', 'C. Adli Yargı Özel Alan Bilgisi (2. Oturum)']];
+        document.getElementById('exam-modal-subjects').innerHTML = groups.map(([gKey, gTitle]) => {
+          const subs = editingExamConfigSnapshot.filter(c => c.group === gKey);
+          return `<div class="rounded-xl border border-stone-200 dark:border-stone-800 overflow-hidden">
+            <div class="bg-stone-100/80 dark:bg-stone-800/80 px-3 py-2 text-xs font-bold">${gTitle}</div>
+            <div class="divide-y divide-stone-100 dark:divide-stone-800">
+              ${subs.map(c => {
+                const sc = ex?.scores?.[c.id] || { d: '', y: '' };
+                return `<div class="grid grid-cols-12 items-center gap-2 px-3 py-1.5 text-xs">
+                  <div class="col-span-5 sm:col-span-6 truncate font-medium">${escapeHtml(c.name)} <span class="text-stone-400">(${c.qCount})</span></div>
+                  <div class="col-span-2"><input type="number" min="0" max="${c.qCount}" data-ex-d="${c.id}" value="${sc.d}" placeholder="D" class="w-full rounded-lg bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-1.5 py-1 text-center tabular-nums" /></div>
+                  <div class="col-span-2"><input type="number" min="0" max="${c.qCount}" data-ex-y="${c.id}" value="${sc.y}" placeholder="Y" class="w-full rounded-lg bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-1.5 py-1 text-center tabular-nums" /></div>
+                  <div class="col-span-1 text-center text-stone-400 tabular-nums" id="ex-b-${c.id}" title="Boş">${c.qCount}</div>
+                  <div class="col-span-2 text-right font-bold tabular-nums" id="ex-n-${c.id}">0.00</div>
+                </div>`;
+              }).join('')}
+            </div>
+          </div>`;
+        }).join('');
+        updateExamModalLiveSummary();
+        document.getElementById('exam-modal').classList.remove('hidden');
+      }
+
+      document.getElementById('btn-open-new-exam').addEventListener('click', () => openExamModal());
+      document.getElementById('btn-close-exam-modal').addEventListener('click', () => document.getElementById('exam-modal').classList.add('hidden'));
+      document.getElementById('btn-cancel-exam-modal').addEventListener('click', () => document.getElementById('exam-modal').classList.add('hidden'));
+      document.getElementById('exam-modal-subjects').addEventListener('input', updateExamModalLiveSummary);
+      document.getElementById('exam-subject-chart-select').addEventListener('change', () => renderExamAnalytics(getSortedExams().map(ex => ({ ...ex, m: calcExamMetrics(ex) }))));
+
+      document.getElementById('exam-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const et = ensureExamTracker();
+        const id = document.getElementById('exam-id-input').value;
+        const cfg = editingExamConfigSnapshot || et.config;
+        const scores = {};
+        cfg.forEach(c => {
+          const q = Number(c.qCount || 0);
+          const d = Math.min(q, Math.max(0, Number(document.querySelector(`[data-ex-d="${c.id}"]`)?.value || 0)));
+          const y = Math.min(q - d, Math.max(0, Number(document.querySelector(`[data-ex-y="${c.id}"]`)?.value || 0)));
+          scores[c.id] = { d, y };
+        });
+        const payload = {
+          name: document.getElementById('exam-name-input').value.trim(),
+          publisher: document.getElementById('exam-pub-input').value.trim(),
+          no: Number(document.getElementById('exam-no-input').value || 1),
+          date: document.getElementById('exam-date-input').value,
+          session1Mins: Number(document.getElementById('exam-s1-input').value || 0) || null,
+          session2Mins: Number(document.getElementById('exam-s2-input').value || 0) || null,
+          note: document.getElementById('exam-note-input').value.trim(),
+          configSnapshot: cfg,
+          scores
+        };
+        if (id) {
+          const idx = et.exams.findIndex(x => x.id === id);
+          if (idx >= 0) et.exams[idx] = { ...et.exams[idx], ...payload };
+          showToast('Deneme güncellendi.', 'success');
+        } else {
+          et.exams.push({ id: 'ex_' + Date.now(), createdAt: new Date().toISOString(), ...payload });
+          showToast('Yeni deneme kaydedildi!', 'success');
+        }
+        saveState(false, { examTracker: state.examTracker });
+        document.getElementById('exam-modal').classList.add('hidden');
+        renderExamsTab();
+      });
+
+      document.getElementById('btn-save-exam-goals').addEventListener('click', () => {
+        const et = ensureExamTracker();
+        et.goals.targetNet = Math.min(100, Math.max(1, Number(document.getElementById('exam-goal-net').value || 85)));
+        et.goals.weeklyTarget = Math.max(1, Number(document.getElementById('exam-goal-weekly').value || 1));
+        saveState(false, { examTracker: state.examTracker });
+        renderExamsTab();
+        showToast('Deneme hedefleri kaydedildi.', 'success');
+      });
+
+      document.getElementById('exam-mistake-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const et = ensureExamTracker();
+        const subjId = document.getElementById('mistake-subject-select').value;
+        const subj = et.config.find(c => c.id === subjId);
+        et.mistakes.push({
+          id: 'mk_' + Date.now(),
+          examId: document.getElementById('mistake-exam-select').value || null,
+          subjectId: subjId,
+          subjectName: subj ? subj.name : 'Diğer',
+          topic: document.getElementById('mistake-topic-input').value.trim(),
+          reason: document.getElementById('mistake-reason-select').value,
+          resolved: false,
+          createdAt: new Date().toISOString()
+        });
+        document.getElementById('mistake-topic-input').value = '';
+        saveState(false, { examTracker: state.examTracker });
+        renderExamsTab();
+        showToast('Eksik konu kaydedildi.', 'success');
+      });
+
+      document.getElementById('btn-save-exam-config').addEventListener('click', () => {
+        const et = ensureExamTracker();
+        et.config = et.config.map(c => {
+          const v = Number(document.querySelector(`[data-excfg-q="${c.id}"]`)?.value || c.qCount);
+          return { ...c, qCount: Math.max(1, Math.min(50, Math.round(v))) };
+        });
+        saveState(false, { examTracker: state.examTracker });
+        renderExamsTab();
+        showToast('Sınav soru dağılımı güncellendi (eski denemeler korundu).', 'success');
+      });
+
+      document.getElementById('btn-reset-exam-config').addEventListener('click', () => {
+        ensureExamTracker().config = createDefaultExamConfig();
+        saveState(false, { examTracker: state.examTracker });
+        renderExamsTab();
+        showToast('Varsayılan 100 soruluk Adli Yargı dağılımına dönüldü.');
+      });
+
+      document.addEventListener('click', (e) => {
+        const exsub = e.target.closest('.exsub-btn');
+        if (exsub) {
+          currentExamSubtab = exsub.dataset.exsub;
+          document.querySelectorAll('.exsub-panel').forEach(p => p.classList.add('hidden'));
+          document.getElementById(`exsub-${currentExamSubtab}`)?.classList.remove('hidden');
+          document.querySelectorAll('.exsub-btn').forEach(b => {
+            const act = b.dataset.exsub === currentExamSubtab;
+            b.className = act ? 'exsub-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-stone-900 text-stone-900 dark:text-white shadow-xs' : 'exsub-btn px-3 py-1.5 rounded-lg text-xs font-medium text-stone-600 dark:text-stone-400';
+          });
+          if (currentExamSubtab === 'analytics') renderExamAnalytics(getSortedExams().map(ex => ({ ...ex, m: calcExamMetrics(ex) })));
+          return;
+        }
+        const mfBtn = e.target.closest('.mfilter-btn');
+        if (mfBtn) {
+          currentMistakeFilter = mfBtn.dataset.mfilter;
+          document.querySelectorAll('.mfilter-btn').forEach(b => {
+            const act = b.dataset.mfilter === currentMistakeFilter;
+            b.className = act ? 'mfilter-btn px-2.5 py-1 rounded-full text-[11px] font-semibold bg-stone-900 text-white dark:bg-stone-100 dark:text-stone-900' : 'mfilter-btn px-2.5 py-1 rounded-full text-[11px] font-medium bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300';
+          });
+          renderExamMistakes(getSortedExams().map(ex => ({ ...ex, m: calcExamMetrics(ex) })));
+          return;
+        }
+        const detBtn = e.target.closest('[data-toggle-exam-detail]');
+        if (detBtn) { document.getElementById(`exam-detail-${detBtn.dataset.toggleExamDetail}`)?.classList.toggle('hidden'); return; }
+        const editEx = e.target.closest('[data-edit-exam]');
+        if (editEx) { openExamModal(editEx.dataset.editExam); return; }
+        const delEx = e.target.closest('[data-delete-exam]');
+        if (delEx) {
+          const et = ensureExamTracker();
+          et.exams = et.exams.filter(x => x.id !== delEx.dataset.deleteExam);
+          saveState(false, { examTracker: state.examTracker });
+          renderExamsTab(); showToast('Deneme silindi.'); return;
+        }
+        const tMk = e.target.closest('[data-toggle-mistake]');
+        if (tMk) {
+          const mk = ensureExamTracker().mistakes.find(m => m.id === tMk.dataset.toggleMistake);
+          if (mk) {
+            mk.resolved = !mk.resolved;
+            mk.resolvedAt = mk.resolved ? new Date().toISOString() : null;
+            saveState(false, { examTracker: state.examTracker });
+            renderExamsTab();
+          }
+          return;
+        }
+        const dMk = e.target.closest('[data-delete-mistake]');
+        if (dMk) {
+          const et = ensureExamTracker();
+          et.mistakes = et.mistakes.filter(m => m.id !== dMk.dataset.deleteMistake);
+          saveState(false, { examTracker: state.examTracker });
+          renderExamsTab(); return;
+        }
       });
 
       applyTheme(); switchTab('today'); renderTodayTab(); updateTimerDisplay(); initFirebase();
