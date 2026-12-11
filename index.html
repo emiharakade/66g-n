@@ -63,7 +63,7 @@
         <button data-tab="map" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">66 Gün Haritası</button>
         <button data-tab="analytics" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">Analiz &amp; Gelişim</button>
         <button data-tab="tree" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">🌳 Ağacım</button>
-        <button data-tab="exams" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">⚖️ Denemeler</button>
+        <button data-tab="exams" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">⚖️ Hâkimlik</button>
         <button data-tab="settings" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">Alışkanlıklar</button>
       </nav>
 
@@ -611,18 +611,24 @@
       </div>
     </section>
 
-    <!-- TAB 7: ADLİ YARGI DENEME TAKİBİ (BAĞIMSIZ) -->
+    <!-- TAB 7: ADLİ YARGI HÂKİMLİK MERKEZİ (BAĞIMSIZ) -->
     <section id="tab-exams" class="tab-panel hidden space-y-6">
-      <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800 p-5 sm:p-6 shadow-sm flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <div class="flex items-center gap-2 flex-wrap">
-            <h2 class="text-xl font-bold tracking-tight">⚖️ Adli Yargı · Haftalık Deneme Takibi</h2>
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sky-100 text-sky-800 dark:bg-sky-900/40 dark:text-sky-300">XP'den Bağımsız</span>
+      <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h2 class="text-xl font-bold tracking-tight">⚖️ Adli Yargı Hâkimlik Merkezi</h2>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sky-100 text-sky-800 dark:bg-sky-900/40 dark:text-sky-300">XP'den Bağımsız</span>
+            </div>
+            <p class="text-xs sm:text-sm text-stone-500 dark:text-stone-400 mt-1">100 Soru (30 GY-GK · 35 Ortak Alan · 35 Adli Özel Alan) · Haftalık Deneme &amp; Müfredat Konu Takibi</p>
           </div>
-          <p class="text-xs sm:text-sm text-stone-500 dark:text-stone-400 mt-1">100 Soru (30 GY-GK · 35 Ortak Alan · 35 Adli Özel Alan) · 130 dk · 4 Yanlış 1 Doğruyu Götürür</p>
-        </div>
-        <div class="flex flex-wrap items-center gap-2">
           <div class="flex bg-stone-100 dark:bg-stone-800 p-1 rounded-xl gap-1">
+            <button data-hakpillar="exams" class="hak-pillar-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-white dark:bg-stone-900 text-stone-900 dark:text-white shadow-xs flex items-center gap-1.5"><span>📊</span><span>Deneme Takibi</span></button>
+            <button data-hakpillar="topics" class="hak-pillar-btn px-3.5 py-2 rounded-lg text-xs font-semibold text-stone-600 dark:text-stone-400 flex items-center gap-1.5"><span>📚</span><span>Konu Takibi</span></button>
+          </div>
+        </div>
+        <div id="hak-pillar-exams-bar" class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-stone-100 dark:border-stone-800">
+          <div class="flex flex-wrap bg-stone-100 dark:bg-stone-800 p-1 rounded-xl gap-1">
             <button data-exsub="overview" class="exsub-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-stone-900 text-stone-900 dark:text-white shadow-xs">Özet &amp; Denemeler</button>
             <button data-exsub="analytics" class="exsub-btn px-3 py-1.5 rounded-lg text-xs font-medium text-stone-600 dark:text-stone-400">Analiz &amp; Isı Haritası</button>
             <button data-exsub="mistakes" class="exsub-btn px-3 py-1.5 rounded-lg text-xs font-medium text-stone-600 dark:text-stone-400">Yanlış &amp; Eksikler</button>
@@ -632,8 +638,20 @@
         </div>
       </div>
 
+      <!-- PILLAR 1 WRAPPER: DENEME TAKİBİ -->
+      <div id="hak-pillar-exams" class="space-y-6">
+
       <!-- SUBTAB 1: ÖZET & DENEMELER -->
       <div id="exsub-overview" class="exsub-panel space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-1.5" id="exam-type-filter-bar">
+            <button data-extype-filter="FULL" class="extype-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-stone-900 text-white dark:bg-stone-100 dark:text-stone-900">Tam Deneme (100)</button>
+            <button data-extype-filter="GYGK" class="extype-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 text-stone-600 dark:text-stone-300">GY-GK (30)</button>
+            <button data-extype-filter="ORTAK" class="extype-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 text-stone-600 dark:text-stone-300">Ortak Alan (35)</button>
+            <button data-extype-filter="OZEL" class="extype-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 text-stone-600 dark:text-stone-300">Adli Özel (35)</button>
+          </div>
+          <span id="exam-active-scope-note" class="text-[11px] text-stone-500 dark:text-stone-400">Farklı soru sayıları birbirine karışmaz</span>
+        </div>
         <div id="exam-kpis" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -729,6 +747,10 @@
                 <select id="mistake-subject-select" required class="w-full rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-3 py-1.5 text-xs"></select>
               </div>
               <div>
+                <label class="block text-[11px] font-semibold mb-1">Müfredat Konusu (Opsiyonel)</label>
+                <select id="mistake-curriculum-select" class="w-full rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-3 py-1.5 text-xs"></select>
+              </div>
+              <div>
                 <label class="block text-[11px] font-semibold mb-1">Konu / Madde</label>
                 <input id="mistake-topic-input" type="text" required placeholder="Örn: Sebepsiz Zenginleşme zamanaşımı" class="w-full rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-sage-500/40" />
               </div>
@@ -772,7 +794,7 @@
         <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800 p-5 sm:p-6 shadow-sm space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 class="text-base font-bold">Adli Yargı Soru Dağılımı Yapılandırması</h3>
+              <div class="flex items-center gap-2 flex-wrap"><h3 class="text-base font-bold">Adli Yargı Soru Dağılımı Yapılandırması</h3><span id="exam-config-total-badge" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">100 Soru ✓</span></div>
               <p class="text-xs text-stone-500 dark:text-stone-400">İleride ÖSYM soru sayıları değişirse buradan güncelleyebilirsin. Geçmiş denemeler kendi soru dağılımını korur.</p>
             </div>
             <div class="flex items-center gap-2">
@@ -782,6 +804,51 @@
           </div>
           <div id="exam-config-editor" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
         </div>
+      </div>
+      </div>
+
+      <!-- PILLAR 2 WRAPPER: KONU TAKİBİ -->
+      <div id="hak-pillar-topics" class="hidden space-y-6">
+        <div id="topic-kpis" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+        <div class="bg-gradient-to-br from-amber-50/80 to-stone-50 dark:from-amber-950/25 dark:to-stone-900 rounded-2xl border border-amber-200/80 dark:border-amber-800/50 p-4 sm:p-5 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold flex items-center gap-1.5"><span>🧭</span><span>Bugün Ne Çalışmalıyım? (Akıllı Öncelik)</span></h3>
+              <p class="text-[11px] text-stone-500 dark:text-stone-400">Deneme eksiklerin, tekrar vakti gelen konular ve zayıf derslerine göre en acil 3 öneri.</p>
+            </div>
+            <span id="topic-due-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">0 tekrar vakti</span>
+          </div>
+          <div id="topic-recommendations-list" class="grid grid-cols-1 md:grid-cols-3 gap-2.5"></div>
+        </div>
+
+        <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800 p-4 sm:p-5 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[220px]">
+              <input id="topic-search-input" type="text" placeholder="Konu veya ders ara..." class="w-full sm:w-64 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-sage-500/40" />
+              <select id="topic-group-filter" class="rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-3 py-1.5 text-xs">
+                <option value="ALL">Tüm Alanlar (17 Ders)</option>
+                <option value="GYGK">Genel Yetenek &amp; Kültür</option>
+                <option value="ORTAK">Ortak Alan Bilgisi</option>
+                <option value="OZEL">Adli Yargı Özel Alan</option>
+              </select>
+              <select id="topic-status-filter" class="rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-3 py-1.5 text-xs">
+                <option value="ALL">Tüm Konular</option>
+                <option value="TODO">Tamamlanmayanlar</option>
+                <option value="DONE">Tamamlananlar</option>
+              </select>
+            </div>
+            <div class="flex items-center gap-2 text-[11px] text-stone-500">
+              <span>📖 Konu · 🔁 Tekrar · ✍️ Soru · <strong class="text-sage-700 dark:text-sage-400">📅 Bugüne Ekle</strong> ile günlük alt hedefe gönder</span>
+            </div>
+          </div>
+          <form id="topic-add-form" class="flex flex-wrap items-center gap-2 pt-2 border-t border-stone-100 dark:border-stone-800">
+            <select id="topic-add-subject" class="rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-3 py-1.5 text-xs"></select>
+            <input id="topic-add-title" type="text" required placeholder="Özel konu başlığı ekle (örn: İcra İflas Kanunu 2026 Değişiklikleri)" class="flex-1 min-w-[200px] rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-sage-500/40" />
+            <button type="submit" class="px-3.5 py-1.5 rounded-xl bg-sage-700 hover:bg-sage-800 text-white text-xs font-semibold">+ Konu Ekle</button>
+          </form>
+        </div>
+
+        <div id="topic-curriculum-list" class="space-y-4"></div>
       </div>
     </section>
 
@@ -810,7 +877,16 @@
       <form id="exam-form" class="space-y-4">
         <input type="hidden" id="exam-id-input" />
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          <div class="sm:col-span-2">
+          <div>
+            <label class="block text-[11px] font-semibold mb-1">Deneme Türü</label>
+            <select id="exam-type-input" class="w-full rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-3 py-1.5 text-xs font-semibold">
+              <option value="FULL">Tam Deneme (100 Soru)</option>
+              <option value="GYGK">GY-GK Denemesi (30 Soru)</option>
+              <option value="ORTAK">Ortak Alan Denemesi (35 Soru)</option>
+              <option value="OZEL">Adli Özel Alan Denemesi (35 Soru)</option>
+            </select>
+          </div>
+          <div>
             <label class="block text-[11px] font-semibold mb-1">Deneme Adı</label>
             <input id="exam-name-input" type="text" required placeholder="Örn: Adli Yargı TG Deneme 1" class="w-full rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-sage-500/40" />
           </div>
@@ -1090,6 +1166,16 @@
           mistakes: []
         };
       }
+      function createInitialTopicTracker() {
+        return { progress: {}, customTopics: [], hiddenTopicIds: [] };
+      }
+      function ensureTopicTracker(s = state) {
+        if (!s.topicTracker || typeof s.topicTracker !== 'object') s.topicTracker = createInitialTopicTracker();
+        if (!s.topicTracker.progress) s.topicTracker.progress = {};
+        if (!Array.isArray(s.topicTracker.customTopics)) s.topicTracker.customTopics = [];
+        if (!Array.isArray(s.topicTracker.hiddenTopicIds)) s.topicTracker.hiddenTopicIds = [];
+        return s.topicTracker;
+      }
       function ensureExamTracker(s = state) {
         if (!s.examTracker || typeof s.examTracker !== 'object') s.examTracker = createInitialExamTracker();
         if (!s.examTracker.goals) s.examTracker.goals = { targetNet: 85, weeklyTarget: 1 };
@@ -1105,7 +1191,8 @@
           habits: JSON.parse(JSON.stringify(DEFAULT_HABITS)),
           logs: {}, journals: {}, reflections: {}, focusSessions: 0,
           focusLogs: [], desires: {}, asgari: {}, unlockedBadges: {}, dayHabitCounts: {},
-          examTracker: createInitialExamTracker()
+          examTracker: createInitialExamTracker(),
+          topicTracker: createInitialTopicTracker()
         };
       }
       function getCalendarTodayDay(s = state) {
@@ -1138,6 +1225,7 @@
       function normalizeHabits(s) {
         if (!s) return;
         ensureExamTracker(s);
+        ensureTopicTracker(s);
         if (!Array.isArray(s.habits)) return;
         s.habits = s.habits.map(h => {
           const isHak = isHakimlikHabit(h);
@@ -1723,7 +1811,7 @@
                     <span class="font-semibold text-stone-600 dark:text-stone-300">Alt Hedefler · <span class="${doneSubCount === subgoals.length ? 'text-emerald-600 dark:text-emerald-400' : 'text-sage-700 dark:text-sage-400'}">${doneSubCount}/${subgoals.length} (%${subPct})</span></span>
                     ${isDayOverride ? `<span class="px-1.5 py-0.5 rounded-md text-[10px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">Bugüne özel</span>` : ''}
                   </div>
-                  <button type="button" data-edit-day-subgoals="${h.id}" class="text-[11px] font-medium text-stone-400 hover:text-sage-700 dark:hover:text-sage-300 transition-colors" title="Sadece bugün için alt hedefleri düzenle">Bugünü Düzenle</button>
+                  <div class="flex items-center gap-2">${isHakimlikHabit(h) ? `<button type="button" data-goto-topics="1" class="text-[11px] font-semibold text-sky-600 dark:text-sky-400 hover:underline">📚 Konu Takibi</button>` : ''}<button type="button" data-edit-day-subgoals="${h.id}" class="text-[11px] font-medium text-stone-400 hover:text-sage-700 dark:hover:text-sage-300 transition-colors" title="Sadece bugün için alt hedefleri düzenle">Bugünü Düzenle</button></div>
                 </div>
                 <div class="w-full h-1.5 rounded-full bg-stone-100 dark:bg-stone-800 overflow-hidden">
                   <div class="h-full rounded-full transition-all duration-300 ${doneSubCount === subgoals.length ? 'bg-emerald-500' : 'bg-sage-600'}" style="width: ${subPct}%"></div>
@@ -2075,7 +2163,7 @@
               { label: 'Birikimli Ortalama (%)', data: cumAvg, borderColor: '#D97706', borderDash: [5, 5], tension: 0.3, pointRadius: 0 }
             ]
           },
-          options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 0, max: 100, grid: { color: gridColor }, ticks: { color: textColor, callback: v => '%' + v } }, x: { grid: { display: false }, ticks: { color: textColor } } } }
+          options: { responsive: true, maintainAspectRatio: false, scales: { y: { suggestedMin: 0, suggestedMax: 100, grid: { color: gridColor }, ticks: { color: textColor, callback: v => '%' + v } }, x: { grid: { display: false }, ticks: { color: textColor } } } }
         });
 
         // 3) İLİM SUBTAB
@@ -2542,8 +2630,15 @@
           const log = getDayLog(state.activeDay);
           if (!Array.isArray(log.subgoals[habitId])) log.subgoals[habitId] = [];
           const arr = log.subgoals[habitId], pos = arr.indexOf(sgId);
-          if (pos >= 0) arr.splice(pos, 1); else arr.push(sgId);
+          const wasChecked = pos >= 0;
+          if (wasChecked) arr.splice(pos, 1); else arr.push(sgId);
           const activeSgs = getDaySubgoals(state.activeDay, h);
+          const toggledSg = activeSgs.find(sg => sg.id === sgId);
+          if (!wasChecked && toggledSg?.topicId) {
+            const tt = ensureTopicTracker();
+            if (!tt.progress[toggledSg.topicId]) tt.progress[toggledSg.topicId] = { konu: false, tekrar: false, soru: false };
+            tt.progress[toggledSg.topicId].konu = true;
+          }
           const allDone = activeSgs.length > 0 && activeSgs.every(sg => arr.includes(sg.id));
           const cIdx = log.completed.indexOf(habitId);
           if (allDone && cIdx < 0) {
@@ -2557,7 +2652,7 @@
           }
           if (!state.dayHabitCounts) state.dayHabitCounts = {};
           if (!state.dayHabitCounts[state.activeDay]) state.dayHabitCounts[state.activeDay] = state.habits.length;
-          saveState(false, { [`logs.${state.activeDay}`]: state.logs[state.activeDay], [`dayHabitCounts.${state.activeDay}`]: state.dayHabitCounts[state.activeDay] });
+          saveState(false, { [`logs.${state.activeDay}`]: state.logs[state.activeDay], [`dayHabitCounts.${state.activeDay}`]: state.dayHabitCounts[state.activeDay], topicTracker: state.topicTracker });
           checkAndNotifyNewBadges();
           renderTodayTab(); return;
         }
@@ -2804,6 +2899,7 @@
           darkMode: state.darkMode,
           habits: state.habits,
           examTracker: state.examTracker,
+          topicTracker: state.topicTracker,
           activeDay: getCalendarTodayDay(state)
         };
         saveState(); applyTheme();
@@ -2865,10 +2961,33 @@
 
 
       // ==================== ADLİ YARGI DENEME TAKİBİ (BAĞIMSIZ) ====================
-      let currentExamSubtab = 'overview', currentMistakeFilter = 'open', examTrendChartInst = null, examSubjectChartInst = null, editingExamConfigSnapshot = null;
+      let currentExamSubtab = 'overview', currentExamTypeFilter = 'FULL', currentMistakeFilter = 'open', examTrendChartInst = null, examSubjectChartInst = null, editingExamConfigSnapshot = null;
+      const EXAM_TYPE_LABELS = { FULL: 'Tam Deneme', GYGK: 'GY-GK Denemesi', ORTAK: 'Ortak Alan', OZEL: 'Adli Özel Alan' };
+      const SR_INTERVALS = [1, 3, 7, 14, 30];
+
+      function getLocalDateStr(d = new Date()) {
+        const y = d.getFullYear(), m = String(d.getMonth() + 1).padStart(2, '0'), day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+      function addDaysLocalStr(dateStr, days) {
+        const p = (dateStr || getLocalDateStr()).split('-').map(Number);
+        const d = new Date(p[0], (p[1] || 1) - 1, p[2] || 1);
+        d.setDate(d.getDate() + days);
+        return getLocalDateStr(d);
+      }
+
+      function getExamType(exam) {
+        return exam?.examType && EXAM_TYPE_LABELS[exam.examType] ? exam.examType : 'FULL';
+      }
+      function getConfigForExamType(cfg, examType) {
+        if (examType === 'FULL') return cfg;
+        return cfg.filter(c => c.group === examType);
+      }
 
       function calcExamMetrics(exam) {
-        const cfg = Array.isArray(exam.configSnapshot) && exam.configSnapshot.length ? exam.configSnapshot : ensureExamTracker().config;
+        const baseCfg = Array.isArray(exam.configSnapshot) && exam.configSnapshot.length ? exam.configSnapshot : ensureExamTracker().config;
+        const eType = getExamType(exam);
+        const cfg = getConfigForExamType(baseCfg, eType);
         const scores = exam.scores || {};
         const groups = { GYGK: { d: 0, y: 0, b: 0, q: 0, net: 0 }, ORTAK: { d: 0, y: 0, b: 0, q: 0, net: 0 }, OZEL: { d: 0, y: 0, b: 0, q: 0, net: 0 } };
         const bySubject = {};
@@ -2888,17 +3007,21 @@
         const totalNet = groups.GYGK.net + alan.net;
         const gygkRate = groups.GYGK.q > 0 ? Math.max(0, (groups.GYGK.net / groups.GYGK.q) * 100) : 0;
         const alanRate = alan.q > 0 ? Math.max(0, (alan.net / alan.q) * 100) : 0;
-        const estimatedScore = Number((gygkRate * 0.2 + alanRate * 0.8).toFixed(2));
-        return { cfg, groups, alan, bySubject, totalD, totalY, totalB, totalQ, totalNet, estimatedScore };
+        const estimatedScore = eType === 'FULL'
+          ? Number((gygkRate * 0.2 + alanRate * 0.8).toFixed(2))
+          : Number((totalQ > 0 ? Math.max(0, (totalNet / totalQ) * 100) : 0).toFixed(2));
+        return { cfg, eType, groups, alan, bySubject, totalD, totalY, totalB, totalQ, totalNet, estimatedScore };
       }
 
-      function getSortedExams() {
+      function getSortedExams(examTypeFilter = null) {
         const et = ensureExamTracker();
-        return [...et.exams].sort((a, b) => (a.date || '').localeCompare(b.date || '') || (Number(a.no || 0) - Number(b.no || 0)) || (a.createdAt || '').localeCompare(b.createdAt || ''));
+        const arr = examTypeFilter ? et.exams.filter(ex => getExamType(ex) === examTypeFilter) : et.exams;
+        return [...arr].sort((a, b) => (a.date || '').localeCompare(b.date || '') || (Number(a.no || 0) - Number(b.no || 0)) || (a.createdAt || '').localeCompare(b.createdAt || ''));
       }
 
       function getIsoWeekKey(dateStr) {
-        const d = dateStr ? new Date(dateStr + 'T12:00:00') : new Date();
+        const p = (dateStr || getLocalDateStr()).split('-').map(Number);
+        const d = new Date(p[0], (p[1] || 1) - 1, p[2] || 1, 12, 0, 0);
         const day = (d.getDay() + 6) % 7;
         d.setDate(d.getDate() - day + 3);
         const firstThu = new Date(d.getFullYear(), 0, 4);
@@ -2908,10 +3031,12 @@
 
       function renderExamsTab() {
         const et = ensureExamTracker();
-        const sorted = getSortedExams();
-        const enriched = sorted.map(ex => ({ ...ex, m: calcExamMetrics(ex) }));
+        const allEnriched = getSortedExams().map(ex => ({ ...ex, m: calcExamMetrics(ex) }));
+        const enriched = allEnriched.filter(ex => getExamType(ex) === currentExamTypeFilter);
         document.getElementById('exam-goal-net').value = et.goals.targetNet ?? 85;
         document.getElementById('exam-goal-weekly').value = et.goals.weeklyTarget ?? 1;
+        const scopeNote = document.getElementById('exam-active-scope-note');
+        if (scopeNote) scopeNote.textContent = `${EXAM_TYPE_LABELS[currentExamTypeFilter]} · ${enriched.length} kayıt`;
 
         const last = enriched[enriched.length - 1];
         const prev = enriched.length > 1 ? enriched[enriched.length - 2] : null;
@@ -2921,14 +3046,16 @@
         const avgAllNet = enriched.length ? (enriched.reduce((s, x) => s + x.m.totalNet, 0) / enriched.length) : 0;
         const bestNet = enriched.length ? Math.max(...enriched.map(x => x.m.totalNet)) : 0;
         const bestScore = enriched.length ? Math.max(...enriched.map(x => x.m.estimatedScore)) : 0;
-        const targetNet = Number(et.goals.targetNet || 85);
+        const scopeMaxQ = last ? last.m.totalQ : (currentExamTypeFilter === 'FULL' ? 100 : currentExamTypeFilter === 'GYGK' ? 30 : 35);
+        const targetNet = currentExamTypeFilter === 'FULL' ? Number(et.goals.targetNet || 85) : Math.round((Number(et.goals.targetNet || 85) / 100) * scopeMaxQ * 10) / 10;
         const targetPct = last ? Math.min(100, Math.max(0, Math.round((last.m.totalNet / targetNet) * 100))) : 0;
         const netDelta = (last && prev) ? (last.m.totalNet - prev.m.totalNet) : null;
+        const scoreLbl = currentExamTypeFilter === 'FULL' ? 'Ağırlıklı Endeks' : 'Başarı';
 
         document.getElementById('exam-kpis').innerHTML = [
-          ['Son Deneme Neti', last ? `${last.m.totalNet.toFixed(2)}` : '—', last ? `Tahminî Puan: ${last.m.estimatedScore.toFixed(2)}${netDelta !== null ? ` (${netDelta >= 0 ? '+' : ''}${netDelta.toFixed(2)})` : ''}` : 'Henüz deneme yok', '📝'],
-          ['Son 3 Deneme Ort.', last3.length ? `${avg3Net.toFixed(2)}` : '—', last3.length ? `Tahminî Puan Ort: ${avg3Score.toFixed(2)}` : 'En az 1 deneme ekle', '📈'],
-          ['Genel Ort. & Rekor', enriched.length ? `${avgAllNet.toFixed(2)}` : '—', enriched.length ? `Rekor: ${bestNet.toFixed(2)} net (${bestScore.toFixed(1)} p)` : `${enriched.length} deneme`, '🏆'],
+          ['Son Deneme Neti', last ? `${last.m.totalNet.toFixed(2)} / ${last.m.totalQ}` : '—', last ? `${scoreLbl}: ${last.m.estimatedScore.toFixed(1)}${netDelta !== null ? ` (${netDelta >= 0 ? '+' : ''}${netDelta.toFixed(2)})` : ''}` : 'Bu türde deneme yok', '📝'],
+          [`Son ${last3.length || 3} Deneme Ort.`, last3.length ? `${avg3Net.toFixed(2)}` : '—', last3.length ? `${scoreLbl} Ort: ${avg3Score.toFixed(1)} (${last3.length} deneme)` : 'En az 1 deneme ekle', '📈'],
+          ['Genel Ort. & Rekor', enriched.length ? `${avgAllNet.toFixed(2)}` : '—', enriched.length ? `Rekor: ${bestNet.toFixed(2)} net (${bestScore.toFixed(1)})` : `${enriched.length} deneme`, '🏆'],
           ['Hedef Nete Uzaklık', last ? `%${targetPct}` : '%0', last ? (last.m.totalNet >= targetNet ? `Hedef (${targetNet}) aşıldı!` : `${targetNet} net hedefine ${(targetNet - last.m.totalNet).toFixed(2)} net kaldı`) : `Hedef: ${targetNet} net`, '🎯']
         ].map(([t, v, s, ic]) => `
           <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800 p-4 shadow-sm">
@@ -2937,9 +3064,9 @@
             <div class="text-[11px] text-stone-500 dark:text-stone-400 mt-0.5">${s}</div>
           </div>`).join('');
 
-        const thisWeekKey = getIsoWeekKey(new Date().toISOString().slice(0, 10));
+        const thisWeekKey = getIsoWeekKey(getLocalDateStr());
         const weekAgoDate = new Date(); weekAgoDate.setDate(weekAgoDate.getDate() - 7);
-        const prevWeekKey = getIsoWeekKey(weekAgoDate.toISOString().slice(0, 10));
+        const prevWeekKey = getIsoWeekKey(getLocalDateStr(weekAgoDate));
         const thisWeekExams = enriched.filter(x => getIsoWeekKey(x.date) === thisWeekKey);
         const prevWeekExams = enriched.filter(x => getIsoWeekKey(x.date) === prevWeekKey);
         const wTarget = Number(et.goals.weeklyTarget || 1);
@@ -2989,7 +3116,7 @@
                 <div class="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <div class="flex items-center gap-2 flex-wrap">
-                      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-stone-200 dark:bg-stone-700">#${ex.no || '·'}</span>
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-stone-200 dark:bg-stone-700">#${ex.no || '·'}</span><span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-sky-100 text-sky-800 dark:bg-sky-900/40 dark:text-sky-300">${EXAM_TYPE_LABELS[getExamType(ex)]}</span>
                       <h4 class="font-bold text-sm">${escapeHtml(ex.name)}</h4>
                       ${ex.publisher ? `<span class="text-xs text-stone-500">· ${escapeHtml(ex.publisher)}</span>` : ''}
                     </div>
@@ -3024,6 +3151,7 @@
         renderExamAnalytics(enriched);
         renderExamMistakes(enriched);
         renderExamConfigEditor();
+        if (currentHakPillar === 'topics') renderTopicsTab();
         lucide.createIcons();
       }
 
@@ -3062,7 +3190,7 @@
               labels,
               datasets: [{ label: selCfg ? selCfg.name : 'Net', data: enriched.map(x => Number((x.m.bySubject[selId]?.net ?? 0).toFixed(2))), borderColor: '#0284c7', backgroundColor: 'rgba(2,132,199,0.12)', fill: true, tension: 0.3, borderWidth: 2.5 }]
             },
-            options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 0, max: selCfg?.qCount || 6, grid: { color: gridC }, ticks: { color: tickC } }, x: { grid: { display: false }, ticks: { color: tickC } } }, plugins: { legend: { display: false } } }
+            options: { responsive: true, maintainAspectRatio: false, scales: { y: { suggestedMin: 0, suggestedMax: selCfg?.qCount || 6, grid: { color: gridC }, ticks: { color: tickC } }, x: { grid: { display: false }, ticks: { color: tickC } } }, plugins: { legend: { display: false } } }
           });
         }
 
@@ -3117,8 +3245,10 @@
         const et = ensureExamTracker();
         const mExamSel = document.getElementById('mistake-exam-select');
         const mSubjSel = document.getElementById('mistake-subject-select');
-        mExamSel.innerHTML = `<option value="">Genel / Denemesiz</option>` + [...enriched].reverse().map(x => `<option value="${x.id}">#${x.no || '·'} ${escapeHtml(x.name)}</option>`).join('');
+        const allEx = getSortedExams();
+        mExamSel.innerHTML = `<option value="">Genel / Denemesiz</option>` + [...allEx].reverse().map(x => `<option value="${x.id}">#${x.no || '·'} ${escapeHtml(x.name)}</option>`).join('');
         mSubjSel.innerHTML = et.config.map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('');
+        populateMistakeCurriculumSelect();
 
         const counts = {};
         et.mistakes.filter(m => !m.resolved).forEach(m => { counts[m.reason] = (counts[m.reason] || 0) + 1; });
@@ -3160,6 +3290,12 @@
           ['ORTAK', 'B. Ortak Alan Bilgisi'],
           ['OZEL', 'C. Adli Yargı Özel Alan']
         ];
+        const totQ = cfg.reduce((s, c) => s + Number(c.qCount || 0), 0);
+        const totBadge = document.getElementById('exam-config-total-badge');
+        if (totBadge) {
+          totBadge.textContent = totQ === 100 ? '100 Soru ✓' : `Toplam ${totQ} Soru (Standart 100)`;
+          totBadge.className = totQ === 100 ? 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300' : 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300';
+        }
         document.getElementById('exam-config-editor').innerHTML = groups.map(([gKey, gTitle]) => {
           const subs = cfg.filter(c => c.group === gKey);
           const sum = subs.reduce((s, c) => s + Number(c.qCount || 0), 0);
@@ -3171,7 +3307,8 @@
       }
 
       function updateExamModalLiveSummary() {
-        const cfg = editingExamConfigSnapshot || ensureExamTracker().config;
+        const eType = document.getElementById('exam-type-input')?.value || 'FULL';
+        const cfg = getConfigForExamType(editingExamConfigSnapshot || ensureExamTracker().config, eType);
         const scores = {};
         cfg.forEach(c => {
           const dEl = document.querySelector(`[data-ex-d="${c.id}"]`), yEl = document.querySelector(`[data-ex-y="${c.id}"]`);
@@ -3186,32 +3323,21 @@
           if (nEl) nEl.textContent = net.toFixed(2);
           scores[c.id] = { d, y };
         });
-        const m = calcExamMetrics({ configSnapshot: cfg, scores });
+        const m = calcExamMetrics({ examType: eType, configSnapshot: editingExamConfigSnapshot || ensureExamTracker().config, scores });
         document.getElementById('exam-modal-live-summary').textContent = `Toplam: ${m.totalD}D · ${m.totalY}Y · ${m.totalB}B · Net: ${m.totalNet.toFixed(2)} · Tahminî Puan: ${m.estimatedScore.toFixed(2)}`;
       }
 
-      function openExamModal(examId = null) {
-        const et = ensureExamTracker();
-        const ex = examId ? et.exams.find(x => x.id === examId) : null;
-        editingExamConfigSnapshot = ex?.configSnapshot ? JSON.parse(JSON.stringify(ex.configSnapshot)) : JSON.parse(JSON.stringify(et.config));
-        document.getElementById('exam-modal-title').textContent = ex ? 'Denemeyi Düzenle' : 'Yeni Adli Yargı Denemesi';
-        document.getElementById('exam-id-input').value = ex ? ex.id : '';
-        document.getElementById('exam-name-input').value = ex ? ex.name : `Adli Yargı Deneme ${et.exams.length + 1}`;
-        document.getElementById('exam-pub-input').value = ex?.publisher || '';
-        document.getElementById('exam-no-input').value = ex?.no || (et.exams.length + 1);
-        document.getElementById('exam-date-input').value = ex?.date || new Date().toISOString().slice(0, 10);
-        document.getElementById('exam-s1-input').value = ex?.session1Mins || '';
-        document.getElementById('exam-s2-input').value = ex?.session2Mins || '';
-        document.getElementById('exam-note-input').value = ex?.note || '';
-
-        const groups = [['GYGK', 'A. Genel Yetenek & Genel Kültür (1. Oturum)'], ['ORTAK', 'B. Ortak Alan Bilgisi (1. Oturum)'], ['OZEL', 'C. Adli Yargı Özel Alan Bilgisi (2. Oturum)']];
+      function renderExamModalSubjects(existingScores = {}) {
+        const eType = document.getElementById('exam-type-input').value || 'FULL';
+        const allGroups = [['GYGK', 'A. Genel Yetenek & Genel Kültür (1. Oturum)'], ['ORTAK', 'B. Ortak Alan Bilgisi (1. Oturum)'], ['OZEL', 'C. Adli Yargı Özel Alan Bilgisi (2. Oturum)']];
+        const groups = eType === 'FULL' ? allGroups : allGroups.filter(([k]) => k === eType);
         document.getElementById('exam-modal-subjects').innerHTML = groups.map(([gKey, gTitle]) => {
-          const subs = editingExamConfigSnapshot.filter(c => c.group === gKey);
+          const subs = (editingExamConfigSnapshot || ensureExamTracker().config).filter(c => c.group === gKey);
           return `<div class="rounded-xl border border-stone-200 dark:border-stone-800 overflow-hidden">
             <div class="bg-stone-100/80 dark:bg-stone-800/80 px-3 py-2 text-xs font-bold">${gTitle}</div>
             <div class="divide-y divide-stone-100 dark:divide-stone-800">
               ${subs.map(c => {
-                const sc = ex?.scores?.[c.id] || { d: '', y: '' };
+                const sc = existingScores[c.id] || { d: '', y: '' };
                 return `<div class="grid grid-cols-12 items-center gap-2 px-3 py-1.5 text-xs">
                   <div class="col-span-5 sm:col-span-6 truncate font-medium">${escapeHtml(c.name)} <span class="text-stone-400">(${c.qCount})</span></div>
                   <div class="col-span-2"><input type="number" min="0" max="${c.qCount}" data-ex-d="${c.id}" value="${sc.d}" placeholder="D" class="w-full rounded-lg bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-1.5 py-1 text-center tabular-nums" /></div>
@@ -3224,6 +3350,24 @@
           </div>`;
         }).join('');
         updateExamModalLiveSummary();
+      }
+
+      function openExamModal(examId = null) {
+        const et = ensureExamTracker();
+        const ex = examId ? et.exams.find(x => x.id === examId) : null;
+        editingExamConfigSnapshot = ex?.configSnapshot ? JSON.parse(JSON.stringify(ex.configSnapshot)) : JSON.parse(JSON.stringify(et.config));
+        const initType = ex ? getExamType(ex) : currentExamTypeFilter;
+        document.getElementById('exam-modal-title').textContent = ex ? 'Denemeyi Düzenle' : 'Yeni Adli Yargı Denemesi';
+        document.getElementById('exam-id-input').value = ex ? ex.id : '';
+        document.getElementById('exam-type-input').value = initType;
+        document.getElementById('exam-name-input').value = ex ? ex.name : `${EXAM_TYPE_LABELS[initType]} ${et.exams.length + 1}`;
+        document.getElementById('exam-pub-input').value = ex?.publisher || '';
+        document.getElementById('exam-no-input').value = ex?.no || (et.exams.length + 1);
+        document.getElementById('exam-date-input').value = ex?.date || getLocalDateStr();
+        document.getElementById('exam-s1-input').value = ex?.session1Mins || '';
+        document.getElementById('exam-s2-input').value = ex?.session2Mins || '';
+        document.getElementById('exam-note-input').value = ex?.note || '';
+        renderExamModalSubjects(ex?.scores || {});
         document.getElementById('exam-modal').classList.remove('hidden');
       }
 
@@ -3231,13 +3375,26 @@
       document.getElementById('btn-close-exam-modal').addEventListener('click', () => document.getElementById('exam-modal').classList.add('hidden'));
       document.getElementById('btn-cancel-exam-modal').addEventListener('click', () => document.getElementById('exam-modal').classList.add('hidden'));
       document.getElementById('exam-modal-subjects').addEventListener('input', updateExamModalLiveSummary);
+
+      function populateMistakeCurriculumSelect() {
+        const subjId = document.getElementById('mistake-subject-select')?.value;
+        const curSel = document.getElementById('mistake-curriculum-select');
+        if (!curSel) return;
+        const tps = subjId ? getAllTopicsForSubject(subjId) : [];
+        curSel.innerHTML = `<option value="">Bağlı konu seç (isteğe bağlı)</option>` + tps.map(t => `<option value="${t.id}">${escapeHtml(t.title)}</option>`).join('');
+      }
+      document.getElementById('mistake-subject-select').addEventListener('change', populateMistakeCurriculumSelect);
+      document.getElementById('exam-type-input').addEventListener('change', () => renderExamModalSubjects({}));
+
       document.getElementById('exam-subject-chart-select').addEventListener('change', () => renderExamAnalytics(getSortedExams().map(ex => ({ ...ex, m: calcExamMetrics(ex) }))));
 
       document.getElementById('exam-form').addEventListener('submit', (e) => {
         e.preventDefault();
         const et = ensureExamTracker();
         const id = document.getElementById('exam-id-input').value;
-        const cfg = editingExamConfigSnapshot || et.config;
+        const eType = document.getElementById('exam-type-input').value || 'FULL';
+        const fullCfg = editingExamConfigSnapshot || et.config;
+        const cfg = getConfigForExamType(fullCfg, eType);
         const scores = {};
         cfg.forEach(c => {
           const q = Number(c.qCount || 0);
@@ -3246,6 +3403,7 @@
           scores[c.id] = { d, y };
         });
         const payload = {
+          examType: eType,
           name: document.getElementById('exam-name-input').value.trim(),
           publisher: document.getElementById('exam-pub-input').value.trim(),
           no: Number(document.getElementById('exam-no-input').value || 1),
@@ -3253,9 +3411,10 @@
           session1Mins: Number(document.getElementById('exam-s1-input').value || 0) || null,
           session2Mins: Number(document.getElementById('exam-s2-input').value || 0) || null,
           note: document.getElementById('exam-note-input').value.trim(),
-          configSnapshot: cfg,
+          configSnapshot: fullCfg,
           scores
         };
+        currentExamTypeFilter = eType;
         if (id) {
           const idx = et.exams.findIndex(x => x.id === id);
           if (idx >= 0) et.exams[idx] = { ...et.exams[idx], ...payload };
@@ -3283,11 +3442,13 @@
         const et = ensureExamTracker();
         const subjId = document.getElementById('mistake-subject-select').value;
         const subj = et.config.find(c => c.id === subjId);
+        const linkedTopicId = document.getElementById('mistake-curriculum-select')?.value || null;
         et.mistakes.push({
           id: 'mk_' + Date.now(),
           examId: document.getElementById('mistake-exam-select').value || null,
           subjectId: subjId,
           subjectName: subj ? subj.name : 'Diğer',
+          topicId: linkedTopicId,
           topic: document.getElementById('mistake-topic-input').value.trim(),
           reason: document.getElementById('mistake-reason-select').value,
           resolved: false,
@@ -3344,12 +3505,31 @@
         if (detBtn) { document.getElementById(`exam-detail-${detBtn.dataset.toggleExamDetail}`)?.classList.toggle('hidden'); return; }
         const editEx = e.target.closest('[data-edit-exam]');
         if (editEx) { openExamModal(editEx.dataset.editExam); return; }
+        const etfBtn = e.target.closest('[data-extype-filter]');
+        if (etfBtn) {
+          currentExamTypeFilter = etfBtn.dataset.extypeFilter;
+          document.querySelectorAll('.extype-btn').forEach(b => {
+            const act = b.dataset.extypeFilter === currentExamTypeFilter;
+            b.className = act ? 'extype-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-stone-900 text-white dark:bg-stone-100 dark:text-stone-900' : 'extype-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 text-stone-600 dark:text-stone-300';
+          });
+          renderExamsTab(); return;
+        }
         const delEx = e.target.closest('[data-delete-exam]');
         if (delEx) {
+          if (delEx.dataset.armed !== '1') {
+            delEx.dataset.armed = '1';
+            delEx.innerHTML = '<span class="text-[10px] font-bold px-1">Sil?</span>';
+            delEx.classList.add('bg-red-600', 'text-white');
+            showToast('Silmek için tekrar tıkla (bağlı eksikler korunur).', 'warn');
+            setTimeout(() => { if (delEx.isConnected && delEx.dataset.armed === '1') renderExamsTab(); }, 3500);
+            return;
+          }
           const et = ensureExamTracker();
-          et.exams = et.exams.filter(x => x.id !== delEx.dataset.deleteExam);
+          const delId = delEx.dataset.deleteExam;
+          et.exams = et.exams.filter(x => x.id !== delId);
+          et.mistakes.forEach(mk => { if (mk.examId === delId) mk.examId = null; });
           saveState(false, { examTracker: state.examTracker });
-          renderExamsTab(); showToast('Deneme silindi.'); return;
+          renderExamsTab(); showToast('Deneme silindi; eksik konu kayıtları korundu.'); return;
         }
         const tMk = e.target.closest('[data-toggle-mistake]');
         if (tMk) {
@@ -3442,7 +3622,7 @@
       document.getElementById('btn-save-day-sg').addEventListener('click', () => {
         if (!daySgHabitId) return;
         const log = getDayLog(state.activeDay);
-        log.subgoalOverrides[daySgHabitId] = daySgTempList.map(sg => ({ id: sg.id, title: (sg.title || '').trim() })).filter(sg => sg.title.length > 0);
+        log.subgoalOverrides[daySgHabitId] = daySgTempList.map(sg => ({ ...sg, id: sg.id, title: (sg.title || '').trim() })).filter(sg => sg.title.length > 0);
         syncDayCompletionForSubgoals(state.activeDay, daySgHabitId);
         saveState(false, { [`logs.${state.activeDay}`]: state.logs[state.activeDay] });
         document.getElementById('day-subgoals-modal').classList.add('hidden');
@@ -3458,6 +3638,355 @@
         document.getElementById('day-subgoals-modal').classList.add('hidden');
         renderTodayTab();
         showToast(`${state.activeDay}. gün genel şablona döndürüldü.`);
+      });
+
+
+      // ==================== ADLİ YARGI KONU TAKİBİ (BAĞIMSIZ) ====================
+      let currentHakPillar = 'exams';
+      const HAKIMLIK_CURRICULUM = [
+        { subjectId: 'ex_turkce', topics: [
+          { id: 'tp_tr_1', title: 'Sözcükte ve Cümlede Anlam' },
+          { id: 'tp_tr_2', title: 'Paragrafta Anlam ve Yapı' },
+          { id: 'tp_tr_3', title: 'Ses Bilgisi, Yazım ve Noktalama' },
+          { id: 'tp_tr_4', title: 'Sözcük Türleri, Cümlenin Ögeleri ve Anlatım Bozukluğu' }
+        ]},
+        { subjectId: 'ex_mat', topics: [
+          { id: 'tp_mat_1', title: 'Temel Kavramlar, Sayılar ve Bölünebilme' },
+          { id: 'tp_mat_2', title: 'Denklemler, Eşitsizlikler, Üslü ve Köklü Sayılar' },
+          { id: 'tp_mat_3', title: 'Oran-Orantı ve Yüzde-Kâr-Zarar Problemleri' },
+          { id: 'tp_mat_4', title: 'Yaş, İşçi, Havuz ve Hareket Problemleri' },
+          { id: 'tp_mat_5', title: 'Kümeler, Permütasyon, Kombinasyon ve Olasılık' }
+        ]},
+        { subjectId: 'ex_kultur', topics: [
+          { id: 'tp_kul_1', title: 'İslamiyet Öncesi Türk Devletleri Kültür ve Medeniyeti' },
+          { id: 'tp_kul_2', title: 'İlk Türk-İslam Devletleri ve Anadolu Selçuklu' },
+          { id: 'tp_kul_3', title: 'Osmanlı Devlet Yönetimi ve Merkez/Taşra Teşkilatı' },
+          { id: 'tp_kul_4', title: 'Osmanlı Hukuk, Ekonomi, Eğitim ve Kültür Yapısı' }
+        ]},
+        { subjectId: 'ex_inkilap', topics: [
+          { id: 'tp_ink_1', title: 'Osmanlı Son Dönem, Trablusgarp, Balkan ve I. Dünya Savaşı' },
+          { id: 'tp_ink_2', title: 'Millî Mücadele Hazırlık Dönemi ve Kongreler' },
+          { id: 'tp_ink_3', title: 'I. TBMM ve Kurtuluş Savaşı Cepheleri' },
+          { id: 'tp_ink_4', title: 'Atatürk İlkeleri, İnkılaplar ve Dış Politika' }
+        ]},
+        { subjectId: 'ex_yurttaslik', topics: [
+          { id: 'tp_yur_1', title: 'Hukukun Temel Kavramları ve Kaynakları' },
+          { id: 'tp_yur_2', title: 'Devlet Biçimleri, Hükümet Sistemleri ve Demokrasi' },
+          { id: 'tp_yur_3', title: 'Temel Hak ve Ödevler Özeti' }
+        ]},
+        { subjectId: 'ex_anayasa', topics: [
+          { id: 'tp_ana_1', title: 'Türk Anayasa Tarihi ve 1982 Anayasası Temel İlkeleri' },
+          { id: 'tp_ana_2', title: 'Temel Hak ve Hürriyetlerin Sınırlandırılması ve Korunması' },
+          { id: 'tp_ana_3', title: 'Yasama (TBMM Görev, Yetki ve Yasama Dokunulmazlığı)' },
+          { id: 'tp_ana_4', title: 'Yürütme (Cumhurbaşkanı, Kararnameler ve OHAL)' },
+          { id: 'tp_ana_5', title: 'Yargı ve Anayasa Mahkemesi (İptal Davası & Bireysel Başvuru)' }
+        ]},
+        { subjectId: 'ex_idare', topics: [
+          { id: 'tp_ida_1', title: 'İdare Hukuku İlkeleri, İdarenin Bütünlüğü ve Teşkilatı' },
+          { id: 'tp_ida_2', title: 'İdari İşlemler ve İdari Sözleşmeler' },
+          { id: 'tp_ida_3', title: 'Kamu Görevlileri, Memur Hakları ve Disiplin Hukuku' },
+          { id: 'tp_ida_4', title: 'Kamu Malları ve Kamulaştırma' },
+          { id: 'tp_ida_5', title: 'İdarenin Mali Sorumluluğu (Hizmet & Kusursuz Sorumluluk)' }
+        ]},
+        { subjectId: 'ex_iyuk', topics: [
+          { id: 'tp_iyu_1', title: 'İdari Yargı Teşkilatı, Görev ve Yetki' },
+          { id: 'tp_iyu_2', title: 'İptal ve Tam Yargı Davaları (Ehliyet & Menfaat)' },
+          { id: 'tp_iyu_3', title: 'Dava Açma Süreleri ve Üst Makamlara Başvuru' },
+          { id: 'tp_iyu_4', title: 'Yürütmenin Durdurulması ve İlk İnceleme' },
+          { id: 'tp_iyu_5', title: 'Kanun Yolları (İstinaf, Temyiz, Yargılamanın Yenilenmesi)' }
+        ]},
+        { subjectId: 'ex_hmk', topics: [
+          { id: 'tp_hmk_1', title: 'Görev, Yetki, Yargı Yeri Belirlenmesi ve Hâkimin Yasaklılığı' },
+          { id: 'tp_hmk_2', title: 'Dava Şartları, İlk İtirazlar ve Dava Çeşitleri' },
+          { id: 'tp_hmk_3', title: 'Ön İnceleme, Tahkikat, İspat ve Deliller' },
+          { id: 'tp_hmk_4', title: 'Geçici Hukuki Korumalar (İhtiyati Tedbir & Delil Tespiti)' },
+          { id: 'tp_hmk_5', title: 'Hüküm, İstinaf, Temyiz ve Yargılamanın İadesi' }
+        ]},
+        { subjectId: 'ex_medeni', topics: [
+          { id: 'tp_med_1', title: 'Başlangıç Hükümleri ve Kişiler Hukuku' },
+          { id: 'tp_med_2', title: 'Aile Hukuku (Evlenme, Boşanma, Mal Rejimleri)' },
+          { id: 'tp_med_3', title: 'Miras Hukuku (Yasal Mirasçılar, Tasarruflar, Tenkis)' },
+          { id: 'tp_med_4', title: 'Eşya Hukuku (Zilyetlik, Tapu Sicili, Taşınmaz/Taşınır Mülkiyeti)' },
+          { id: 'tp_med_5', title: 'Sınırlı Ayni Haklar (İrtifak, Taşınmaz Yükü ve Rehin)' }
+        ]},
+        { subjectId: 'ex_mohuk', topics: [
+          { id: 'tp_moh_1', title: 'Milletlerarası Hukukun Kaynakları ve Antlaşmalar' },
+          { id: 'tp_moh_2', title: 'Devletin Yetkisi, Diplomatik Dokunulmazlık ve Deniz Hukuku' },
+          { id: 'tp_moh_3', title: 'MÖHUK Genel Hükümler (Atıf, Kamu Düzeni, Doğrudan Kurallar)' },
+          { id: 'tp_moh_4', title: 'Kanunlar İhtilafı (Sözleşme, Haksız Fiil, Aile & Miras)' },
+          { id: 'tp_moh_5', title: 'Milletlerarası Usul Hukuku ve Tanıma-Tenfiz' }
+        ]},
+        { subjectId: 'ex_borclar', topics: [
+          { id: 'tp_bor_1', title: 'Sözleşmenin Kurulması, İrade Sakatlıkları, Gabin ve Temsil' },
+          { id: 'tp_bor_2', title: 'Haksız Fiil ve Sebepsiz Zenginleşme' },
+          { id: 'tp_bor_3', title: 'Borçların İfası ve İfa Edilmemesi (Borçlu/Alacaklı Temerrüdü)' },
+          { id: 'tp_bor_4', title: 'Borcu Sona Erdiren Sebepler ve Zamanaşımı' },
+          { id: 'tp_bor_5', title: 'Özel Borç İlişkileri (Satım, Kira, Eser, Vekâlet, Kefalet)' }
+        ]},
+        { subjectId: 'ex_ceza', topics: [
+          { id: 'tp_cez_1', title: 'Ceza Hukuku İlkeleri, Zaman ve Yer Bakımından Uygulama' },
+          { id: 'tp_cez_2', title: 'Suçun Unsurları (Kast, Taksir, Hukuka Aykırılık, Kusurluluk)' },
+          { id: 'tp_cez_3', title: 'Teşebbüs, İştirak ve Suçların İçtimaı' },
+          { id: 'tp_cez_4', title: 'Yaptırımlar, Erteleme ve Dava/Ceza Zamanaşımı' },
+          { id: 'tp_cez_5', title: 'Ceza Özel (Hayata, Vücuda, Hürriyete ve Malvarlığına Karşı Suçlar)' },
+          { id: 'tp_cez_6', title: 'Kamu İdaresine ve Adliyeye Karşı Suçlar' }
+        ]},
+        { subjectId: 'ex_cmk', topics: [
+          { id: 'tp_cmk_1', title: 'CMK İlkeleri, Görev, Yetki ve Muhakeme Şartları' },
+          { id: 'tp_cmk_2', title: 'Koruma Tedbirleri (Yakalama, Gözaltı, Tutuklama)' },
+          { id: 'tp_cmk_3', title: 'Arama, Elkoyma, İletişimin Denetlenmesi ve Gizli Tedbirler' },
+          { id: 'tp_cmk_4', title: 'Soruşturma Evresi, Uzlaştırma ve İddianamenin İadesi' },
+          { id: 'tp_cmk_5', title: 'Kovuşturma, Duruşma, Delil Yasakları ve Kanun Yolları' }
+        ]},
+        { subjectId: 'ex_ticaret', topics: [
+          { id: 'tp_tic_1', title: 'Ticari İşletme, Tacir, Ticari İş ve Ticari Dava' },
+          { id: 'tp_tic_2', title: 'Ticaret Sicili, Unvan, Haksız Rekabet ve Ticari Defterler' },
+          { id: 'tp_tic_3', title: 'Şirketler Hukuku Genel ve Şahıs Şirketleri' },
+          { id: 'tp_tic_4', title: 'Anonim Şirket (Yönetim Kurulu, Genel Kurul, Paylar) ve Limited' },
+          { id: 'tp_tic_5', title: 'Kıymetli Evrak Hukuku (Poliçe, Bono, Çek)' }
+        ]},
+        { subjectId: 'ex_icra', topics: [
+          { id: 'tp_icr_1', title: 'İcra Teşkilatı, Şikâyet, Süreler ve Tebligat' },
+          { id: 'tp_icr_2', title: 'İlamsız İcra (Ödeme Emri, İtirazın Kaldırılması & İptali)' },
+          { id: 'tp_icr_3', title: 'Haciz, İstihkak, Paraya Çevirme ve Sıra Cetveli' },
+          { id: 'tp_icr_4', title: 'İlamlı İcra, Kambiyo Senetlerine Özgü Takip ve İhtiyati Haciz' },
+          { id: 'tp_icr_5', title: 'İflas, İflas Tasfiyesi ve Konkordato' }
+        ]},
+        { subjectId: 'ex_is', topics: [
+          { id: 'tp_is_1', title: 'İş Kanunu Kapsamı, İş Sözleşmesi Türleri ve Kurulması' },
+          { id: 'tp_is_2', title: 'İşçinin ve İşverenin Borçları, Ücret ve Çalışma Süreleri' },
+          { id: 'tp_is_3', title: 'İş Sözleşmesinin Feshi, İş Güvencesi ve Kıdem/İhbar Tazminatı' },
+          { id: 'tp_is_4', title: 'Toplu İş Hukuku (Sendika, Toplu İş Sözleşmesi, Grev & Lokavt)' }
+        ]}
+      ];
+
+      function switchHakimlikPillar(pillar) {
+        currentHakPillar = pillar;
+        document.getElementById('hak-pillar-exams').classList.toggle('hidden', pillar !== 'exams');
+        document.getElementById('hak-pillar-exams-bar').classList.toggle('hidden', pillar !== 'exams');
+        document.getElementById('hak-pillar-topics').classList.toggle('hidden', pillar !== 'topics');
+        document.querySelectorAll('.hak-pillar-btn').forEach(b => {
+          const act = b.dataset.hakpillar === pillar;
+          b.className = act
+            ? 'hak-pillar-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-white dark:bg-stone-900 text-stone-900 dark:text-white shadow-xs flex items-center gap-1.5'
+            : 'hak-pillar-btn px-3.5 py-2 rounded-lg text-xs font-semibold text-stone-600 dark:text-stone-400 flex items-center gap-1.5';
+        });
+        if (pillar === 'topics') renderTopicsTab();
+      }
+
+      function getAllTopicsForSubject(subjectId) {
+        const tt = ensureTopicTracker();
+        const base = (HAKIMLIK_CURRICULUM.find(c => c.subjectId === subjectId)?.topics || []).filter(t => !tt.hiddenTopicIds.includes(t.id));
+        const custom = tt.customTopics.filter(t => t.subjectId === subjectId);
+        return [...base, ...custom];
+      }
+
+      function renderTopicsTab() {
+        const et = ensureExamTracker();
+        const tt = ensureTopicTracker();
+        const cfg = et.config;
+        const addSubSel = document.getElementById('topic-add-subject');
+        const prevAddSub = addSubSel.value;
+        addSubSel.innerHTML = cfg.map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('');
+        if (prevAddSub && cfg.some(c => c.id === prevAddSub)) addSubSel.value = prevAddSub;
+
+        let totalTopics = 0, konuDone = 0, tekrarDone = 0, soruDone = 0, fullyDone = 0;
+        const groupAgg = { GYGK: { tot: 0, done: 0 }, ORTAK: { tot: 0, done: 0 }, OZEL: { tot: 0, done: 0 } };
+        cfg.forEach(c => {
+          const tps = getAllTopicsForSubject(c.id);
+          tps.forEach(tp => {
+            totalTopics++;
+            const p = tt.progress[tp.id] || {};
+            if (p.konu) konuDone++;
+            if (p.tekrar) tekrarDone++;
+            if (p.soru) soruDone++;
+            if (p.konu && p.tekrar && p.soru) { fullyDone++; groupAgg[c.group].done++; }
+            groupAgg[c.group].tot++;
+          });
+        });
+        const overallPct = totalTopics ? Math.round(((konuDone + tekrarDone + soruDone) / (totalTopics * 3)) * 100) : 0;
+        document.getElementById('topic-kpis').innerHTML = [
+          ['Genel Müfredat', `%${overallPct}`, `${fullyDone} / ${totalTopics} konu 3 aşamalı tamam`, '📚'],
+          ['📖 Konu Çalışması', `${konuDone} / ${totalTopics}`, `%${totalTopics ? Math.round((konuDone / totalTopics) * 100) : 0} tamamlandı`, '📖'],
+          ['🔁 Tekrar & ✍️ Soru', `${tekrarDone} / ${soruDone}`, `Tekrar: ${tekrarDone} · Soru: ${soruDone}`, '✍️'],
+          ['Alan Dağılımı', `${groupAgg.OZEL.done}/${groupAgg.OZEL.tot}`, `GY-GK: ${groupAgg.GYGK.done}/${groupAgg.GYGK.tot} · Ortak: ${groupAgg.ORTAK.done}/${groupAgg.ORTAK.tot}`, '⚖️']
+        ].map(([t, v, s, ic]) => `
+          <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800 p-4 shadow-sm">
+            <div class="flex items-center justify-between text-xs text-stone-500 dark:text-stone-400"><span>${t}</span><span>${ic}</span></div>
+            <div class="text-2xl font-extrabold mt-1 tabular-nums">${v}</div>
+            <div class="text-[11px] text-stone-500 dark:text-stone-400 mt-0.5">${s}</div>
+          </div>`).join('');
+
+        const todayStr = getLocalDateStr();
+        const dueTopicIds = new Set();
+        const mistakeTopicIds = new Set(et.mistakes.filter(m => !m.resolved && m.topicId).map(m => m.topicId));
+        const recs = [];
+        cfg.forEach(c => {
+          const subjMistakes = et.mistakes.filter(m => !m.resolved && m.subjectId === c.id).length;
+          getAllTopicsForSubject(c.id).forEach(tp => {
+            const p = tt.progress[tp.id] || {};
+            const isDue = p.konu && p.nextReviewDate && p.nextReviewDate <= todayStr;
+            if (isDue) dueTopicIds.add(tp.id);
+            const hasMistake = mistakeTopicIds.has(tp.id);
+            let score = 0, reason = '';
+            if (hasMistake) { score += 100; reason = 'Deneme eksiği'; }
+            else if (isDue) { score += 80; reason = 'Tekrar vakti'; }
+            else if (subjMistakes > 0 && !p.konu) { score += 50 + subjMistakes * 5; reason = 'Zayıf ders'; }
+            else if (!p.konu) { score += 10; reason = 'Sıradaki konu'; }
+            if (score > 0) recs.push({ subj: c, tp, score, reason });
+          });
+        });
+        recs.sort((a, b) => b.score - a.score);
+        document.getElementById('topic-due-badge').textContent = `${dueTopicIds.size} tekrar vakti`;
+        const top3 = recs.slice(0, 3);
+        document.getElementById('topic-recommendations-list').innerHTML = !top3.length
+          ? `<p class="col-span-full text-xs text-stone-400">Tüm konular güncel görünüyor!</p>`
+          : top3.map(r => `
+            <div class="rounded-xl bg-white dark:bg-stone-900 border border-amber-200/70 dark:border-stone-800 p-3 flex flex-col justify-between gap-2">
+              <div>
+                <div class="flex items-center justify-between gap-1 text-[10px]">
+                  <span class="font-bold text-stone-500 truncate">${escapeHtml(r.subj.name)}</span>
+                  <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300 font-semibold shrink-0">${r.reason}</span>
+                </div>
+                <div class="text-xs font-bold mt-1 line-clamp-2">${escapeHtml(r.tp.title)}</div>
+              </div>
+              <button type="button" data-send-topic-today="${r.subj.id}::${r.tp.id}" class="w-full py-1.5 rounded-lg bg-sage-100 text-sage-800 dark:bg-sage-900/50 dark:text-sage-200 hover:bg-sage-200 text-[11px] font-semibold transition-colors">📅 Bugüne Ekle</button>
+            </div>`).join('');
+
+        const q = (document.getElementById('topic-search-input').value || '').trim().toLowerCase();
+        const grpF = document.getElementById('topic-group-filter').value;
+        const stF = document.getElementById('topic-status-filter').value;
+        const openMistakes = et.mistakes.filter(m => !m.resolved);
+
+        const cardsHtml = cfg.filter(c => grpF === 'ALL' || c.group === grpF).map(c => {
+          const allTps = getAllTopicsForSubject(c.id);
+          const subjMistakeCount = openMistakes.filter(m => m.subjectId === c.id).length;
+          const subjFull = allTps.filter(tp => { const p = tt.progress[tp.id] || {}; return p.konu && p.tekrar && p.soru; }).length;
+          const subjPct = allTps.length ? Math.round((allTps.reduce((s, tp) => { const p = tt.progress[tp.id] || {}; return s + (p.konu ? 1 : 0) + (p.tekrar ? 1 : 0) + (p.soru ? 1 : 0); }, 0) / (allTps.length * 3)) * 100) : 0;
+
+          const filteredTps = allTps.filter(tp => {
+            const p = tt.progress[tp.id] || {};
+            const isFull = p.konu && p.tekrar && p.soru;
+            if (stF === 'DONE' && !isFull) return false;
+            if (stF === 'TODO' && isFull) return false;
+            if (q && !tp.title.toLowerCase().includes(q) && !c.name.toLowerCase().includes(q)) return false;
+            return true;
+          });
+          if (q && !filteredTps.length) return '';
+
+          const grpLabel = c.group === 'GYGK' ? 'GY-GK' : c.group === 'ORTAK' ? 'Ortak Alan' : 'Adli Özel';
+          return `
+            <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800 p-4 sm:p-5 shadow-sm space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h3 class="text-sm sm:text-base font-bold">${escapeHtml(c.name)}</h3>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-stone-100 dark:bg-stone-800 text-stone-500">${grpLabel} · ${c.qCount} soru</span>
+                  ${subjMistakeCount > 0 ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">⚠️ ${subjMistakeCount} açık deneme eksiği</span>` : ''}
+                </div>
+                <div class="flex items-center gap-2 text-xs font-bold text-sage-700 dark:text-sage-400">
+                  <span>${subjFull}/${allTps.length} (%${subjPct})</span>
+                </div>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-stone-100 dark:bg-stone-800 overflow-hidden"><div class="h-full bg-sage-600 rounded-full transition-all" style="width:${subjPct}%"></div></div>
+              <div class="space-y-1.5">
+                ${filteredTps.map(tp => {
+                  const p = tt.progress[tp.id] || {};
+                  const isCustom = tp.id.startsWith('tp_c_');
+                  return `
+                    <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl border border-stone-200/70 dark:border-stone-800 bg-stone-50/60 dark:bg-stone-800/30">
+                      <div class="flex items-center gap-1.5 flex-wrap"><span class="text-xs font-medium ${p.konu && p.tekrar && p.soru ? 'line-through text-stone-400' : 'text-stone-800 dark:text-stone-200'}">${escapeHtml(tp.title)}</span>${dueTopicIds.has(tp.id) ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">🔔 Tekrar</span>` : ''}${mistakeTopicIds.has(tp.id) ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300">⚠️ Deneme eksiği</span>` : ''}</div>
+                      <div class="flex flex-wrap items-center gap-1.5">
+                        <button type="button" data-topic-stage="${tp.id}::konu" class="px-2 py-1 rounded-lg text-[11px] font-semibold border transition-colors ${p.konu ? 'bg-emerald-600 border-emerald-600 text-white' : 'bg-white dark:bg-stone-900 border-stone-200 dark:border-stone-700 text-stone-600 dark:text-stone-300'}">📖 Konu</button>
+                        <button type="button" data-topic-stage="${tp.id}::tekrar" class="px-2 py-1 rounded-lg text-[11px] font-semibold border transition-colors ${p.tekrar ? 'bg-sky-600 border-sky-600 text-white' : 'bg-white dark:bg-stone-900 border-stone-200 dark:border-stone-700 text-stone-600 dark:text-stone-300'}">🔁 Tekrar</button>
+                        <button type="button" data-topic-stage="${tp.id}::soru" class="px-2 py-1 rounded-lg text-[11px] font-semibold border transition-colors ${p.soru ? 'bg-amber-600 border-amber-600 text-white' : 'bg-white dark:bg-stone-900 border-stone-200 dark:border-stone-700 text-stone-600 dark:text-stone-300'}">✍️ Soru</button>
+                        <button type="button" data-send-topic-today="${c.id}::${tp.id}" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sage-100 text-sage-800 dark:bg-sage-900/50 dark:text-sage-200 hover:bg-sage-200 dark:hover:bg-sage-800 transition-colors" title="Bugün sekmesindeki Hâkimlik alt hedeflerine ekle">📅 Bugüne Ekle</button>
+                        <button type="button" data-delete-topic="${tp.id}::${isCustom ? 'custom' : 'base'}" class="p-1 rounded-lg text-stone-400 hover:text-red-500 text-xs font-bold" title="Listeden Kaldır">×</button>
+                      </div>
+                    </div>`;
+                }).join('')}
+              </div>
+            </div>`;
+        }).join('');
+
+        document.getElementById('topic-curriculum-list').innerHTML = cardsHtml || `<div class="rounded-2xl border border-dashed border-stone-300 dark:border-stone-700 p-8 text-center text-xs text-stone-400">Arama/filtreye uygun konu bulunamadı.</div>`;
+      }
+
+      document.getElementById('topic-search-input').addEventListener('input', renderTopicsTab);
+      document.getElementById('topic-group-filter').addEventListener('change', renderTopicsTab);
+      document.getElementById('topic-status-filter').addEventListener('change', renderTopicsTab);
+      document.getElementById('topic-add-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const tt = ensureTopicTracker();
+        const subjectId = document.getElementById('topic-add-subject').value;
+        const title = document.getElementById('topic-add-title').value.trim();
+        if (!title) return;
+        tt.customTopics.push({ id: 'tp_c_' + Date.now(), subjectId, title });
+        document.getElementById('topic-add-title').value = '';
+        saveState(false, { topicTracker: state.topicTracker });
+        renderTopicsTab();
+        showToast('Özel konu eklendi.', 'success');
+      });
+
+      document.addEventListener('click', (e) => {
+        const pillarBtn = e.target.closest('.hak-pillar-btn');
+        if (pillarBtn) { switchHakimlikPillar(pillarBtn.dataset.hakpillar); return; }
+        const gotoTopics = e.target.closest('[data-goto-topics]');
+        if (gotoTopics) { switchTab('exams'); switchHakimlikPillar('topics'); return; }
+        const stBtn = e.target.closest('[data-topic-stage]');
+        if (stBtn) {
+          const [tpId, stage] = stBtn.dataset.topicStage.split('::');
+          const tt = ensureTopicTracker();
+          if (!tt.progress[tpId]) tt.progress[tpId] = { konu: false, tekrar: false, soru: false, repCount: 0, nextReviewDate: null };
+          const p = tt.progress[tpId];
+          p[stage] = !p[stage];
+          const todayStr = getLocalDateStr();
+          if (stage === 'konu' && p.konu && !p.nextReviewDate) {
+            p.nextReviewDate = addDaysLocalStr(todayStr, SR_INTERVALS[0]);
+          } else if (stage === 'tekrar' && p.tekrar) {
+            const idx = Math.min(SR_INTERVALS.length - 1, Number(p.repCount || 0) + 1);
+            p.repCount = idx;
+            p.nextReviewDate = addDaysLocalStr(todayStr, SR_INTERVALS[idx]);
+          }
+          saveState(false, { topicTracker: state.topicTracker });
+          renderTopicsTab();
+          return;
+        }
+        const sendBtn = e.target.closest('[data-send-topic-today]');
+        if (sendBtn) {
+          const [subjId, tpId] = sendBtn.dataset.sendTopicToday.split('::');
+          const todayCal = getCalendarTodayDay();
+          state.activeDay = todayCal;
+          const hakHabit = state.habits.find(h => isHakimlikHabit(h));
+          if (!hakHabit) { showToast('Hâkimlik alışkanlığı bulunamadı.', 'warn'); return; }
+          const subj = ensureExamTracker().config.find(c => c.id === subjId);
+          const tp = getAllTopicsForSubject(subjId).find(t => t.id === tpId);
+          if (!tp) return;
+          const log = getDayLog(todayCal);
+          const curList = getDaySubgoals(todayCal, hakHabit).map(sg => ({ ...sg }));
+          const label = `${subj ? subj.name + ': ' : ''}${tp.title}`;
+          if (curList.some(sg => sg.topicId === tp.id || sg.title === label)) {
+            showToast('Bu konu zaten bugünkü Hâkimlik alt hedeflerinde var.', 'warn');
+            return;
+          }
+          curList.push({ id: 'sg_tp_' + Date.now(), title: label, topicId: tp.id });
+          log.subgoalOverrides[hakHabit.id] = curList;
+          syncDayCompletionForSubgoals(todayCal, hakHabit.id);
+          saveState(false, { [`logs.${todayCal}`]: state.logs[todayCal] });
+          renderTodayTab();
+          showToast(`Bugünkü (${todayCal}. Gün) Hâkimlik alt hedeflerine eklendi!`, 'success');
+          return;
+        }
+        const delTp = e.target.closest('[data-delete-topic]');
+        if (delTp) {
+          const [tpId, kind] = delTp.dataset.deleteTopic.split('::');
+          const tt = ensureTopicTracker();
+          if (kind === 'custom') tt.customTopics = tt.customTopics.filter(t => t.id !== tpId);
+          else if (!tt.hiddenTopicIds.includes(tpId)) tt.hiddenTopicIds.push(tpId);
+          saveState(false, { topicTracker: state.topicTracker });
+          renderTopicsTab();
+          showToast('Konu listeden kaldırıldı.');
+          return;
+        }
       });
 
       applyTheme(); switchTab('today'); renderTodayTab(); updateTimerDisplay(); initFirebase();
