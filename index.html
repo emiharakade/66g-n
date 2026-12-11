@@ -789,7 +789,8 @@
 
   <footer class="border-t border-stone-200/80 dark:border-stone-800 py-4 px-4 sm:px-6 text-center text-xs text-stone-500 dark:text-stone-400">
     <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
-      <span>Emirhan BAHAR için özel olarak tasarlandı · 66 Günlük Alışkanlık &amp; Tefekkür Yolculuğu</span>
+      <span>66 Günlük Alışkanlık &amp; Tefekkür Yolculuğu</span>
+      <span id="footer-live-clock" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-stone-100 dark:bg-stone-800/80 text-stone-700 dark:text-stone-300 font-semibold tabular-nums">🕒 —</span>
       <span>Açık Kaynak (MIT Lisansı) · Google Bulut Destekli</span>
     </div>
   </footer>
@@ -3406,6 +3407,28 @@
       });
 
       applyTheme(); switchTab('today'); renderTodayTab(); updateTimerDisplay(); initFirebase();
+
+      let lastKnownCalendarDay = getCalendarTodayDay();
+      function updateLiveClockAndMidnightCheck() {
+        const el = document.getElementById('footer-live-clock');
+        const now = new Date();
+        if (el) {
+          const datePart = now.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric', weekday: 'long' });
+          const timePart = now.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+          el.textContent = `🕒 ${datePart} · ${timePart}`;
+        }
+        const calDay = getCalendarTodayDay();
+        if (calDay !== lastKnownCalendarDay) {
+          const wasOnPrevToday = state.activeDay === lastKnownCalendarDay;
+          lastKnownCalendarDay = calDay;
+          if (wasOnPrevToday) state.activeDay = calDay;
+          renderAllActiveViews();
+          showToast(`Yeni güne geçildi: ${calDay}. Gün`, 'success');
+        }
+      }
+      updateLiveClockAndMidnightCheck();
+      setInterval(updateLiveClockAndMidnightCheck, 15000);
+
     })();
   </script>
 </body>
