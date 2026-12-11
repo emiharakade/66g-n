@@ -23,7 +23,7 @@
           colors: {
             paper: '#FAF9F6',
             ink: '#1C1917',
-            sage: { 50: '#F0FDF9', 100: '#CCFBF1', 500: '#14B8A6', 600: '#0D9488', 700: '#0F766E', 800: '#115E59' }
+            sage: { 50: '#F0FDF9', 100: '#CCFBF1', 200: '#99F6E4', 300: '#5EEAD4', 400: '#2DD4BF', 500: '#14B8A6', 600: '#0D9488', 700: '#0F766E', 800: '#115E59', 900: '#134E4A', 950: '#042F2E' }
           }
         }
       }
@@ -62,7 +62,8 @@
         <button data-tab="vakit" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">Vakit &amp; Tefekkür</button>
         <button data-tab="map" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">66 Gün Haritası</button>
         <button data-tab="journal" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">Günlük &amp; Muhasebe</button>
-        <button data-tab="analytics" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">Analiz &amp; Rozetler</button>
+        <button data-tab="analytics" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">Analiz &amp; Gelişim</button>
+        <button data-tab="tree" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">🌳 Ağacım</button>
         <button data-tab="settings" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">Alışkanlıklar</button>
       </nav>
 
@@ -91,7 +92,8 @@
         <button data-tab="vakit" class="nav-btn px-3 py-2 rounded-lg text-xs font-semibold text-left">Vakit &amp; Tefekkür</button>
         <button data-tab="map" class="nav-btn px-3 py-2 rounded-lg text-xs font-semibold text-left">66 Gün Haritası</button>
         <button data-tab="journal" class="nav-btn px-3 py-2 rounded-lg text-xs font-semibold text-left">Günlük &amp; Muhasebe</button>
-        <button data-tab="analytics" class="nav-btn px-3 py-2 rounded-lg text-xs font-semibold text-left">Analiz &amp; Rozetler</button>
+        <button data-tab="analytics" class="nav-btn px-3 py-2 rounded-lg text-xs font-semibold text-left">Analiz &amp; Gelişim</button>
+        <button data-tab="tree" class="nav-btn px-3 py-2 rounded-lg text-xs font-semibold text-left">🌳 İstikamet Ağacı</button>
         <button data-tab="settings" class="nav-btn px-3 py-2 rounded-lg text-xs font-semibold text-left">Alışkanlıklar &amp; Yedekleme</button>
       </div>
     </div>
@@ -581,6 +583,42 @@
       </div>
     </section>
 
+        <!-- TAB 7: İSTİKAMET AĞACI -->
+    <section id="tab-tree" class="tab-panel hidden space-y-6">
+      <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-sage-700 dark:text-sage-400" id="tree-stage-badge">AŞAMA 1 / 7 · YOLCU</div>
+            <h2 class="text-xl font-extrabold tracking-tight" id="tree-stage-title">Toprağa Düşen İlk Tohum</h2>
+            <p class="text-xs text-stone-500 dark:text-stone-400 mt-0.5" id="tree-stage-desc">Her tamamladığın gün ağacını büyütür, her vakit tefekkürü dallarında çiçek açtırır.</p>
+          </div>
+          <div class="text-right">
+            <div class="text-xs text-stone-500 dark:text-stone-400">Sonraki Çevre Eşiği</div>
+            <div class="text-sm font-bold text-amber-700 dark:text-amber-300" id="tree-next-hint">600 XP — Tepeler &amp; Fide</div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl overflow-hidden border border-stone-200/80 dark:border-stone-800 shadow-inner">
+          <div id="tree-svg-container" class="w-full"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+          <div class="p-3.5 rounded-xl bg-stone-50 dark:bg-stone-800/60 border border-stone-200/60 dark:border-stone-700/60">
+            <div class="text-xs font-bold flex items-center gap-1.5"><span>🌿</span><span>Yapraklar &amp; Gövde</span></div>
+            <p class="text-[11px] text-stone-500 dark:text-stone-400 mt-1" id="tree-stat-habits">Tamamlanan alışkanlıklarınla beslenir.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-stone-50 dark:bg-stone-800/60 border border-stone-200/60 dark:border-stone-700/60">
+            <div class="text-xs font-bold flex items-center gap-1.5"><span>🌸</span><span>Çiçekler &amp; Işık</span></div>
+            <p class="text-[11px] text-stone-500 dark:text-stone-400 mt-1" id="tree-stat-vakit">Vakit &amp; Tefekkür okumalarınla açar.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-stone-50 dark:bg-stone-800/60 border border-stone-200/60 dark:border-stone-700/60">
+            <div class="text-xs font-bold flex items-center gap-1.5"><span>⛰️</span><span>Doğa &amp; Çevre</span></div>
+            <p class="text-[11px] text-stone-500 dark:text-stone-400 mt-1" id="tree-stat-env">Rütben yükseldikçe etrafı şenlenir.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- TAB 6: ALIŞKANLIKLAR & AYARLAR -->
     <section id="tab-settings" class="tab-panel hidden space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -887,6 +925,7 @@
         if (currentTab === 'map') renderMapTab();
         if (currentTab === 'journal') renderJournalTab();
         if (currentTab === 'analytics') renderAnalyticsTab();
+        if (currentTab === 'tree') renderTreeTab();
         if (currentTab === 'settings') renderSettingsTab();
       }
 
@@ -1232,6 +1271,7 @@
         if (tabName === 'map') renderMapTab();
         if (tabName === 'journal') renderJournalTab();
         if (tabName === 'analytics') renderAnalyticsTab();
+        if (tabName === 'tree') renderTreeTab();
         if (tabName === 'settings') renderSettingsTab();
         lucide.createIcons();
       }
@@ -1298,7 +1338,7 @@
         container.innerHTML = filtered.map(h => {
           const isDone = log.completed.includes(h.id), streak = getHabitStreak(h.id), noteVal = (log.notes && log.notes[h.id]) || '';
           return `
-            <div draggable="true" data-habit-drag="${h.id}" class="habit-card rounded-2xl border p-4 sm:p-5 shadow-sm flex flex-col justify-between gap-3 transition-all ${isDone ? 'bg-sage-50/70 dark:bg-sage-900/20 border-sage-500/60 dark:border-sage-700' : 'bg-white dark:bg-stone-900 border-stone-200/80 dark:border-stone-800'}">
+            <div draggable="true" data-habit-drag="${h.id}" class="habit-card rounded-2xl border p-4 sm:p-5 shadow-sm flex flex-col justify-between gap-3 transition-all ${isDone ? 'bg-sage-50/70 dark:bg-emerald-950/40 border-sage-500/60 dark:border-emerald-700/70' : 'bg-white dark:bg-stone-900 border-stone-200/80 dark:border-stone-800'}">
               <div class="flex items-start justify-between gap-3">
                 <div class="flex items-start gap-3 min-w-0">
                   <button data-toggle-habit="${h.id}" ${isFutureDay(state.activeDay) ? 'title="Gelecek gün henüz gelmedi"' : ''} class="mt-0.5 w-7 h-7 rounded-xl border-2 flex items-center justify-center shrink-0 transition-colors ${isFutureDay(state.activeDay) ? 'opacity-40 cursor-not-allowed border-stone-300 dark:border-stone-700' : isDone ? 'bg-sage-700 border-sage-700 text-white' : 'border-stone-300 dark:border-stone-600 hover:border-sage-500'}">${isDone ? '<i data-lucide="check" class="w-4 h-4"></i>' : ''}</button>
@@ -1745,6 +1785,196 @@
         document.getElementById('badges-summary').textContent = `${unlockedCount} / ${badges.length} Rozet`;
       }
 
+      function renderTreeTab() {
+        const st = computeStats();
+        const lvl = getLevelInfo(st.totalXP);
+        const stage = lvl.level; // 1..7
+        const isDark = document.documentElement.classList.contains('dark');
+        const vakitDone = getVakitDoneCount();
+        const totalDone = getTotalCompletions();
+        const todayRef = getReflectionEntry(state.activeDay);
+        const morningLit = !!todayRef?.morning?.done;
+        const eveningLit = !!todayRef?.evening?.done;
+
+        const stageInfo = [
+          { title: 'Toprağa Düşen İlk Tohum', desc: 'Niyet toprağına ilk tohum bırakıldı. İlk adımlarınla filizlenmeye başlıyor.', next: '600 XP — Yeşil Tepeler & Genç Fide' },
+          { title: 'Yeşeren Genç Fide', desc: 'Tepeler belirdi, fiden kök salıyor. İstikrarın ilk dalları uzanıyor.', next: '1.600 XP — Akan Dere & Çayırlar' },
+          { title: 'Dere Kenarında Büyüyen Fidan', desc: 'Köklerin yanından berrak bir dere akmaya başladı. Gövden güçleniyor.', next: '3.000 XP — Çiçekler, Taş Yol & Gür Yapraklar' },
+          { title: 'Dallanan İrade Ağacı', desc: 'Çiçekli kırlar ve taş patika belirdi; ağacın artık gölge vermeye başlıyor.', next: '4.800 XP — Uzak Dağlar, Bahar Çiçekleri & Kelebekler' },
+          { title: 'Çiçek Açan Mücâhede Ağacı', desc: 'Ufukta dağlar yükseldi, dalların çiçeklendi ve bahar kelebekleri geldi.', next: '7.200 XP — Meyveler, Kuşlar & Huzur Feneri' },
+          { title: 'Meyve Veren Ulu Çınar', desc: 'Altın meyveler olgunlaştı, kuşlar dallarına kondu; huzurlu bir ilim bahçesi kuruldu.', next: '10.000 XP + 66. Gün — Büyük Sürpriz Manzara!' },
+          { title: 'Sebat Mührü · 66. Gün Çınarı', desc: '66 günlük yolculuğun meyvesi: Gökkuşağı, şelale, fener ışığı ve ulu çınarın tam huzuru.', next: 'Tüm çevre aşamaları tamamlandı! 🌟' }
+        ][stage - 1];
+
+        document.getElementById('tree-stage-badge').textContent = `AŞAMA ${stage} / 7 · ${lvl.title.toUpperCase()}`;
+        document.getElementById('tree-stage-title').textContent = stageInfo.title;
+        document.getElementById('tree-stage-desc').textContent = stageInfo.desc;
+        document.getElementById('tree-next-hint').textContent = stageInfo.next;
+        document.getElementById('tree-stat-habits').textContent = `${totalDone} tamamlanan alışkanlık (${st.maxD}. gün) gövde ve yaprakları büyütüyor.`;
+        document.getElementById('tree-stat-vakit').textContent = `${vakitDone} / 132 vakit tefekkürü gökyüzünü ve çiçekleri aydınlatıyor.`;
+        document.getElementById('tree-stat-env').textContent = stage < 7 ? `Şu an ${stage}. çevre katmanı açık (${7 - stage} sürpriz katman kaldı).` : 'Tüm 7 çevre katmanı ve final sürprizi açık!';
+
+        // Colors adapting cleanly to light & dark mode
+        const skyTop = isDark ? (stage >= 7 ? '#0f172a' : '#0c1424') : (stage >= 7 ? '#bae6fd' : '#e0f2fe');
+        const skyBot = isDark ? (stage >= 7 ? '#1e293b' : '#1c1917') : (stage >= 7 ? '#fef3c7' : '#fafaf9');
+        const hillFar = isDark ? '#1e293b' : '#cbd5e1';
+        const hillMid = isDark ? '#14532d' : '#bbf7d0';
+        const groundCol = isDark ? '#1c2e22' : '#d9f99d';
+        const trunkCol = isDark ? '#78350f' : '#92400e';
+        const leaf1 = isDark ? '#15803d' : '#22c55e';
+        const leaf2 = isDark ? '#166534' : '#16a34a';
+        const leaf3 = isDark ? '#0f766e' : '#10b981';
+
+        let svg = `<svg viewBox="0 0 800 380" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${skyTop}"/>
+              <stop offset="100%" stop-color="${skyBot}"/>
+            </linearGradient>
+            <linearGradient id="streamGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.85"/>
+              <stop offset="100%" stop-color="#0284c7" stop-opacity="0.9"/>
+            </linearGradient>
+            <radialGradient id="haloGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fde047" stop-opacity="0.55"/>
+              <stop offset="100%" stop-color="#fde047" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="800" height="380" fill="url(#skyGrad)"/>`;
+
+        // Stars in dark mode or evening vakit
+        if (isDark || eveningLit) {
+          svg += `<g fill="#fef08a" opacity="${isDark ? 0.75 : 0.45}">
+            <circle cx="95" cy="52" r="1.5"/><circle cx="180" cy="36" r="1.2"/><circle cx="290" cy="68" r="1.8"/>
+            <circle cx="520" cy="42" r="1.4"/><circle cx="630" cy="74" r="1.6"/><circle cx="715" cy="48" r="1.3"/>
+          </g>`;
+        }
+
+        // Morning Sun / Evening Crescent
+        svg += `<circle cx="690" cy="68" r="${morningLit ? 26 : 18}" fill="#facc15" opacity="${morningLit ? 0.95 : 0.55}"/>`;
+        if (morningLit) svg += `<circle cx="690" cy="68" r="44" fill="url(#haloGrad)"/>`;
+        if (eveningLit || isDark) {
+          svg += `<path d="M105 55 A18 18 0 1 0 128 78 A14 14 0 1 1 105 55 Z" fill="#fde047" opacity="0.9"/>`;
+        }
+
+        // Stage 7 Surprise Rainbow / Halo
+        if (stage >= 7) {
+          svg += `<path d="M120 295 A280 230 0 0 1 680 295" fill="none" stroke="#f59e0b" stroke-width="6" opacity="0.28"/>
+                  <path d="M128 295 A272 222 0 0 1 672 295" fill="none" stroke="#10b981" stroke-width="6" opacity="0.25"/>
+                  <path d="M136 295 A264 214 0 0 1 664 295" fill="none" stroke="#38bdf8" stroke-width="6" opacity="0.25"/>`;
+        }
+
+        // Stage 5+ Distant Mountains
+        if (stage >= 5) {
+          svg += `<path d="M0 280 L130 185 L260 265 L390 175 L540 260 L670 190 L800 265 L800 380 L0 380 Z" fill="${hillFar}" opacity="0.55"/>`;
+        }
+
+        // Stage 2+ Rolling Hills
+        if (stage >= 2) {
+          svg += `<path d="M0 295 Q200 245 410 288 T800 275 L800 380 L0 380 Z" fill="${hillMid}" opacity="0.75"/>`;
+        }
+
+        // Foreground Ground
+        svg += `<path d="M0 305 Q400 282 800 305 L800 380 L0 380 Z" fill="${groundCol}"/>`;
+
+        // Stage 7 Waterfall on far hill feeding stream
+        if (stage >= 7) {
+          svg += `<path d="M565 215 Q575 260 568 302 L585 302 Q592 260 582 215 Z" fill="#7dd3fc" opacity="0.7"/>`;
+        }
+
+        // Stage 3+ Winding Brook / Stream
+        if (stage >= 3) {
+          svg += `<path d="M575 300 Q510 322 555 345 T485 380 L545 380 Q610 348 585 322 T590 300 Z" fill="url(#streamGrad)"/>`;
+        }
+
+        // Stage 4+ Stepping Stones & Wildflowers
+        if (stage >= 4) {
+          svg += `<g fill="${isDark ? '#57534e' : '#d6d3d1'}">
+            <ellipse cx="265" cy="342" rx="14" ry="5"/><ellipse cx="305" cy="332" rx="12" ry="4.5"/><ellipse cx="342" cy="322" rx="10" ry="4"/>
+          </g>
+          <g>
+            <circle cx="150" cy="330" r="4" fill="#f472b6"/><circle cx="165" cy="338" r="3.5" fill="#facc15"/>
+            <circle cx="640" cy="335" r="4" fill="#fb7185"/><circle cx="658" cy="325" r="3.5" fill="#facc15"/>
+          </g>`;
+        }
+
+        // Stage 6+ Cozy Lantern & Wooden Bench
+        if (stage >= 6) {
+          svg += `<g>
+            <rect x="215" y="294" width="46" height="6" rx="2" fill="#78350f"/>
+            <rect x="222" y="300" width="4" height="14" fill="#451a03"/><rect x="250" y="300" width="4" height="14" fill="#451a03"/>
+            <rect x="280" y="275" width="4" height="40" fill="#44403c"/>
+            <rect x="275" y="266" width="14" height="12" rx="3" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5"/>
+            <circle cx="282" cy="272" r="18" fill="url(#haloGrad)"/>
+          </g>`;
+        }
+
+        // THE TREE ITSELF (Stages 1..7)
+        if (stage === 1) {
+          svg += `<ellipse cx="400" cy="312" rx="36" ry="10" fill="${trunkCol}" opacity="0.45"/>
+                  <path d="M400 310 Q400 280 400 268" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M400 278 Q382 266 376 274 Q386 286 400 278 Z" fill="${leaf1}"/>
+                  <path d="M400 272 Q418 258 424 268 Q414 280 400 272 Z" fill="${leaf2}"/>`;
+        } else if (stage === 2) {
+          svg += `<path d="M396 312 L398 242 L402 242 L404 312 Z" fill="${trunkCol}"/>
+                  <circle cx="400" cy="230" r="28" fill="${leaf1}"/><circle cx="382" cy="242" r="20" fill="${leaf2}"/><circle cx="418" cy="242" r="20" fill="${leaf3}"/>`;
+        } else if (stage === 3) {
+          svg += `<path d="M392 315 Q396 260 395 215 L405 215 Q404 260 408 315 Z" fill="${trunkCol}"/>
+                  <path d="M398 255 L370 230 M402 245 L430 222" stroke="${trunkCol}" stroke-width="5" stroke-linecap="round"/>
+                  <circle cx="400" cy="200" r="40" fill="${leaf2}"/><circle cx="368" cy="222" r="30" fill="${leaf1}"/><circle cx="432" cy="218" r="30" fill="${leaf3}"/>`;
+        } else {
+          const scale = stage === 4 ? 0.9 : stage === 5 ? 1.0 : stage === 6 ? 1.08 : 1.15;
+          svg += `<g transform="translate(400,315) scale(${scale}) translate(-400,-315)">
+            <path d="M384 318 Q392 250 388 185 L412 185 Q408 250 416 318 Z" fill="${trunkCol}"/>
+            <path d="M394 235 Q355 205 335 182 M406 228 Q445 198 465 178 M398 195 Q380 165 372 145 M404 195 Q425 165 432 145" stroke="${trunkCol}" stroke-width="8" stroke-linecap="round" fill="none"/>
+            <circle cx="400" cy="145" r="56" fill="${leaf2}"/>
+            <circle cx="348" cy="175" r="46" fill="${leaf1}"/>
+            <circle cx="452" cy="172" r="46" fill="${leaf3}"/>
+            <circle cx="372" cy="128" r="40" fill="${leaf1}"/>
+            <circle cx="430" cy="128" r="40" fill="${leaf2}"/>
+            <circle cx="400" cy="182" r="42" fill="${leaf3}"/>`;
+
+          // Stage 5+ Blossoms
+          if (stage >= 5) {
+            svg += `<g fill="#fbcfe8">
+              <circle cx="345" cy="160" r="5"/><circle cx="385" cy="120" r="5.5"/><circle cx="425" cy="130" r="5"/>
+              <circle cx="455" cy="168" r="5"/><circle cx="402" cy="165" r="4.5"/><circle cx="362" cy="188" r="4.5"/>
+            </g>`;
+          }
+          // Stage 6+ Golden Fruits
+          if (stage >= 6) {
+            svg += `<g fill="#facc15" stroke="#ca8a04" stroke-width="1">
+              <circle cx="355" cy="180" r="5.5"/><circle cx="410" cy="142" r="5.5"/><circle cx="442" cy="182" r="5.5"/><circle cx="382" cy="158" r="5"/>
+            </g>`;
+          }
+          svg += `</g>`;
+        }
+
+        // Stage 5+ Butterflies / Fireflies
+        if (stage >= 5) {
+          svg += `<g fill="${isDark ? '#fde047' : '#f472b6'}" opacity="0.85">
+            <circle cx="310" cy="210" r="2.5"/><circle cx="485" cy="195" r="2.5"/><circle cx="445" cy="250" r="2"/>
+          </g>`;
+        }
+
+        // Stage 6+ Birds in sky
+        if (stage >= 6) {
+          svg += `<g stroke="${isDark ? '#cbd5e1' : '#475569'}" stroke-width="2" fill="none" stroke-linecap="round">
+            <path d="M220 95 Q226 88 232 95 Q238 88 244 95"/>
+            <path d="M255 112 Q260 106 265 112 Q270 106 275 112"/>
+          </g>`;
+        }
+
+        // Stage 7 Commemorative Stone Plaque
+        if (stage >= 7) {
+          svg += `<rect x="342" y="328" width="116" height="24" rx="8" fill="${isDark ? '#292524' : '#f5f5f4'}" stroke="#d97706" stroke-width="1.5"/>
+                  <text x="400" y="344" text-anchor="middle" font-size="10.5" font-weight="bold" fill="${isDark ? '#fde68a' : '#92400e'}">66 GÜN · SEBAT MÜHRÜ</text>`;
+        }
+
+        svg += `</svg>`;
+        document.getElementById('tree-svg-container').innerHTML = svg;
+      }
+
       function renderSettingsTab() {
         document.getElementById('setting-start-date').value = state.startDate || '2026-12-10';
         document.getElementById('setting-user-name').value = state.userName || 'Emirhan BAHAR';
@@ -1962,7 +2192,8 @@
       });
       document.getElementById('vakit-archive-search').addEventListener('input', () => renderVakitTab());
 
-      document.getElementById('btn-theme-toggle').addEventListener('click', () => { state.darkMode = !state.darkMode; saveState(); applyTheme(); if (currentTab === 'analytics') renderAnalyticsTab(); });
+      document.getElementById('btn-theme-toggle').addEventListener('click', () => { state.darkMode = !state.darkMode; saveState(); applyTheme(); if (currentTab === 'analytics') renderAnalyticsTab();
+        if (currentTab === 'tree') renderTreeTab(); });
       document.getElementById('btn-mobile-menu').addEventListener('click', () => document.getElementById('mobile-nav').classList.toggle('hidden'));
       document.getElementById('btn-go-journal').addEventListener('click', () => switchTab('journal'));
       document.getElementById('btn-toggle-asgari').addEventListener('click', () => document.getElementById('asgari-panel').classList.toggle('hidden'));
