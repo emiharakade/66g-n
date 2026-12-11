@@ -2360,8 +2360,43 @@
         lucide.createIcons();
       }
 
+      const DEFAULT_PAGE_TITLE = document.title;
+      let timerFinishedTitleTimeout = null;
+      function playFocusTone(type = 'start') {
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          const ctx = new Ctx();
+          const playNote = (freq, startOffset, dur, gainPeak = 0.14) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, ctx.currentTime + startOffset);
+            gain.gain.setValueAtTime(0.0001, ctx.currentTime + startOffset);
+            gain.gain.exponentialRampToValueAtTime(gainPeak, ctx.currentTime + startOffset + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + startOffset + dur);
+            osc.connect(gain); gain.connect(ctx.destination);
+            osc.start(ctx.currentTime + startOffset);
+            osc.stop(ctx.currentTime + startOffset + dur + 0.02);
+          };
+          if (type === 'start') {
+            playNote(523.25, 0, 0.22, 0.12);
+            playNote(659.25, 0.12, 0.32, 0.14);
+          } else {
+            [0, 0.75].forEach(rep => {
+              playNote(523.25, rep, 0.3, 0.15);
+              playNote(659.25, rep + 0.16, 0.3, 0.15);
+              playNote(783.99, rep + 0.32, 0.55, 0.18);
+            });
+          }
+          setTimeout(() => ctx.close().catch(() => {}), 2200);
+        } catch (e) {}
+      }
       function updateTimerDisplay() {
-        document.getElementById('timer-display').textContent = `${String(Math.floor(timerRemaining / 60)).padStart(2, '0')}:${String(timerRemaining % 60).padStart(2, '0')}`;
+        const str = `${String(Math.floor(timerRemaining / 60)).padStart(2, '0')}:${String(timerRemaining % 60).padStart(2, '0')}`;
+        document.getElementById('timer-display').textContent = str;
+        if (timerRunning) document.title = `⏳ ${str} · 66 Gün`;
+        else if (!timerFinishedTitleTimeout) document.title = DEFAULT_PAGE_TITLE;
       }
       function stopTimer() {
         if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
@@ -2398,6 +2433,20 @@
         const pts = mins >= 90 ? Math.max(36, Math.floor(mins * 0.4)) : mins >= 50 ? 20 : mins >= 25 ? 10 : Math.max(1, Math.floor(mins * 0.4));
         const note = autoMins === 0 ? ' · Bu alışkanlıkta oto-tik kapalı' : (!autoChecked && mins < autoMins ? ` · Oto-tik için ${autoMins} dk gerekir` : '');
         showToast(`${mins} dk odak kaydedildi! (+${pts} XP${note})`, 'success');
+        playFocusTone('end');
+        if (!manualEarly) {
+          document.title = '🔔 Odak Bitti! · 66 Gün';
+          clearTimeout(timerFinishedTitleTimeout);
+          timerFinishedTitleTimeout = setTimeout(() => { timerFinishedTitleTimeout = null; if (!timerRunning) document.title = DEFAULT_PAGE_TITLE; }, 12000);
+          if ('Notification' in window && Notification.permission === 'granted') {
+            try {
+              new Notification('⏱️ Odak Süresi Tamamlandı!', {
+                body: `${mins} dk ${targetHabit ? targetHabit.title : 'odak'} kaydedildi (+${pts} XP).`,
+                tag: 'focus-timer-done'
+              });
+            } catch (e) {}
+          }
+        }
       }
 
       let modalSubgoals = [];
@@ -2684,6 +2733,11 @@
       document.getElementById('btn-timer-toggle').addEventListener('click', () => {
         if (timerRunning) stopTimer();
         else {
+          clearTimeout(timerFinishedTitleTimeout); timerFinishedTitleTimeout = null;
+          playFocusTone('start');
+          if ('Notification' in window && Notification.permission === 'default') {
+            Notification.requestPermission().catch(() => {});
+          }
           timerRunning = true;
           timerEndTime = Date.now() + timerRemaining * 1000;
           document.getElementById('btn-timer-toggle').innerHTML = `<i data-lucide="pause" class="w-3.5 h-3.5"></i><span>Duraklat</span>`;
