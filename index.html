@@ -217,6 +217,19 @@
 
       <div id="habits-list" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
 
+      <!-- GÜNÜN ŞAHSİYET DEĞERLENDİRMESİ (1-10) -->
+      <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800 p-4 sm:p-5 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-bold flex items-center gap-1.5"><span>🪞</span><span>Günün Şahsiyet Değerlendirmesi (1–10)</span></h3>
+            <p class="text-[11px] text-stone-500 dark:text-stone-400">Günün genel kalitesini ve irade duruşunu tek dokunuşla işaretle (XP'den bağımsız).</p>
+          </div>
+          <span id="today-persona-badge" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300">Henüz seçilmedi</span>
+        </div>
+        <div id="today-persona-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-2"></div>
+        <p id="today-persona-desc" class="text-xs text-stone-500 dark:text-stone-400 italic min-h-[1rem]"></p>
+      </div>
+
     </section>
 
     <!-- TAB 2: VAKİT & TEFEKKÜR (132 SÖZ & KENDİME NOT) -->
@@ -462,6 +475,17 @@
             </div>
           </div>
         </details>
+
+        <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800 p-5 sm:p-6 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold flex items-center gap-1.5"><span>🪞</span><span>Günlük Şahsiyet Puanı Grafiği (1–10)</span></h3>
+              <p class="text-xs text-stone-500 dark:text-stone-400">Bugün sayfasının altında seçtiğin günlük şahsiyet değerlendirmelerinin seyri.</p>
+            </div>
+            <span id="an-persona-avg-badge" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300">Ortalama: —</span>
+          </div>
+          <div class="h-56"><canvas id="persona-trend-chart"></canvas></div>
+        </div>
       </div>
 
       <!-- SUBTAB 2: İSTİKRAR -->
@@ -1027,6 +1051,13 @@
           <input id="habit-autotick-input" type="number" min="0" placeholder="15" class="w-full rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500/40 tabular-nums" />
           <p class="text-[11px] text-stone-400 dark:text-stone-500 mt-1">0 = Odak süresinden bağımsız (otomatik tik atmaz). Örn. 15, 60, 240 dk.</p>
         </div>
+        <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-stone-50 dark:bg-stone-800/60 border border-stone-200/70 dark:border-stone-700/60 cursor-pointer">
+          <input id="habit-gradual-input" type="checkbox" class="mt-0.5 rounded border-stone-300 text-sage-700 focus:ring-sage-500" />
+          <div>
+            <div class="text-xs font-semibold">Kademeli İlerlemeye İzin Ver (½ Yarım / ✓ Tam)</div>
+            <div class="text-[11px] text-stone-400">Açıkken kutucuk sırayla Boş → ½ (+5 XP) → ✓ (+10 XP) şeklinde döner.</div>
+          </div>
+        </label>
         <div class="pt-2 border-t border-stone-200/80 dark:border-stone-800 space-y-2">
           <div class="flex items-center justify-between">
             <label class="block text-xs font-semibold">Alt Hedefler (İsteğe Bağlı)</label>
@@ -1192,7 +1223,8 @@
           logs: {}, journals: {}, reflections: {}, focusSessions: 0,
           focusLogs: [], desires: {}, asgari: {}, unlockedBadges: {}, dayHabitCounts: {},
           examTracker: createInitialExamTracker(),
-          topicTracker: createInitialTopicTracker()
+          topicTracker: createInitialTopicTracker(),
+          dayPersonas: {}
         };
       }
       function getCalendarTodayDay(s = state) {
@@ -1375,6 +1407,7 @@
       function getDayLog(day) {
         if (!state.logs[day]) state.logs[day] = { completed: [], notes: {}, subgoals: {}, subgoalOverrides: {} };
         if (!Array.isArray(state.logs[day].completed)) state.logs[day].completed = [];
+        if (!Array.isArray(state.logs[day].partial)) state.logs[day].partial = [];
         if (!state.logs[day].notes) state.logs[day].notes = {};
         if (!state.logs[day].subgoals) state.logs[day].subgoals = {};
         if (!state.logs[day].subgoalOverrides) state.logs[day].subgoalOverrides = {};
@@ -1406,9 +1439,11 @@
         return s.habits.length || 1;
       }
       function getDayCompletionRatio(day, s = state) {
-        if (!s.logs[day]?.completed?.length) return 0;
+        const compLen = s.logs[day]?.completed?.length || 0;
+        const partLen = s.logs[day]?.partial?.length || 0;
+        if (!compLen && !partLen) return 0;
         const denom = Math.max(1, getDayHabitCount(day, s));
-        return Math.min(1, s.logs[day].completed.length / denom);
+        return Math.min(1, (compLen + partLen * 0.5) / denom);
       }
       function getTotalCompletions(s = state) { return Object.values(s.logs).reduce((a, l) => a + (l?.completed?.length || 0), 0); }
       function getVakitDoneCount(s = state) {
@@ -1521,14 +1556,15 @@
         let habitsXP = 0, vakitReadXP = 0, vakitNoteXP = 0, journalXP = 0, perfectBonusXP = 0;
         for (let d = 1; d <= maxD; d++) {
           const completedLen = s.logs[d]?.completed?.length || 0;
-          habitsXP += Math.min(80, completedLen * 10);
+          const partialLen = s.logs[d]?.partial?.length || 0;
+          habitsXP += Math.min(80, completedLen * 10 + partialLen * 5);
           const ref = s.reflections?.[d];
           if (ref?.morning?.done) vakitReadXP += 10;
           if (ref?.evening?.done) vakitReadXP += 10;
           if (ref?.morning?.note?.trim()) vakitNoteXP += 5;
           if (ref?.evening?.note?.trim()) vakitNoteXP += 5;
           
-          if (getDayCompletionRatio(d, s) >= 1) perfectBonusXP += 15;
+          if ((s.logs[d]?.completed?.length || 0) >= Math.max(1, getDayHabitCount(d, s))) perfectBonusXP += 15;
           const sgMap = s.logs?.[d]?.subgoals || {};
           s.habits.forEach(h => {
             const activeSgs = getDaySubgoals(d, h, s);
@@ -1703,7 +1739,7 @@
 
       function getHabitStreak(id) {
         const maxD = getCalendarTodayDay(state);
-        let st = 0; for (let d = maxD; d >= 1; d--) { if (state.logs[d]?.completed?.includes(id)) st++; else break; } return st;
+        let st = 0; for (let d = maxD; d >= 1; d--) { if (state.logs[d]?.completed?.includes(id) || state.logs[d]?.partial?.includes(id)) st++; else break; } return st;
       }
       function escapeHtml(str) { return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
       function nowTimeStr() { const d = new Date(); return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; }
@@ -1752,9 +1788,12 @@
         
 
         const log = getDayLog(state.activeDay), total = state.habits.length;
-        const done = log.completed.filter(id => state.habits.some(h => h.id === id)).length;
-        const pct = total ? Math.round((done / total) * 100) : 0;
-        document.getElementById('today-progress-text').textContent = `${done} / ${total} (%${pct})`;
+        const doneFull = log.completed.filter(id => state.habits.some(h => h.id === id)).length;
+        const doneHalf = (log.partial || []).filter(id => !log.completed.includes(id) && state.habits.some(h => h.id === id)).length;
+        const doneEff = doneFull + doneHalf * 0.5;
+        const pct = total ? Math.min(100, Math.round((doneEff / total) * 100)) : 0;
+        const doneStr = Number.isInteger(doneEff) ? String(doneEff) : doneEff.toFixed(1);
+        document.getElementById('today-progress-text').textContent = `${doneStr} / ${total} (%${pct})`;
         document.getElementById('today-progress-bar').style.width = `${pct}%`;
         const prevRatio = state.activeDay > 1 ? getDayCompletionRatio(state.activeDay - 1) : 1;
         let ctxMsg = 'Her gün büyük ilerlemeler kaydetmek zorunda değilsin. Yürümeye devam etmen kâfidir.';
@@ -1795,7 +1834,7 @@
         }
         const dayFocusLogs = (Array.isArray(state.focusLogs) ? state.focusLogs : []).filter(fl => Number(fl.day || 1) === Number(state.activeDay));
         container.innerHTML = filtered.map(h => {
-          const isDone = log.completed.includes(h.id), streak = getHabitStreak(h.id), noteVal = (log.notes && log.notes[h.id]) || '';
+          const isDone = log.completed.includes(h.id), isPartial = !isDone && (log.partial || []).includes(h.id), streak = getHabitStreak(h.id), noteVal = (log.notes && log.notes[h.id]) || '';
           const todayFocusMins = dayFocusLogs.filter(fl => fl.habitId === h.id).reduce((sum, fl) => sum + Number(fl.mins || 0), 0);
           const isDayOverride = Array.isArray(log.subgoalOverrides?.[h.id]);
           const subgoals = getDaySubgoals(state.activeDay, h);
@@ -1827,17 +1866,17 @@
                 </div>
               </div>` : '';
           return `
-            <div draggable="true" data-habit-drag="${h.id}" class="habit-card rounded-2xl border p-4 sm:p-5 shadow-sm flex flex-col justify-between gap-3 transition-all ${isDone ? 'bg-sage-50/70 dark:bg-emerald-950/40 border-sage-500/60 dark:border-emerald-700/70' : 'bg-white dark:bg-stone-900 border-stone-200/80 dark:border-stone-800'}">
+            <div draggable="true" data-habit-drag="${h.id}" class="habit-card rounded-2xl border p-4 sm:p-5 shadow-sm flex flex-col justify-between gap-3 transition-all ${isDone ? 'bg-sage-50/70 dark:bg-emerald-950/40 border-sage-500/60 dark:border-emerald-700/70' : isPartial ? 'bg-amber-50/50 dark:bg-amber-950/20 border-amber-400/60 dark:border-amber-700/50' : 'bg-white dark:bg-stone-900 border-stone-200/80 dark:border-stone-800'}">
               <div class="flex items-start justify-between gap-3">
                 <div class="flex items-start gap-3 min-w-0">
-                  <button data-toggle-habit="${h.id}" ${isFutureDay(state.activeDay) ? 'title="Gelecek gün henüz gelmedi"' : ''} class="mt-0.5 w-7 h-7 rounded-xl border-2 flex items-center justify-center shrink-0 transition-colors ${isFutureDay(state.activeDay) ? 'opacity-40 cursor-not-allowed border-stone-300 dark:border-stone-700' : isDone ? 'bg-sage-700 border-sage-700 text-white' : 'border-stone-300 dark:border-stone-600 hover:border-sage-500'}">${isDone ? '<i data-lucide="check" class="w-4 h-4"></i>' : ''}</button>
+                  <button data-toggle-habit="${h.id}" ${isFutureDay(state.activeDay) ? 'title="Gelecek gün henüz gelmedi"' : h.allowPartial ? 'title="Tıkla: Boş → ½ Yarım → ✓ Tam"' : ''} class="mt-0.5 w-7 h-7 rounded-xl border-2 flex items-center justify-center shrink-0 transition-colors font-bold text-xs ${isFutureDay(state.activeDay) ? 'opacity-40 cursor-not-allowed border-stone-300 dark:border-stone-700' : isDone ? 'bg-sage-700 border-sage-700 text-white' : isPartial ? 'bg-amber-500 border-amber-500 text-white' : 'border-stone-300 dark:border-stone-600 hover:border-sage-500'}">${isDone ? '<i data-lucide="check" class="w-4 h-4"></i>' : isPartial ? '½' : ''}</button>
                   <div class="min-w-0">
                     <div class="flex items-center gap-1.5 flex-wrap"><span class="text-base">${h.emoji}</span><h4 class="font-bold text-sm sm:text-base ${isDone ? 'line-through text-stone-500 dark:text-stone-400' : ''}">${escapeHtml(h.title)}</h4></div>
                     <p class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">${escapeHtml(h.target)}</p>
                     ${h.desc ? `<p class="text-[11px] text-stone-400 dark:text-stone-500 mt-1">${escapeHtml(h.desc)}</p>` : ''}
                     <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
                       ${(todayFocusMins > 0 || isHakimlikHabit(h)) ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-sky-50 dark:bg-sky-950/50 text-sky-700 dark:text-sky-300 border border-sky-200/70 dark:border-sky-800/50">⏱️ Bugün: ${formatFocusDuration(todayFocusMins)}</span>` : ''}
-                      ${autoMins === 0 ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-stone-100 dark:bg-stone-800 text-stone-500 dark:text-stone-400">Oto-tik kapalı</span>` : ''}
+                      ${autoMins === 0 ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-stone-100 dark:bg-stone-800 text-stone-500 dark:text-stone-400">Oto-tik kapalı</span>` : ''}${isPartial ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">½ Kısmen (%50)</span>` : ''}
                     </div>
                   </div>
                 </div>
@@ -1858,7 +1897,93 @@
       }
 
 
-      function renderTodayTab() { renderHeaderAndKPIs(); renderHabitsList(); lucide.createIcons(); }
+
+      const PERSONA_LEVELS = [
+        { score: 1, name: 'Gafil', desc: 'Nefsin arzularına teslim olunan, heba edilmiş gün.' },
+        { score: 2, name: 'Avam', desc: 'Gündelik ihtiyaçların ötesine geçilemeyen gün.' },
+        { score: 3, name: 'Talebe', desc: 'Gayret gösterilen fakat iradenin zayıf kaldığı gün.' },
+        { score: 4, name: 'Altay Cem Meriç', desc: 'İlmî merakın ve öğrenme gayretinin hâkim olduğu gün.' },
+        { score: 5, name: 'Cemil Meriç', desc: 'Yoğun okuma ve tefekkürle geçirilen gün.' },
+        { score: 6, name: 'İbn Haldun', desc: 'Sistematik çalışma, araştırma ve muhakeme günü.' },
+        { score: 7, name: 'İmam Nevevî', desc: 'Vaktin titizlikle değerlendirildiği, disiplinli bir ilim günü.' },
+        { score: 8, name: 'Bediüzzaman Said Nursî', desc: 'Zorluklara rağmen vazifeye sadakat gösterilen gün.' },
+        { score: 9, name: 'İmam Gazâlî', desc: 'İlim, amel, tefekkür ve nefis mücadelesinin birleştiği gün.' },
+        { score: 10, name: 'İmam-ı Azam Ebû Hanîfe', desc: 'İrade, ahlak, ilim ve vazife şuurunun bütünleştiği gün.' }
+      ];
+      let personaChartInstance = null;
+      function renderTodayPersona() {
+        const grid = document.getElementById('today-persona-grid');
+        const badge = document.getElementById('today-persona-badge');
+        const desc = document.getElementById('today-persona-desc');
+        if (!grid) return;
+        const curScore = Number((state.dayPersonas && state.dayPersonas[state.activeDay]) || 0);
+        const curObj = PERSONA_LEVELS.find(p => p.score === curScore);
+        badge.textContent = curObj ? `${curObj.score}/10 · ${curObj.name}` : 'Henüz seçilmedi';
+        badge.className = curObj
+          ? 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-sage-100 text-sage-800 dark:bg-sage-900/50 dark:text-sage-200'
+          : 'px-2.5 py-1 rounded-full text-[11px] font-semibold bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300';
+        desc.textContent = curObj ? `“${curObj.desc}”` : 'Günün sonunda kendine en uygun mertebeyi seçebilirsin.';
+        const locked = isFutureDay(state.activeDay);
+        grid.innerHTML = PERSONA_LEVELS.map(p => {
+          const active = p.score === curScore;
+          return `<button type="button" data-select-persona="${p.score}" ${locked ? 'disabled' : ''} title="${escapeHtml(p.desc)}" class="p-2 rounded-xl border text-left transition-all ${active ? 'bg-sage-700 border-sage-700 text-white shadow-xs' : 'bg-stone-50/80 dark:bg-stone-800/50 border-stone-200/80 dark:border-stone-700/60 hover:border-sage-400 text-stone-700 dark:text-stone-200'} ${locked ? 'opacity-40 cursor-not-allowed' : ''}">
+            <div class="text-[10px] font-bold opacity-80">${p.score}/10</div>
+            <div class="text-[11px] font-semibold truncate">${escapeHtml(p.name)}</div>
+          </button>`;
+        }).join('');
+      }
+      function renderPersonaChart() {
+        const canvas = document.getElementById('persona-trend-chart');
+        if (!canvas) return;
+        const maxD = getCalendarTodayDay();
+        const labels = [], data = [], names = [];
+        for (let d = 1; d <= maxD; d++) {
+          const sc = Number(state.dayPersonas?.[d] || 0);
+          if (sc > 0) {
+            labels.push(`${d}. Gün`);
+            data.push(sc);
+            names.push(PERSONA_LEVELS.find(p => p.score === sc)?.name || '');
+          }
+        }
+        const avgBadge = document.getElementById('an-persona-avg-badge');
+        if (avgBadge) {
+          const avg = data.length ? (data.reduce((a, b) => a + b, 0) / data.length).toFixed(1) : '—';
+          avgBadge.textContent = data.length ? `Ortalama: ${avg}/10 (${data.length} gün)` : 'Henüz veri yok';
+        }
+        const isDark = !!state.darkMode, gridC = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)', tickC = isDark ? '#a8a29e' : '#78716c';
+        if (personaChartInstance) personaChartInstance.destroy();
+        personaChartInstance = new Chart(canvas.getContext('2d'), {
+          type: 'line',
+          data: {
+            labels: labels.length ? labels : ['Henüz veri yok'],
+            datasets: [{
+              label: 'Şahsiyet Puanı',
+              data: data.length ? data : [0],
+              borderColor: '#d97706',
+              backgroundColor: 'rgba(217, 119, 6, 0.14)',
+              fill: true,
+              tension: 0.3,
+              borderWidth: 2.5,
+              pointRadius: 4
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: { y: { min: 1, max: 10, ticks: { stepSize: 1, color: tickC }, grid: { color: gridC } }, x: { ticks: { color: tickC }, grid: { display: false } } },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: (ctx) => data.length ? `${ctx.parsed.y}/10 · ${names[ctx.dataIndex] || ''}` : 'Veri yok'
+                }
+              }
+            }
+          }
+        });
+      }
+
+      function renderTodayTab() { renderHeaderAndKPIs(); renderHabitsList(); renderTodayPersona(); lucide.createIcons(); }
 
       // ==================== RENDER: VAKİT & TEFEKKÜR ====================
       function renderVakitTab() {
@@ -2010,6 +2135,8 @@
         const lvl = getLevelInfo(st.totalXP);
         const isDark = document.documentElement.classList.contains('dark');
         const gridColor = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.06)', textColor = isDark ? '#A8A29E' : '#57534E';
+
+        renderPersonaChart();
 
         // 1) GENEL SUBTAB
         document.getElementById('an-rank-icon').textContent = lvl.icon;
@@ -2566,6 +2693,7 @@
           document.getElementById('habit-target-input').value = h.target;
           document.getElementById('habit-desc-input').value = h.desc || '';
           document.getElementById('habit-autotick-input').value = getHabitAutoTickMins(h);
+          document.getElementById('habit-gradual-input').checked = !!h.allowPartial;
           modalSubgoals = Array.isArray(h.subgoals) ? h.subgoals.map(sg => ({ ...sg })) : [];
         } else {
           document.getElementById('habit-modal-title').textContent = 'Yeni Alışkanlık Ekle';
@@ -2573,6 +2701,7 @@
           document.getElementById('habit-id-input').value = '';
           document.getElementById('habit-emoji-input').value = '🎯';
           document.getElementById('habit-autotick-input').value = 15;
+          document.getElementById('habit-gradual-input').checked = false;
           modalSubgoals = [];
         }
         document.getElementById('modal-new-subgoal-input').value = '';
@@ -2656,22 +2785,50 @@
           checkAndNotifyNewBadges();
           renderTodayTab(); return;
         }
+        const pBtn = e.target.closest('[data-select-persona]');
+        if (pBtn) {
+          if (isFutureDay(state.activeDay)) { showToast('Gelecek günler için seçim yapılamaz.', 'warn'); return; }
+          if (!state.dayPersonas) state.dayPersonas = {};
+          const sc = Number(pBtn.dataset.selectPersona);
+          if (state.dayPersonas[state.activeDay] === sc) delete state.dayPersonas[state.activeDay];
+          else state.dayPersonas[state.activeDay] = sc;
+          saveState(false, { dayPersonas: state.dayPersonas });
+          renderTodayPersona();
+          const obj = PERSONA_LEVELS.find(p => p.score === state.dayPersonas[state.activeDay]);
+          if (obj) showToast(`${state.activeDay}. Gün: ${obj.score}/10 · ${obj.name}`, 'success');
+          return;
+        }
         const toggleBtn = e.target.closest('[data-toggle-habit]');
         if (toggleBtn) {
           if (isFutureDay(state.activeDay)) { showToast('Gelecek günler henüz gelmedi; günü geldiğinde işaretleyebilirsin.', 'warn'); return; }
-          const id = toggleBtn.dataset.toggleHabit, h = state.habits.find(x => x.id === id), log = getDayLog(state.activeDay), idx = log.completed.indexOf(id);
+          const id = toggleBtn.dataset.toggleHabit, h = state.habits.find(x => x.id === id), log = getDayLog(state.activeDay);
+          const idx = log.completed.indexOf(id), pIdx = log.partial.indexOf(id);
           const activeSgs = getDaySubgoals(state.activeDay, h);
-          if (idx >= 0) {
-            log.completed.splice(idx, 1);
-            if (activeSgs.length) log.subgoals[id] = [];
-          } else {
-            log.completed.push(id);
-            if (activeSgs.length) log.subgoals[id] = activeSgs.map(sg => sg.id);
-            showToast('Harika! +10 XP kazandın', 'success');
-            if (getDayCompletionRatio(state.activeDay) >= 1 && typeof confetti === 'function') {
-              confetti({ particleCount: 70, spread: 65, origin: { y: 0.7 } });
-              showToast(`${state.activeDay}. Günün tüm alışkanlıkları tamamlandı!`, 'success');
+          if (h?.allowPartial && !activeSgs.length) {
+            if (idx < 0 && pIdx < 0) {
+              log.partial.push(id);
+              showToast('Yarım ilerleme işaretlendi (+5 XP)', 'success');
+            } else if (pIdx >= 0) {
+              log.partial.splice(pIdx, 1);
+              log.completed.push(id);
+              showToast('Tamamlandı! (+10 XP)', 'success');
+            } else {
+              log.completed.splice(idx, 1);
             }
+          } else {
+            if (pIdx >= 0) log.partial.splice(pIdx, 1);
+            if (idx >= 0) {
+              log.completed.splice(idx, 1);
+              if (activeSgs.length) log.subgoals[id] = [];
+            } else {
+              log.completed.push(id);
+              if (activeSgs.length) log.subgoals[id] = activeSgs.map(sg => sg.id);
+              showToast('Harika! +10 XP kazandın', 'success');
+            }
+          }
+          if (log.completed.length >= state.habits.length && typeof confetti === 'function') {
+            confetti({ particleCount: 70, spread: 65, origin: { y: 0.7 } });
+            showToast(`${state.activeDay}. Günün tüm alışkanlıkları tamamlandı!`, 'success');
           }
           if (!state.dayHabitCounts) state.dayHabitCounts = {};
           if (!state.dayHabitCounts[state.activeDay]) state.dayHabitCounts[state.activeDay] = state.habits.length;
@@ -2817,6 +2974,7 @@
           target: document.getElementById('habit-target-input').value.trim(),
           desc: document.getElementById('habit-desc-input').value.trim(),
           autoTickMins,
+          allowPartial: !!document.getElementById('habit-gradual-input').checked,
           subgoals: cleanSubgoals
         };
         if (id) { const i = state.habits.findIndex(h => h.id === id); if (i >= 0) state.habits[i] = { ...state.habits[i], ...payload }; showToast('Alışkanlık güncellendi.', 'success'); }
