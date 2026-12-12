@@ -1740,7 +1740,13 @@
 
       function getHabitStreak(id) {
         const maxD = getCalendarTodayDay(state);
-        let st = 0; for (let d = maxD; d >= 1; d--) { if (state.logs[d]?.completed?.includes(id) || state.logs[d]?.partial?.includes(id)) st++; else break; } return st;
+        let st = 0;
+        for (let d = maxD; d >= 1; d--) {
+          if (state.logs[d]?.completed?.includes(id) || state.logs[d]?.partial?.includes(id)) st++;
+          else if (d === maxD) continue;
+          else break;
+        }
+        return st;
       }
       function escapeHtml(str) { return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
       function nowTimeStr() { const d = new Date(); return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; }
@@ -2222,8 +2228,13 @@
 
         // Habit highlights & progress
         const habitRates = state.habits.map(h => {
-          let c = 0; for (let d = 1; d <= st.maxD; d++) if (state.logs[d]?.completed?.includes(h.id)) c++;
-          return { ...h, count: c, pct: st.maxD ? Math.round((c / st.maxD) * 100) : 0 };
+          let c = 0;
+          for (let d = 1; d <= st.maxD; d++) {
+            if (state.logs[d]?.completed?.includes(h.id)) c += 1;
+            else if (state.logs[d]?.partial?.includes(h.id)) c += 0.5;
+          }
+          const countLabel = Number.isInteger(c) ? c : c.toFixed(1);
+          return { ...h, count: countLabel, pct: st.maxD ? Math.round((c / st.maxD) * 100) : 0 };
         });
         const bestH = [...habitRates].sort((a, b) => b.pct - a.pct)[0];
         const weakH = [...habitRates].sort((a, b) => a.pct - b.pct)[0];
