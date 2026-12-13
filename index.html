@@ -51,15 +51,12 @@
 <body class="bg-paper text-ink dark:bg-stone-950 dark:text-stone-100 min-h-screen flex flex-col transition-colors duration-200">
 
   <header class="sticky top-0 z-30 backdrop-blur-md bg-paper/90 dark:bg-stone-950/90 border-b border-stone-200/80 dark:border-stone-800">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3 min-w-0">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0 shrink-0">
         <div class="w-9 h-9 rounded-xl bg-sage-700 text-white flex items-center justify-center font-bold text-sm shadow-sm shrink-0">66</div>
         <div class="min-w-0">
-          <div class="flex items-center gap-2">
-            <h1 class="font-bold text-sm sm:text-base tracking-tight truncate">66 Gün · İstikamet</h1>
-            <span id="header-level-badge" class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">Seviye 1 · Yolcu</span>
-          </div>
-          <p id="header-subtitle" class="text-xs text-stone-500 dark:text-stone-400 truncate">1. Gün / 66 · Kurulum Fazı</p>
+          <h1 class="font-bold text-sm sm:text-base tracking-tight whitespace-nowrap">66 Gün · İstikamet</h1>
+          <p id="header-subtitle" class="text-xs text-stone-500 dark:text-stone-400 whitespace-nowrap">1. Gün / 66 · Kurulum Fazı</p>
         </div>
       </div>
 
@@ -73,13 +70,13 @@
         <button data-tab="settings" class="nav-btn px-2.5 py-1.5 rounded-lg text-[11px] xl:text-xs font-semibold transition-colors">Alışkanlıklar</button>
       </nav>
 
-      <div class="flex items-center gap-2 shrink-0">
-        <button id="btn-auth-action" class="px-2.5 py-1.5 rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 hover:bg-stone-100 dark:hover:bg-stone-800 text-xs font-semibold flex items-center gap-1.5 transition-colors">
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <span id="header-level-badge" class="hidden md:inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300 whitespace-nowrap shrink-0">Seviye 1 · Yolcu</span>
+        <button id="btn-auth-action" class="px-2.5 py-1.5 rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 hover:bg-stone-100 dark:hover:bg-stone-800 text-xs font-semibold flex items-center gap-1.5 transition-colors whitespace-nowrap">
           <span id="auth-dot" class="w-2 h-2 rounded-full bg-stone-400"></span>
           <span id="auth-btn-label" class="hidden sm:inline">Google ile Giriş</span>
           <span class="sm:hidden">Giriş</span>
         </button>
-        <button id="btn-open-guide" title="Sistem ve XP Rehberi" class="p-2 rounded-xl border border-amber-200 dark:border-amber-800/70 bg-amber-50/70 dark:bg-amber-950/30 hover:bg-amber-100 dark:hover:bg-amber-900/40 text-amber-700 dark:text-amber-300 transition-colors"><i data-lucide="lightbulb" class="w-4 h-4"></i></button>
         <button id="btn-open-source" title="Açık Kaynak Bilgisi" class="p-2 rounded-xl border border-stone-200 dark:border-stone-800 hover:bg-stone-100 dark:hover:bg-stone-900 text-stone-600 dark:text-stone-300 transition-colors">
           <i data-lucide="code-2" class="w-4 h-4"></i>
         </button>
@@ -203,7 +200,8 @@
           <button data-cat="Sağlık & Beden" class="cat-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 text-stone-600 dark:text-stone-300">Sağlık &amp; Beden</button>
           <button data-cat="Ruh & Tefekkür" class="cat-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 text-stone-600 dark:text-stone-300">Ruh &amp; Tefekkür</button>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-open-guide" title="Sistem ve XP Rehberi" class="px-3 py-2 rounded-xl border border-amber-200 dark:border-amber-800/70 bg-amber-50/70 dark:bg-amber-950/30 hover:bg-amber-100 dark:hover:bg-amber-900/40 text-amber-700 dark:text-amber-300 text-xs font-semibold flex items-center gap-1.5 transition-colors"><i data-lucide="lightbulb" class="w-3.5 h-3.5"></i><span>Rehber</span></button>
           <button id="btn-toggle-asgari" class="px-3.5 py-2 rounded-xl bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-stone-700 dark:text-stone-200 text-xs font-semibold flex items-center gap-1.5 transition-colors hover:border-sage-500"><span>🛡️</span><span>Asgari Vazife</span></button>
           <button id="btn-go-vakit" class="px-3.5 py-2 rounded-xl bg-amber-50 dark:bg-amber-900/25 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-300 text-xs font-semibold flex items-center gap-1.5 transition-colors hover:bg-amber-100 dark:hover:bg-amber-900/40">
             <i data-lucide="sun-moon" class="w-3.5 h-3.5"></i><span>Günün 2 Vakit Sözü</span>
@@ -231,7 +229,7 @@
       <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800 p-4 sm:p-5 shadow-sm space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 class="text-sm font-bold flex items-center gap-1.5"><span>🪞</span><span>Günün Şahsiyet Değerlendirmesi (1–10)</span></h3>
+            <h3 class="text-sm font-bold flex items-center gap-1.5"><span>🧭</span><span>Günün Şahsiyet Değerlendirmesi (1–10)</span></h3>
             <p class="text-[11px] text-stone-500 dark:text-stone-400">Günün genel kalitesini ve irade duruşunu tek dokunuşla işaretle (XP'den bağımsız).</p>
           </div>
           <span id="today-persona-badge" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300">Henüz seçilmedi</span>
@@ -496,7 +494,7 @@
         <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800 p-5 sm:p-6 shadow-sm space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 class="text-sm font-bold flex items-center gap-1.5"><span>🪞</span><span>Günlük Şahsiyet Puanı Grafiği (1–10)</span></h3>
+              <h3 class="text-sm font-bold flex items-center gap-1.5"><span>🧭</span><span>Günlük Şahsiyet Puanı Grafiği (1–10)</span></h3>
               <p class="text-xs text-stone-500 dark:text-stone-400">Bugün sayfasının altında seçtiğin günlük şahsiyet değerlendirmelerinin seyri.</p>
             </div>
             <span id="an-persona-avg-badge" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300">Ortalama: —</span>
@@ -1745,7 +1743,7 @@
           { id: 'v_sabah7', cat: 'Vakit & Muhasebe', icon: '🌅', title: 'Sabahın Bereketi', desc: '7 sabah okumasını 09:00 öncesinde tamamla.', cur: Math.min(7, morningBefore9), tgt: 7 },
           { id: 'v_muh7', cat: 'Vakit & Muhasebe', icon: '🪶', title: 'Kalem ve Tefekkür', desc: '7 kişisel tefekkür notu yaz.', cur: Math.min(7, vakitNotes), tgt: 7 },
           { id: 'v_not20', cat: 'Vakit & Muhasebe', icon: '💭', title: 'Sözden Öze', desc: '20 kişisel tefekkür notu yaz.', cur: Math.min(20, vakitNotes), tgt: 20 },
-          { id: 'v_muh33', cat: 'Vakit & Muhasebe', icon: '🪞', title: 'Sabah İstikameti', desc: '21 sabah okumasını tamamla.', cur: Math.min(21, Object.values(s.reflections || {}).filter(r => r?.morning?.done).length), tgt: 21 },
+          { id: 'v_muh33', cat: 'Vakit & Muhasebe', icon: '🧭', title: 'Sabah İstikameti', desc: '21 sabah okumasını tamamla.', cur: Math.min(21, Object.values(s.reflections || {}).filter(r => r?.morning?.done).length), tgt: 21 },
           { id: 'v_66', cat: 'Vakit & Muhasebe', icon: '🕌', title: 'Vaktin Muhafızı', desc: '66 vakit okumasını tamamla.', cur: Math.min(66, vakitReads), tgt: 66 },
           { id: 'v_not66', cat: 'Vakit & Muhasebe', icon: '✒️', title: 'Tefekkür Ehli', desc: '66 kişisel tefekkür notu yaz.', cur: Math.min(66, vakitNotes), tgt: 66 },
           { id: 'v_132', cat: 'Vakit & Muhasebe', icon: '🌟', title: '132 Vakit', desc: 'Bütün sabah ve akşam okumalarını tamamla.', cur: Math.min(132, vakitReads), tgt: 132 },
