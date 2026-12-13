@@ -635,6 +635,13 @@
               <label class="block text-xs font-medium text-stone-600 dark:text-stone-300 mb-1">Adın / Hitap</label>
               <input id="setting-user-name" type="text" class="w-full rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-3 py-2 text-xs" />
             </div>
+            <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-stone-50 dark:bg-stone-800/60 border border-stone-200/70 dark:border-stone-700/60 cursor-pointer">
+              <input id="setting-night-extend" type="checkbox" class="mt-0.5 rounded border-stone-300 text-sage-700 focus:ring-sage-500" />
+              <div>
+                <div class="text-xs font-semibold">Bu Geceyi 04:00’e Uzat (Tek Seferlik)</div>
+                <div class="text-[11px] text-stone-500 dark:text-stone-400">Günün her saatinde açabilirsin; gece 04:00’ü geçince sonraki gün yine 00:00’da biter.</div>
+              </div>
+            </label>
             <button id="btn-save-journey-settings" class="w-full py-2 rounded-xl bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 text-xs font-semibold hover:opacity-90 transition-opacity">Ayarları Güncelle</button>
           </div>
           <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800 p-5 shadow-sm space-y-3">
@@ -1255,8 +1262,15 @@
           nightExtendUntil: 0
         };
       }
+      function isNightExtendScheduled(s = state, now = new Date()) {
+        return Number(s.nightExtendUntil || 0) > now.getTime();
+      }
       function isNightExtendActive(s = state, now = new Date()) {
-        return now.getHours() < 4 && Number(s.nightExtendUntil || 0) > now.getTime();
+        return now.getHours() < 4 && isNightExtendScheduled(s, now);
+      }
+      function getTargetNightExtendUntil(now = new Date()) {
+        const dayShift = now.getHours() < 4 ? 0 : 1;
+        return new Date(now.getFullYear(), now.getMonth(), now.getDate() + dayShift, 4, 0, 0, 0).getTime();
       }
       function getCalendarTodayDay(s = state) {
         const p = (s.startDate || '2026-12-10').split('-').map(Number);
@@ -1869,10 +1883,10 @@
         const nightBtn = document.getElementById('btn-night-extend');
         if (nightBtn) {
           const now = new Date();
-          const activeExt = isNightExtendActive(state, now);
-          if (now.getHours() < 4 || activeExt) {
+          const schedExt = isNightExtendScheduled(state, now);
+          if (now.getHours() < 4 || schedExt) {
             nightBtn.classList.remove('hidden');
-            nightBtn.textContent = activeExt ? '🌙 04:00’e Uzatıldı · İptal' : '🌙 Geceyi 04:00’e Uzat';
+            nightBtn.textContent = schedExt ? '🌙 Bu Gece 04:00’e Uzatıldı · İptal' : '🌙 Geceyi 04:00’e Uzat';
           } else {
             nightBtn.classList.add('hidden');
           }
@@ -2685,6 +2699,7 @@
       function renderSettingsTab() {
         document.getElementById('setting-start-date').value = state.startDate || '2026-12-10';
         document.getElementById('setting-user-name').value = state.userName || 'Emirhan BAHAR';
+        const neChk = document.getElementById('setting-night-extend'); if (neChk) neChk.checked = isNightExtendScheduled();
         document.getElementById('settings-habits-list').innerHTML = state.habits.map((h, idx) => `
           <div draggable="true" data-habit-drag="${h.id}" class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-stone-50 dark:bg-stone-800/60 border border-stone-200/70 dark:border-stone-700/60 transition-all">
             <div class="flex items-center gap-2.5 min-w-0">
@@ -3166,11 +3181,21 @@
         if (e.key === 'Enter') { e.preventDefault(); document.getElementById('btn-timer-set-custom').click(); }
       });
 
+      document.getElementById('setting-night-extend')?.addEventListener('change', (e) => {
+        const now = new Date();
+        state.nightExtendUntil = e.target.checked ? getTargetNightExtendUntil(now) : 0;
+        state.activeDay = getCalendarTodayDay(state);
+        saveState(false, { nightExtendUntil: state.nightExtendUntil, activeDay: state.activeDay });
+        renderAllActiveViews();
+        showToast(e.target.checked ? 'Bu gece 04:00’e kadar uzatıldı (sonraki gün yine 00:00’da biter).' : 'Gece uzatma iptal edildi.', e.target.checked ? 'success' : 'info');
+      });
       document.getElementById('btn-save-journey-settings').addEventListener('click', () => {
         state.startDate = document.getElementById('setting-start-date').value || '2026-12-10';
         state.userName = document.getElementById('setting-user-name').value.trim() || 'Emirhan BAHAR';
+        const neChk = document.getElementById('setting-night-extend');
+        if (neChk) state.nightExtendUntil = neChk.checked ? getTargetNightExtendUntil() : 0;
         state.activeDay = getCalendarTodayDay(state);
-        saveState(false, { startDate: state.startDate, userName: state.userName, activeDay: state.activeDay });
+        saveState(false, { startDate: state.startDate, userName: state.userName, nightExtendUntil: state.nightExtendUntil, activeDay: state.activeDay });
         renderTodayTab(); showToast('Yolculuk ayarları güncellendi.', 'success');
       });
 
@@ -4308,18 +4333,20 @@
 
       document.getElementById('btn-night-extend')?.addEventListener('click', () => {
         const now = new Date();
-        if (isNightExtendActive(state, now)) {
+        if (isNightExtendScheduled(state, now)) {
           state.nightExtendUntil = 0;
           state.activeDay = getCalendarTodayDay(state);
           saveState(false, { nightExtendUntil: 0, activeDay: state.activeDay });
           renderAllActiveViews();
+          if (currentTab === 'settings') renderSettingsTab();
           showToast('Gece uzatma iptal edildi.', 'info');
         } else {
-          const until = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 4, 0, 0, 0).getTime();
+          const until = getTargetNightExtendUntil(now);
           state.nightExtendUntil = until;
           state.activeDay = getCalendarTodayDay(state);
           saveState(false, { nightExtendUntil: until, activeDay: state.activeDay });
           renderAllActiveViews();
+          if (currentTab === 'settings') renderSettingsTab();
           showToast('Bu gece 04:00’e kadar uzatıldı (yarın yine 00:00’da biter).', 'success');
         }
       });
